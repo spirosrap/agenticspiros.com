@@ -1,16 +1,40 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Directory sync | Interactive prototype</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#142f30;font:16px/1.5 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:clamp(20px,5vw,56px)}header{margin-bottom:28px}small,.tag{font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:#296458}h1{font-size:clamp(29px,5vw,50px);line-height:1.04;margin:12px 0}h2{font-size:21px;margin:6px 0 15px}p{margin:8px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:white;border:1px solid #d5e0dc;border-radius:16px;padding:22px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}button{background:#15584e;color:white;border:2px solid #15584e;border-radius:8px;padding:10px 12px;font:inherit;font-weight:650;cursor:pointer}button.alt{background:white;color:#15584e}button:focus-visible{outline:3px solid #b46305;outline-offset:3px}.rows{padding:0;list-style:none;margin:0}.rows li{padding:11px 0;border-top:1px solid #deebe7}strong{display:block}.note{border-left:4px solid #2b7463;padding:10px 14px;background:#dfeee8;margin:16px 0}.error{border-color:#a34a00;background:#fff0dd}footer{margin-top:24px;color:#405f5b;font-size:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:16px}}
-</style><main><header><small>Interactive prototype · Synthetic data</small><h1>One source, one public directory.</h1><p>Preview how approved CRM records could be published to an existing directory, without overwriting it when an import fails.</p></header><div class="controls"><button id="edit">Stage a rename</button><button id="sync">Publish approved records</button><button class="alt" id="fail">Simulate a failed import</button><button class="alt" id="reset">Reset demo</button></div><p id="status" class="note" role="status" aria-live="polite"></p><div class="grid"><section class="card"><small>Source · simulated CRM</small><h2>Organisation records</h2><ul class="rows" id="source"></ul></section><section class="card"><small>Destination · public fields only</small><h2>Directory snapshot</h2><ul class="rows" id="public"></ul></section></div><footer>Fictional organisations. This is a browser-only prototype. It does not connect to HubSpot or the Equinet website, send data or modify any external system.</footer></main><script>
-const seed=[{id:'a',n:'Northbridge Equality Service',country:'Ireland',approved:true},{id:'b',n:'Harbour Access Office',country:'Portugal',approved:true},{id:'c',n:'Cedar Inclusion Centre',country:'Greece',approved:false}];
+</style><main><header><small>Interactive prototype · Synthetic data</small><h1>One source, one public directory.</h1><p>Preview how approved CRM records could be published to an existing directory, without overwriting it when an import fails.</p></header><div class="controls"><button id="edit">Stage a rename</button><button id="sync">Publish approved records</button><button class="alt" id="fail">Simulate a failed import</button><button class="alt" id="reset">Reset demo</button><button id="tests">Run acceptance tests</button></div><p id="status" class="note" role="status" aria-live="polite"></p><div class="grid"><section class="card"><small>Source · simulated CRM</small><h2>Organisation records</h2><ul class="rows" id="source"></ul></section><section class="card"><small>Destination · public fields only</small><h2>Directory snapshot</h2><ul class="rows" id="public"></ul></section></div><section class="card" style="margin-top:14px"><small>Acceptance checks</small><h2>What would actually pass?</h2><ul class="rows" id="results" aria-live="polite"></ul></section><footer>Fictional organisations. This is a browser-only prototype. It does not connect to HubSpot or the Equinet website, send data or modify any external system.</footer></main><script>
+const seed=[{id:'a',n:'Northbridge Equality Service',country:'Ireland',privateNote:'Internal example only',approved:true},{id:'b',n:'Harbour Access Office',country:'Portugal',approved:true},{id:'c',n:'Cedar Inclusion Centre',country:'Greece',approved:false}];
 const el=id=>document.getElementById(id);
 let source,published,version;
 const copy=rows=>rows.map(r=>({...r}));
-function snapshot(rows){if(rows.length!==seed.length||new Set(rows.map(r=>r.id)).size!==rows.length||rows.some(r=>!r.id||!r.n?.trim()||!r.country))return null;return rows.filter(r=>r.approved).map(({n,country})=>({n,country}));}
+function reconcile(previous,{records,expectedCount,complete}){
+ if(complete!==true||!Number.isInteger(expectedCount)||expectedCount<0||records.length!==expectedCount)return {ok:false,reason:'Source response incomplete',rows:previous};
+ if(new Set(records.map(r=>r.id)).size!==records.length||records.some(r=>!r.id||!r.n?.trim()||!r.country||typeof r.approved!=='boolean'))return {ok:false,reason:'Invalid or duplicate record',rows:previous};
+ return {ok:true,rows:records.filter(r=>r.approved).map(({n,country})=>({n,country}))};
+}
+const batch=(records=source,complete=true,expectedCount=source.length)=>({records,complete,expectedCount});
+function apply(input){
+ const next=reconcile(published,input);
+ if(!next.ok){render('Import rejected: '+next.reason+'. The last verified snapshot stays live.',true);return;}
+ published=next.rows;version++;render('Published. Approved records only.');
+}
+function runChecks(){
+ const initial=reconcile([],batch(seed,true,seed.length)).rows;
+ const changed=copy(seed);changed[0].n='Northbridge Equal Access Office';
+ const updated=reconcile(initial,batch(changed,true,seed.length));
+ const failed=reconcile(updated.rows,batch(changed.slice(0,1),true,seed.length));
+ const checks=[
+  ['Approved rename goes live',updated.ok&&updated.rows[0].n===changed[0].n&&initial[0].n!==updated.rows[0].n,'The public snapshot reflects the new name; the previous snapshot was untouched.'],
+  ['Private fields and drafts stay out',changed.some(r=>Boolean(r.privateNote))&&updated.rows.length===2&&!updated.rows.some(r=>r.n===changed[2].n)&&updated.rows.every(r=>Object.keys(r).sort().join(',')==='country,n'),'The input includes an internal note and an unpublished record. Only public fields from approved records are returned.'],
+  ['Incomplete import cannot replace the directory',!failed.ok&&failed.rows===updated.rows,'The source reports three rows but returns one. The receiver rejects the batch and retains the exact previous snapshot.']
+ ];
+ const list=el('results');list.replaceChildren();
+ for(const [name,pass,proof] of checks){const li=document.createElement('li'),b=document.createElement('strong');b.textContent=(pass?'PASS: ':'FAIL: ')+name;li.append(b,document.createTextNode(proof));list.append(li);}
+}
 function display(id,rows,internal){const parent=el(id);parent.replaceChildren();for(const r of rows){const li=document.createElement('li'),b=document.createElement('strong');b.textContent=r.n;li.append(b,document.createTextNode(r.country+(internal?(r.approved?' · Approved':' · Draft, not published'):'')));parent.append(li);}}
 function render(message,error=false){display('source',source,true);display('public',published,false);const stat=el('status');stat.className=error?'note error':'note';stat.textContent=message+' Directory snapshot #'+version+'.';}
-function reset(){source=copy(seed);published=snapshot(source);version=1;render('Ready. One draft record is excluded from the public directory.');}
+function reset(){source=copy(seed);published=reconcile([],batch()).rows;version=1;el('results').replaceChildren();render('Ready. One draft record is excluded from the public directory.');}
 el('edit').onclick=()=>{source[0].n='Northbridge Equal Access Office';render('Rename staged in the source. It is not public yet.');};
-el('sync').onclick=()=>{const next=snapshot(source);if(!next){render('Import rejected. The last verified snapshot stays live.',true);return;}published=next;version++;render('Published. Approved records only.');};
-el('fail').onclick=()=>{const incomplete=source.slice(0,1);if(snapshot(incomplete)===null)render('Import rejected: source response incomplete. The last verified snapshot stays live.',true);};
+el('sync').onclick=()=>apply(batch());
+el('fail').onclick=()=>apply(batch(source.slice(0,1)));
+el('tests').onclick=runChecks;
 el('reset').onclick=reset;reset();
 </script></html>
