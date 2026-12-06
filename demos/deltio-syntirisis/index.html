@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="el"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Δελτίο συντήρησης · Δείγμα του Σπύρου Ράπτη</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#edf2f2;color:#142d34;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:36px 22px 50px}header{margin:0 0 24px}.tag,small.kicker{letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:800;color:#376768}h1{font-size:clamp(28px,5vw,47px);line-height:1.04;letter-spacing:-.04em;margin:10px 0}p{margin:8px 0}header p,.hint{color:#48636a}
+.cols{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr);gap:18px;align-items:start}.pane{min-width:0;background:#fff;border:1px solid #d5e0df;border-radius:16px;padding:22px}
+footer{margin-top:22px;font-size:13px;color:#405f62}footer a{color:#135958}h2{font-size:22px;letter-spacing:-.025em;margin:4px 0 12px}.in label{display:block;font-weight:650;font-size:13px;margin:12px 0 4px}input,textarea{width:100%;border:1px solid #b9c9c8;border-radius:7px;padding:8px;font:inherit;color:inherit;background:#fcfdfc}textarea{min-height:60px;resize:vertical}input[type=file]{font-size:12px}.control{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{font:inherit;font-weight:700;cursor:pointer;background:#135958;color:#fff;border:0;border-radius:7px;padding:9px 13px}button.secondary{color:#135958;background:#ddedeb}button:disabled{opacity:.5;cursor:default}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.photo-grid>div{min-width:0}figure{margin:0}figure img,figure svg{width:100%;height:130px;object-fit:contain;background:#e7eeed;border-radius:7px;display:block}figcaption{font-size:11px;font-weight:700;margin:3px 0}.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-block:1px solid #d5e0df;padding:11px 0;margin:13px 0}.meta strong,.field strong{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#446766}.field{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.meta span{overflow-wrap:anywhere}.stamp{margin-top:13px;background:#fff3dc;border-radius:7px;padding:8px 10px;font-size:12px}.speaker{font-size:12px;color:#405f62}
+@media(max-width:720px){.cols{grid-template-columns:1fr}main{padding:24px 12px}.pane{padding:16px}}
+@page{size:A4;margin:16mm}@media print{body{background:#fff}main{width:100%;padding:0}header,.in,.control,.speaker,footer{display:none!important}.cols{display:block}.pane{border:0;padding:0}.photo-grid{break-inside:avoid}figure img,figure svg{height:160px}.stamp{border:1px solid #ddd}}
+</style>
+<main><header><span class="tag">Δοκιμή ροής · Συντήρηση επαγγελματικών χώρων</span><h1>Μία καταχώριση, ένα δελτίο.</h1><p>Σημειώσεις και φωτογραφίες πριν/μετά από το κινητό, σε ένα PDF για έλεγχο από τον υπεύθυνο.</p></header>
+<div class="cols"><form class="pane in" id="entry"><small class="kicker">01 · Καταχώριση συνεργείου</small><h2>Στοιχεία επίσκεψης</h2>
+<label for="site">Εγκατάσταση</label><input id="site" required value="Κατάστημα Α · Βοηθητικός χώρος">
+<label for="day">Ημερομηνία</label><input id="day" required type="date" value="2026-12-04">
+<label for="issue">Εύρημα</label><textarea id="issue" required>Χαλαρός μεντεσές στην πόρτα του βοηθητικού χώρου.</textarea>
+<label for="repair">Εργασία</label><textarea id="repair" required>Έγινε επαναστερέωση και δοκιμή ανοίγματος/κλεισίματος.</textarea>
+<label for="follow">Επόμενη ενέργεια</label><input id="follow" value="Έλεγχος στην επόμενη προγραμματισμένη επίσκεψη.">
+<div class="photo-grid"><div><label for="before">Πριν · προαιρετική εικόνα</label><input id="before" type="file" accept="image/*"></div><div><label for="after">Μετά · προαιρετική εικόνα</label><input id="after" type="file" accept="image/*"></div></div>
+<div class="control"><button>Ενημέρωση δελτίου</button></div><p class="speaker">Δοκιμαστικά στοιχεία. Οι εικόνες μένουν στη συσκευή· δεν υπάρχει αποστολή ή αποθήκευση.</p></form>
+<section class="pane" aria-live="polite"><small class="kicker">02 · Παραδοτέο προς έλεγχο</small><h2>Δελτίο εκτελεσθεισών εργασιών</h2>
+<div class="meta"><div><strong>Εγκατάσταση</strong><span id="rsite"></span></div><div><strong>Ημερομηνία</strong><span id="rday"></span></div></div>
+<div class="field"><strong>Εύρημα</strong><span id="rissue"></span></div>
+<div class="field"><strong>Εργασία</strong><span id="rrepair"></span></div>
+<div class="field"><strong>Επόμενη ενέργεια</strong><span id="rfollow"></span></div>
+<div class="photo-grid"><figure><svg id="svg-before" viewBox="0 0 280 150" role="img" aria-label="Σκίτσο μεντεσέ πριν"><path fill="#dbe7e5" d="M0 0h280v150H0z"/><path fill="#899e9a" d="M47 25h75v100H47zM150 31h75v100h-75z"/><path fill="#405858" d="M87 58h43v33H87zM143 65h44v30h-44z"/><circle cx="151" cy="58" r="13" fill="none" stroke="#ad501d" stroke-width="2"/></svg><img id="img-before" alt="Εικόνα πριν" hidden><figcaption>ΠΡΙΝ</figcaption></figure><figure><svg id="svg-after" viewBox="0 0 280 150" role="img" aria-label="Σκίτσο μεντεσέ μετά"><path fill="#dbe7e5" d="M0 0h280v150H0z"/><path fill="#899e9a" d="M47 25h85v100H47zM140 25h85v100h-85z"/><path fill="#405858" d="M87 58h100v33H87z"/><circle cx="117" cy="74" r="4" fill="#dbe7e5"/><circle cx="157" cy="74" r="4" fill="#dbe7e5"/></svg><img id="img-after" alt="Εικόνα μετά" hidden><figcaption>ΜΕΤΑ</figcaption></figure></div>
+<div class="stamp"><strong>Προσχέδιο προς έγκριση.</strong> Ενδεικτικά δεδομένα και σκίτσα, όχι πραγματική επίσκεψη ή πιστοποίηση.</div>
+<div class="control"><button type="button" class="secondary" id="print">Εκτύπωση / PDF</button></div>
+</section></div><footer>Δείγμα από τον <a href="/">Σπύρο Ράπτη</a>. Χωρίς λογαριασμό, αποθήκευση ή αποστολή στοιχείων.</footer></main>
+<script>
+const el=(x)=>document.getElementById(x);
+const fields=['site','day','issue','repair','follow'];
+function render(){for(const f of fields){let v=el(f).value.trim();
+ if(f==='day'&&v) v=v.split('-').reverse().join('/');
+ el('r'+f).textContent=v||'—';
+}}
+el('entry').addEventListener('submit',e=>{e.preventDefault();render();});
+el('entry').addEventListener('input',e=>{if(fields.includes(e.target.id))render();});
+for(const f of ['before','after']){let url;
+ el(f).addEventListener('change',()=>{const file=el(f).files[0], img=el('img-'+f), svg=el('svg-'+f);
+ if(url){URL.revokeObjectURL(url);url=undefined;}
+ if(file&&file.type.startsWith('image/')){url=URL.createObjectURL(file);img.src=url;img.hidden=false;svg.style.display='none';}
+ else{img.removeAttribute('src');img.hidden=true;svg.style.display='';}
+ });}
+el('print').addEventListener('click',()=>{render();window.print();});
+render();
+</script>
+</html>
