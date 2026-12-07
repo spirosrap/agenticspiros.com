@@ -3,7 +3,19 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v16.0.0`.
+Current release: `v17.0.0`.
+
+Version 17.0.0 takes Kalathi Timon out of the hero and the case studies. Its
+PosoKanei price catalogue was withdrawn on 7 December 2026, after the PosoKanei
+team said the data cannot be redistributed through third-party apps. The site
+keeps a dated note that links to the notice on kalathitimon.com and a "Retired"
+row in the project index (`id="kalathi"`); the note about the 0.39.7 refresh
+and the supermarket price feed pilot are gone. Folio leads the hero with a
+light-theme overview and its case study names 17.0; both screenshots were
+captured on 7 December 2026 from a separate demo instance on a fictional
+ledger. Fleetlight names Linux 0.15.1. The social preview image is new
+(`assets/site-v17-og.jpg`). Earlier Kalathi Timon screenshots remain under
+`assets/` but the page no longer uses them.
 
 Version 16.0.0 adds Folio (source in `spirosrap/folio`) as the third case
 study. Its overview screenshot was captured on 4 December 2026 from a separate
@@ -45,8 +57,8 @@ continues with a services section, three case studies with facts, stack and
 expandable release notes, a four-step process, a dated activity timeline, the
 project index, and an about section with working principles and toolbox.
 
-Featured versions: Kalathi Timon 0.39.7, Fleetlight for Linux 0.12.0 and
-Folio 15.1. The activity section covers work through 3 December 2026; older entries sit behind
+Featured versions: Fleetlight for Linux 0.15.1 and Folio 17.0. The activity
+section covers work through 7 December 2026; older entries sit behind
 a native disclosure. Markets tooling stays explicitly labeled as earlier work.
 
 The page uses four self-hosted woff2 font files (about 96 KB in total, latin
@@ -55,8 +67,8 @@ progressive-enhancement script for navigation state and scroll reveals. All
 content and disclosures work without JavaScript. There are no third-party
 runtime resources or analytics.
 
-Content was checked on 4 December 2026 against repository commits, public
-READMEs, the live catalogue status, and the public CV. The activity summaries
+Content was checked on 7 December 2026 against repository commits, public
+READMEs, the notice on kalathitimon.com, and the public CV. The activity summaries
 exclude private host identities, infrastructure addresses, account details,
 and review data.
 
