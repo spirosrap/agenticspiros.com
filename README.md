@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v17.0.0`.
+Current release: `v17.1.0`.
+
+Version 17.1.0 brings Plex Open back as the third case study, with the copy
+and the drawn playback visual it had up to 15.4.0, and removes its row from the
+project index. The case studies now run Folio, Fleetlight, Plex Open.
 
 Version 17.0.0 takes Kalathi Timon out of the hero and the case studies. Its
 PosoKanei price catalogue was withdrawn on 7 December 2026, after the PosoKanei
