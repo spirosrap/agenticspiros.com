@@ -1,3 +1,4 @@
+import re
 import unittest
 from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
@@ -7,6 +8,7 @@ from scripts.deploy import allowed, collect, publish, validate, verify_live
 LOCALIZED_PAGES = {
     "de/index.html": b"german",
     "el/index.html": b"greek",
+    "fr/index.html": b"french",
     "it/index.html": b"italian",
     "ja/index.html": b"japanese",
     "ko/index.html": b"korean",
@@ -27,6 +29,20 @@ class DeploymentTests(unittest.TestCase):
 
     def test_repository_validates(self):
         self.assertTrue({"index.html", *LOCALIZED_PAGES} <= collect().keys())
+
+    def test_language_menu_order_and_english_default(self):
+        expected_options = [
+            ("en", "English"), ("el", "Ελληνικά"), ("it", "Italiano"), ("de", "Deutsch"),
+            ("fr", "Français"), ("ja", "日本語"), ("ko", "한국어"),
+        ]
+        files = collect()
+        for filename in ("index.html", *LOCALIZED_PAGES):
+            with self.subTest(filename=filename):
+                html = files[filename].decode()
+                menu = re.search(r'<details class="language-menu">(.*?)</details>', html, re.S)
+                self.assertIsNotNone(menu)
+                self.assertEqual(re.findall(r'hreflang="([a-z]+)"[^>]*><img[^>]*>([^<]+)</a>', menu[1]), expected_options)
+                self.assertIn('hreflang="x-default" href="https://agenticspiros.com/"', html)
 
     def test_mismatched_version_fails(self):
         files = collect()

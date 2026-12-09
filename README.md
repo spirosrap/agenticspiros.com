@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v17.7.0`.
+Current release: `v17.8.0`.
+
+Version 17.8.0 adds the French portfolio at `/fr/` and its flag in the
+header. English remains the default at `/`. The menu order is English,
+Ελληνικά, Italiano, Deutsch, Français, 日本語, and 한국어.
 
 Version 17.7.0 adds the German portfolio at `/de/` and the German flag
 and label in the header language menu. English remains the default at `/`.
@@ -108,15 +112,15 @@ and review data.
 
 ## Local preview
 
-Run a local HTTP server to preview all six languages:
+Run a local HTTP server to preview all seven languages:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Open `http://127.0.0.1:4173/` for English, `/el/` for Greek, `/it/` for
-Italian, `/ja/` for Japanese, `/ko/` for Korean or `/de/` for German. Update all
-six pages when changing portfolio content or contact details.
+Open `http://127.0.0.1:4173/` for English, `/el/` for Greek, `/it/` for Italian,
+`/de/` for German, `/fr/` for French, `/ja/` for Japanese, or `/ko/` for Korean.
+Update all seven pages when changing portfolio content or contact details.
 
 ## Source anchors
 
@@ -135,7 +139,7 @@ are available from the **Deploy personal site** GitHub Actions workflow.
 The production environment holds `FTP_HOST`, `FTP_USERNAME` and `FTP_PASSWORD`
 for the site-scoped account. Never commit their values. Deployments use verified
 explicit FTPS, stage and byte-check files before publishing, replace the
-English homepage last, and verify all six pages over HTTPS. Concurrent deployments
+English homepage last, and verify all seven pages over HTTPS. Concurrent deployments
 are serialized.
 `release.json` records the deployed commit and version. A failed verification
 fails the workflow; check the Actions result rather than assuming a push is live.
@@ -158,6 +162,7 @@ domain or subdomain by uploading these files to the domain document root:
 - `ja/index.html`
 - `ko/index.html`
 - `de/index.html`
+- `fr/index.html`
 - `VERSION`
 - `.htaccess`
 - `robots.txt`

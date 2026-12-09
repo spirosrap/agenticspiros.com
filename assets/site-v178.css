@@ -8,7 +8,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 html[lang="el"]{--mono:var(--sans)}
 html[lang="ja"]{--sans:"IBM Plex Sans","Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans CJK JP",ui-sans-serif,system-ui,sans-serif;--mono:var(--sans);line-break:strict}
 html[lang="ko"]{--sans:"IBM Plex Sans","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",ui-sans-serif,system-ui,sans-serif;--mono:var(--sans);word-break:keep-all;overflow-wrap:anywhere}
-html[lang="de"] main{hyphens:auto;overflow-wrap:anywhere}
+html:is([lang="de"],[lang="fr"]) main{hyphens:auto;overflow-wrap:anywhere}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,h4,p,figure,dl,dd,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -42,8 +42,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .language-menu summary:hover,.language-menu[open] summary{border-color:var(--mint-2);color:var(--mint)}
 .language-menu[open] summary::after{transform:translateY(1px) rotate(225deg)}
 .site-nav .language-menu :is(summary,a):focus-visible{outline-color:var(--mint-2)}
-.language-menu ul{position:absolute;z-index:1;inset-inline-end:0;top:calc(100% + 8px);min-width:140px;padding:5px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:var(--night-2);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.language-menu ul{position:absolute;z-index:1;inset-inline-end:0;top:calc(100% + 8px);min-width:140px;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;padding:5px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:var(--night-2);box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .site-nav .language-menu a{display:flex;align-items:center;gap:9px;min-height:36px;padding:6px 10px;white-space:nowrap}
+.site-nav .language-menu a:focus-visible{outline-offset:0}
 .site-nav .language-menu a[aria-current="page"]{background:rgba(143,214,182,.12);color:var(--mint);font-weight:600}
 .language-flag{width:18px;height:12px;object-fit:contain;flex:none}
 .hero{position:relative;isolation:isolate;background:var(--night);color:#fff;overflow:hidden}
