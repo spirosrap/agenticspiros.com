@@ -18,6 +18,7 @@ PORTFOLIO_PAGES = {
     "el/index.html": ("el", "el/"),
     "it/index.html": ("it", "it/"),
     "ja/index.html": ("ja", "ja/"),
+    "ko/index.html": ("ko", "ko/"),
 }
 REQUIRED_PUBLIC_FILES = {"VERSION", "robots.txt", ".htaccess", *PORTFOLIO_PAGES}
 ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".woff2", ".css", ".js"}

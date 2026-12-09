@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="build-version" content="17.5.0" />
+  <meta name="build-version" content="17.6.0" />
   <meta name="description" content="スピロス・ラプティスは、フリーランスのソフトウェア・システムエンジニアです。Web製品、ネイティブアプリ、自動化ツール、実務で使えるAIワークフローを開発します。" />
   <meta name="theme-color" content="#0a100e" />
   <link rel="canonical" href="https://agenticspiros.com/ja/" />
@@ -11,11 +11,13 @@
   <link rel="alternate" hreflang="el" href="https://agenticspiros.com/el/" />
   <link rel="alternate" hreflang="it" href="https://agenticspiros.com/it/" />
   <link rel="alternate" hreflang="ja" href="https://agenticspiros.com/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://agenticspiros.com/ko/" />
   <link rel="alternate" hreflang="x-default" href="https://agenticspiros.com/" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="en_GB" />
   <meta property="og:locale:alternate" content="el_GR" />
   <meta property="og:locale:alternate" content="it_IT" />
+  <meta property="og:locale:alternate" content="ko_KR" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="スピロス・ラプティス — ソフトウェア・システムエンジニア" />
   <meta property="og:description" content="現場で使えるソフトウェア。安定して動くシステム。Web製品、ネイティブアプリ、自動化、実務に役立つAIワークフロー。" />
@@ -30,7 +32,7 @@
   <link rel="icon" href="../assets/favicon-48.webp" type="image/webp" />
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plex-sans-latin-v1.woff2" crossorigin />
   <link rel="preload" as="image" href="../assets/folio-v170-light-1440.webp" imagesrcset="../assets/folio-v170-light-800.webp 800w, ../assets/folio-v170-light-1440.webp 1440w" imagesizes="(max-width:960px) calc(100vw - 40px), 600px" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="../assets/site-v175.css" />
+  <link rel="stylesheet" href="../assets/site-v176.css" />
   <script src="../assets/site-v173.js" defer></script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"スピロス・ラプティス","url":"https://agenticspiros.com/","jobTitle":"フリーランスのソフトウェア・システムエンジニア","telephone":"+19898637973","email":"hello@agenticspiros.com","address":{"@type":"PostalAddress","addressLocality":"テッサロニキ","addressCountry":"GR"},"sameAs":["https://github.com/spirosrap","https://x.com/srdevb"],"knowsAbout":["ソフトウェア開発","Webアプリケーション","macOS","iOS","Android","Linux","ワークフローの自動化","AIを活用したワークフロー"],"alternateName":"Spiros Raptis"}
@@ -50,6 +52,7 @@
             <li><a href="../el/" hreflang="el" lang="el"><img class="language-flag" src="../assets/flag-gr-v1.png" width="18" height="12" alt="" />Ελληνικά</a></li>
             <li><a href="../it/" hreflang="it" lang="it"><img class="language-flag" src="../assets/flag-it-v1.png" width="18" height="12" alt="" />Italiano</a></li>
             <li><a href="./" hreflang="ja" lang="ja" aria-current="page"><img class="language-flag" src="../assets/flag-jp-v1.png" width="18" height="12" alt="" />日本語</a></li>
+            <li><a href="../ko/" hreflang="ko" lang="ko"><img class="language-flag" src="../assets/flag-kr-v1.png" width="18" height="12" alt="" />한국어</a></li>
           </ul>
         </details>
       </nav>
@@ -206,7 +209,7 @@
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / 最近の取り組み</p><h2 id="updates-title">リリースの合間に<br />進めていること</h2><p>製品、ネイティブツール、基盤システムの最近のリリースを、新しい順に紹介します。</p></div>
         <div class="notes-list">
           <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">Folio</span><h3>FolioがMacアプリに。</h3><p>Folio for Macは、サーバーを内蔵し、同じダッシュボードを独立したウィンドウで表示するアプリです。価格アラートはMacの通知に届き、別の端末で動くFolioのポートフォリオも表示できます。元のFolioのファイルをそのまま使用し、差分があるとビルドを停止します。</p><a class="text-link" href="https://github.com/spirosrap/folio-macos">Folio for Macを見る <span aria-hidden="true">↗</span></a></div></article>
-          <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">このサイト</span><h3>4言語に対応し、公開結果も自動で確認。</h3><p>このサイトは英語、ギリシャ語、イタリア語、日本語で読めます。リポジトリへのプッシュでテストが走り、各ファイルを仮名でアップロードして内容を照合します。トップページは最後に置き換え、公開後に4言語のページをHTTPSで取得してコミットと一致することを確認します。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/main/scripts/deploy.py">デプロイスクリプトを読む <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">このサイト</span><h3>5言語に対応し、公開結果も自動で確認。</h3><p>このサイトは英語、ギリシャ語、イタリア語、日本語、韓国語で読めます。リポジトリへのプッシュでテストが走り、各ファイルを仮名でアップロードして内容を照合します。トップページは最後に置き換え、公開後に5言語のページをHTTPSで取得してコミットと一致することを確認します。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/main/scripts/deploy.py">デプロイスクリプトを読む <span aria-hidden="true">↗</span></a></div></article>
           <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">エージェント用スキル</span><h3>コーディングエージェント向けのスキルを検証して公開。</h3><p>CodexとOpenClaw向けの9つのスキルを公開しました。Hacker Newsの検索から、再生中の音声にギリシャ語字幕のタイミングを合わせる作業まで扱います。それぞれに手順と前提条件を記載しています。旧バックアップにあった2件はマルウェア活動に言及していたため、公開対象から外しました。</p><a class="text-link" href="https://github.com/spirosrap/agent-skills">スキル一覧を見る <span aria-hidden="true">↗</span></a></div></article>
           <article class="note"><time datetime="2026-12-08">2026年12月8日</time><div><span class="note-tag">Fleetlight</span><h3>Google AIの利用枠をCodex、Claude、Cursorと並べて表示。</h3><p>Fleetlight for Linux 0.16では4つ目のカードとして、Antigravity CLIが報告するGoogle AIサブスクリプションの5時間枠と週間枠を表示します。npmのタグが遅れ、全端末が1リリース分古い状態だったため、Claude Codeの更新には公式のリリースチャンネルを参照するようにしました。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/5f0b3a0">リリースを見る <span aria-hidden="true">↗</span></a></div></article>
           <article class="note"><time datetime="2026-12-07">2026年12月7日</time><div><span class="note-tag">Folio</span><h3>今の株価が織り込んでいること。</h3><p>Folio 17ではWorthページを追加しました。目標とする年率リターンと投資期間を選ぶと、各銘柄の現在の価格から、目標達成に必要な企業の将来利益を計算します。バージョン16では設定したルールをまとめて評価し、両立しないものを見つけます。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/f82ce24">リリースを見る <span aria-hidden="true">↗</span></a></div></article>
@@ -311,7 +314,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2026 スピロス・ラプティス</span>
-      <span>最終更新 2026年12月9日 · v17.5.0</span>
+      <span>最終更新 2026年12月9日 · v17.6.0</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">電話 +1 989 863 7973</a>

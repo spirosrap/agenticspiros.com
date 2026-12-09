@@ -3,7 +3,10 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v17.5.0`.
+Current release: `v17.6.0`.
+
+Version 17.6.0 adds the Korean portfolio at `/ko/` and the South Korean flag
+and label in the header language menu. English remains the default at `/`.
 
 Version 17.5.0 adds the Japanese portfolio at `/ja/` and the Japanese flag
 and label in the header language menu. English remains the default at `/`.
@@ -102,15 +105,15 @@ and review data.
 
 ## Local preview
 
-Run a local HTTP server to preview all four languages:
+Run a local HTTP server to preview all five languages:
 
 ```bash
 python3 -m http.server 4173
 ```
 
 Open `http://127.0.0.1:4173/` for English, `/el/` for Greek, `/it/` for
-Italian or `/ja/` for Japanese. Update all four pages when changing portfolio
-content or contact details.
+Italian, `/ja/` for Japanese or `/ko/` for Korean. Update all five pages when
+changing portfolio content or contact details.
 
 ## Source anchors
 
@@ -129,7 +132,7 @@ are available from the **Deploy personal site** GitHub Actions workflow.
 The production environment holds `FTP_HOST`, `FTP_USERNAME` and `FTP_PASSWORD`
 for the site-scoped account. Never commit their values. Deployments use verified
 explicit FTPS, stage and byte-check files before publishing, replace the
-English homepage last, and verify all four pages over HTTPS. Concurrent deployments
+English homepage last, and verify all five pages over HTTPS. Concurrent deployments
 are serialized.
 `release.json` records the deployed commit and version. A failed verification
 fails the workflow; check the Actions result rather than assuming a push is live.
@@ -150,6 +153,7 @@ domain or subdomain by uploading these files to the domain document root:
 - `el/index.html`
 - `it/index.html`
 - `ja/index.html`
+- `ko/index.html`
 - `VERSION`
 - `.htaccess`
 - `robots.txt`
