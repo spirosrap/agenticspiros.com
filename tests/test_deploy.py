@@ -6,13 +6,13 @@ from scripts.deploy import allowed, collect, publish, validate, verify_live
 
 class DeploymentTests(unittest.TestCase):
     def test_allowlist(self):
-        for path in ("index.html", "el/index.html", "it/index.html", "VERSION", "assets/.htaccess", "assets/fonts/example.woff2", "demos/example/index.html"):
+        for path in ("index.html", "el/index.html", "it/index.html", "ja/index.html", "VERSION", "assets/.htaccess", "assets/fonts/example.woff2", "demos/example/index.html"):
             self.assertTrue(allowed(path), path)
-        for path in (".env", ".git/config", "README.md", "deploy/backup.html", "screenshots/private.png", "demo/app.php", "assets/../secret.png", "/index.html", "assets/.secret.js", "assets/leak.env", "el/draft.html"):
+        for path in (".env", ".git/config", "README.md", "deploy/backup.html", "screenshots/private.png", "demo/app.php", "assets/../secret.png", "/index.html", "assets/.secret.js", "assets/leak.env", "el/draft.html", "ja/draft.html"):
             self.assertFalse(allowed(path), path)
 
     def test_repository_validates(self):
-        self.assertTrue({"index.html", "el/index.html", "it/index.html"} <= collect().keys())
+        self.assertTrue({"index.html", "el/index.html", "it/index.html", "ja/index.html"} <= collect().keys())
 
     def test_mismatched_version_fails(self):
         files = collect()
@@ -24,14 +24,14 @@ class DeploymentTests(unittest.TestCase):
         remote = Mock()
         files = {
             "index.html": b"english", "el/index.html": b"greek", "it/index.html": b"italian",
-            "VERSION": b"1", "assets/a.webp": b"image",
+            "ja/index.html": b"japanese", "VERSION": b"1", "assets/a.webp": b"image",
         }
         publish(remote, files, "a" * 40)
         calls = remote.method_calls
         self.assertTrue(all(c[0] == "stage" for c in calls[:len(files)]))
         self.assertEqual(calls[-1].args[0], "index.html")
         self.assertEqual(calls[-2].args[0], "VERSION")
-        self.assertEqual([call.args[0] for call in calls[-4:-2]], ["el/index.html", "it/index.html"])
+        self.assertEqual([call.args[0] for call in calls[-5:-2]], ["el/index.html", "it/index.html", "ja/index.html"])
 
     def test_failed_stage_never_publishes(self):
         remote = Mock()
@@ -45,10 +45,13 @@ class DeploymentTests(unittest.TestCase):
     def test_stale_localized_page_is_failure(self, urlopen, sleep):
         files = {
             "index.html": b"english", "el/index.html": b"greek", "it/index.html": b"italian",
-            "VERSION": b"1", "release.json": b"{}",
+            "ja/index.html": b"japanese", "VERSION": b"1", "release.json": b"{}",
         }
-        pages = {"/": files["index.html"], "/el/": files["el/index.html"], "/it/": files["it/index.html"]}
-        for stale_path in ("/el/", "/it/"):
+        pages = {
+            "/": files["index.html"], "/el/": files["el/index.html"],
+            "/it/": files["it/index.html"], "/ja/": files["ja/index.html"],
+        }
+        for stale_path in ("/el/", "/it/", "/ja/"):
             with self.subTest(stale_path=stale_path):
                 def fetch(request, timeout):
                     path = urlsplit(request.full_url).path
