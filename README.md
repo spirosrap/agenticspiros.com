@@ -3,7 +3,17 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v17.3.0`.
+Current release: `v17.4.0`.
+
+Version 17.4.0 brings the content up to 9 December 2026 in all three
+languages. The Folio case study shows Folio for Mac (`docs/folio-mac.png` in
+`spirosrap/folio-macos`, a made-up portfolio) and links to the Mac app. The
+Fleetlight case study counts four editions with Fleetlight for iPhone, names
+Linux 0.16.4, and shows the Scheduled jobs page (`docs/screenshot-jobs.png` in
+`spirosrap/fleetlight-linux`, fictional demo data). Five new recent-work notes
+cover 6 to 9 December 2026, and the Fable Piano and CHIMERA notes move behind
+the Earlier work disclosure. The project index gains Agent skills; the proof
+strip, services, toolbox, and structured data now name iOS.
 
 Version 17.3.0 adds an Italian portfolio at `/it/`. English remains the
 default at `/`, and the header language menu shows English, Greek and Italian
@@ -74,15 +84,15 @@ continues with a services section, three case studies with facts, stack and
 expandable release notes, a four-step process, a dated activity timeline, the
 project index, and an about section with working principles and toolbox.
 
-Featured versions: Fleetlight for Linux 0.15.1 and Folio 17.0. The activity
-section covers work through 7 December 2026; older entries sit behind
+Featured versions: Fleetlight for Linux 0.16.4 and Folio 17.0. The activity
+section covers work through 9 December 2026; older entries sit behind
 a native disclosure. Markets tooling stays explicitly labeled as earlier work.
 
 The site uses self-hosted Latin and Greek fonts, responsive local images, and
 shared CSS and JavaScript. Content, disclosures, and language links work
 without JavaScript. There are no third-party runtime resources or analytics.
 
-Content was checked on 7 December 2026 against repository commits, public
+Content was checked on 9 December 2026 against repository commits, public
 READMEs, the notice on kalathitimon.com, and the public CV. The activity summaries
 exclude private host identities, infrastructure addresses, account details,
 and review data.
