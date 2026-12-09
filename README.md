@@ -3,7 +3,10 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v17.1.1`.
+Current release: `v17.1.2`.
+
+Version 17.1.2 replaces the pending Greek contact number with the US number
+in the contact section, footer, and structured data.
 
 Version 17.1.1 publishes direct phone and email links in the contact section
 and footer, including the note that calls are answered by an AI assistant.
