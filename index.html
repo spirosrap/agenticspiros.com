@@ -237,11 +237,20 @@ figcaption{display:flex;justify-content:space-between;gap:14px;margin-top:14px;f
 .contact .eyebrow{color:#a9c6b7}
 .contact .eyebrow::before{background:var(--mint-2)}
 .contact h2{font-size:48px;max-width:720px;margin-top:22px}
-.contact-grid p:last-child{color:var(--night-text);margin-top:20px;max-width:540px;font-size:16.5px}
+.contact-intro{color:var(--night-text);margin-top:20px;max-width:540px;font-size:16.5px}
 .contact-links{display:flex;gap:12px;white-space:nowrap;flex-wrap:wrap}
+.direct-contact{display:grid;justify-items:start;gap:8px;min-width:0}
+.direct-contact a{display:inline-block;max-width:100%;padding-block:4px;font-weight:600;line-height:1.5;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.contact-card .direct-contact{margin-top:24px}
+.contact-card .direct-contact a{color:var(--mint)}
+.contact-card .direct-contact a:focus-visible{outline-color:var(--mint-2)}
+.contact-note{max-width:44ch;font-size:13.5px}
+.contact-card .contact-note{color:var(--night-text)}
 .site-footer{background:var(--paper);color:var(--muted);border-top:1px solid var(--line)}
-.footer-inner{display:flex;justify-content:space-between;gap:24px;padding-block:26px;font:400 11.5px var(--mono)}
+.footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-block:26px;font:400 11.5px var(--mono)}
 .footer-inner a:hover{color:var(--ink)}
+.site-footer .direct-contact{gap:4px}
+.site-footer .contact-note{max-width:36ch;font:400 12px/1.5 var(--sans)}
 .js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 @media(max-width:1100px){
@@ -288,11 +297,12 @@ html{scroll-padding-top:76px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.frame,.index-row,.service,.project-links a{transition:none}.button:hover,a.frame:hover,.index-row:hover,.service:hover,.project-links a:hover{transform:none}.js [data-reveal]{opacity:1;transform:none;transition:none}}
 @media print{
 .site-header{position:static;background:white;color:black}.hero,.process,.contact-card{background:white;color:black}.hero::before,.hero::after,.process::after,.contact-card::before,.contact-card::after{display:none}h1 span,.hero-description,.hero-role,.proof dt,.proof dd,.step p,.step::before{color:black}
+.contact-card .direct-contact a,.contact-card .contact-note{color:black}
 .hero-actions,.status,.hero-visual,.release,.site-nav,.contact-links,.site-footer{display:none}.section{padding-block:24px}.project,.note,.index-row,.service{break-inside:avoid;box-shadow:none}.notes-intro{position:static}.js [data-reveal]{opacity:1;transform:none}
 }
   </style>
   <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Spiros Raptis","url":"https://agenticspiros.com/","jobTitle":"Independent Software and Systems Engineer","address":{"@type":"PostalAddress","addressLocality":"Thessaloniki","addressCountry":"GR"},"sameAs":["https://github.com/spirosrap","https://x.com/srdevb"],"knowsAbout":["Software engineering","Web applications","macOS","Android","Linux","Workflow automation","AI-assisted workflows"]}
+{"@context":"https://schema.org","@type":"Person","name":"Spiros Raptis","url":"https://agenticspiros.com/","jobTitle":"Independent Software and Systems Engineer","telephone":"+302311070031","email":"grokelos@mail.grokbot.com","address":{"@type":"PostalAddress","addressLocality":"Thessaloniki","addressCountry":"GR"},"sameAs":["https://github.com/spirosrap","https://x.com/srdevb"],"knowsAbout":["Software engineering","Web applications","macOS","Android","Linux","Workflow automation","AI-assisted workflows"]}
   </script>
 </head>
 <body>
@@ -531,10 +541,41 @@ html{scroll-padding-top:76px}
       </div>
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap"><div class="contact-card" data-reveal><div class="contact-grid"><div><p class="eyebrow">Have something worth building?</p><h2 id="contact-title">Let's make it work.</h2><p>A product idea, a workflow that keeps getting in the way, or a system that could be easier to run. Tell me what you are trying to get done.</p></div><div class="contact-links"><a class="button button-primary" href="https://x.com/srdevb">Message on X <span class="arrow" aria-hidden="true">↗</span></a><a class="button button-outline" href="https://github.com/spirosrap">GitHub <span class="arrow" aria-hidden="true">↗</span></a></div></div></div></div>
+      <div class="wrap">
+        <div class="contact-card" data-reveal>
+          <div class="contact-grid">
+            <div>
+              <p class="eyebrow">Have something worth building?</p>
+              <h2 id="contact-title">Let's make it work.</h2>
+              <p class="contact-intro">A product idea, a workflow that keeps getting in the way, or a system that could be easier to run. Tell me what you are trying to get done.</p>
+              <div class="direct-contact">
+                <div>
+                  <a href="tel:+302311070031" aria-describedby="contact-phone-note">Phone: +30 231 107 0031</a>
+                  <p class="contact-note" id="contact-phone-note">Calls are answered by my AI assistant, who takes a message and passes it to me right away.</p>
+                </div>
+                <a href="mailto:grokelos@mail.grokbot.com">Email: grokelos@mail.grokbot.com</a>
+              </div>
+            </div>
+            <div class="contact-links"><a class="button button-primary" href="https://x.com/srdevb">Message on X <span class="arrow" aria-hidden="true">↗</span></a><a class="button button-outline" href="https://github.com/spirosrap">GitHub <span class="arrow" aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Spiros Raptis</span><span>Updated 7 December 2026 · v17.1.0</span><a href="https://github.com/spirosrap/agenticspiros.com">Site source <span aria-hidden="true">↗</span></a></div></footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Spiros Raptis</span>
+      <span>Updated 7 December 2026 · v17.1.0</span>
+      <div class="direct-contact">
+        <div>
+          <a href="tel:+302311070031" aria-describedby="footer-phone-note">Phone: +30 231 107 0031</a>
+          <p class="contact-note" id="footer-phone-note">Calls are answered by my AI assistant, who takes a message and passes it to me right away.</p>
+        </div>
+        <a href="mailto:grokelos@mail.grokbot.com">Email: grokelos@mail.grokbot.com</a>
+      </div>
+      <a href="https://github.com/spirosrap/agenticspiros.com">Site source <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
   <script>
     const navigation = [...document.querySelectorAll(".site-nav a")];
     const sections = navigation.map(link => document.querySelector(link.hash));
