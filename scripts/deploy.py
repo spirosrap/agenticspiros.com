@@ -13,7 +13,11 @@ import time
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-PORTFOLIO_PAGES = {"index.html": ("en", ""), "el/index.html": ("el", "el/")}
+PORTFOLIO_PAGES = {
+    "index.html": ("en", ""),
+    "el/index.html": ("el", "el/"),
+    "it/index.html": ("it", "it/"),
+}
 REQUIRED_PUBLIC_FILES = {"VERSION", "robots.txt", ".htaccess", *PORTFOLIO_PAGES}
 ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".woff2", ".css", ".js"}
 SITE = "https://agenticspiros.com/"

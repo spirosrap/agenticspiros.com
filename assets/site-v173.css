@@ -32,9 +32,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .site-nav a:hover,.site-nav a[aria-current="location"]{background:rgba(255,255,255,.08);color:#fff}
 .site-nav .nav-contact{margin-left:10px;padding:9px 16px;background:#fff;color:var(--ink);font-weight:600}
 .site-nav .nav-contact:hover,.site-nav .nav-contact[aria-current="location"]{background:var(--mint);color:var(--ink)}
-.site-nav .language-switch{display:inline-grid;place-items:center;flex:none;min-width:36px;min-height:36px;margin-left:6px;padding:0;border:1px solid rgba(255,255,255,.28);color:#fff;font:600 12px var(--mono)}
-.site-nav .language-switch:hover{border-color:var(--mint-2);color:var(--mint)}
-.site-nav .language-switch:focus-visible{outline-color:var(--mint-2)}
+.language-menu{position:relative;flex:none;margin-left:6px}
+.language-menu summary{display:flex;align-items:center;justify-content:center;gap:6px;min-width:36px;min-height:36px;padding:0 8px;border:1px solid rgba(255,255,255,.28);border-radius:8px;color:#fff;font:600 12px var(--mono);list-style:none;cursor:pointer}
+.language-menu summary::-webkit-details-marker{display:none}
+.language-menu summary::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-1px) rotate(45deg)}
+.language-menu summary:hover,.language-menu[open] summary{border-color:var(--mint-2);color:var(--mint)}
+.language-menu[open] summary::after{transform:translateY(1px) rotate(225deg)}
+.site-nav .language-menu :is(summary,a):focus-visible{outline-color:var(--mint-2)}
+.language-menu ul{position:absolute;z-index:1;inset-inline-end:0;top:calc(100% + 8px);min-width:140px;padding:5px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:var(--night-2);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.site-nav .language-menu a{display:flex;align-items:center;gap:9px;min-height:36px;padding:6px 10px;white-space:nowrap}
+.site-nav .language-menu a[aria-current="page"]{background:rgba(143,214,182,.12);color:var(--mint);font-weight:600}
+.language-flag{width:18px;height:12px;object-fit:contain;flex:none}
 .hero{position:relative;isolation:isolate;background:var(--night);color:#fff;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 70% 20%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 75% 80% at 70% 20%,#000 20%,transparent 75%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(820px 520px at 6% 0%,rgba(34,160,111,.26),transparent 65%),radial-gradient(700px 460px at 92% 78%,rgba(34,160,111,.16),transparent 70%);pointer-events:none}
@@ -269,8 +277,11 @@ html{scroll-padding-top:76px}
 .about h2{font-size:29px}.about-lede{font-size:18px}.profile > div,.toolbox > div{grid-template-columns:1fr;gap:2px}.toolbox > div{gap:6px}.toolbox h3{line-height:1.6}.principles{grid-template-columns:1fr}
 .contact{padding-block:60px}.contact-card{padding:40px 26px;border-radius:18px}.contact h2{font-size:31px}.contact-grid{gap:26px}.footer-inner{flex-wrap:wrap;gap:12px}.footer-inner span{flex-basis:100%}
 }
+@media(max-width:500px){
+.language-menu summary{gap:4px;padding-inline:4px}.language-code{display:none}
+}
 @media(max-width:400px){
-.header-inner{width:calc(100% - 24px);gap:8px}.site-nav .nav-contact{margin-left:2px;padding-inline:8px}.site-nav .language-switch{margin-left:3px}
+.header-inner{width:calc(100% - 24px);gap:8px}.site-nav .nav-contact{margin-left:2px;padding-inline:8px}.language-menu{margin-left:3px}
 .site-nav a{padding:8px 8px}h1{font-size:28px}.hero-description{font-size:15.5px}.button{padding-inline:16px}
 .section-heading h2,.notes-intro h2,.about h2{font-size:26px}.steps{grid-template-columns:1fr}.step,.step+.step{padding-left:0;border-left:0}.step::after,.step+.step::after{left:0}
 .facts{grid-template-columns:1fr}.facts > div,.facts > div+div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;padding:11px 0;border-left:0}.facts > div+div{border-top:1px solid var(--line)}.facts dd{margin-top:0}

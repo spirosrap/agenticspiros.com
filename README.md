@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v17.2.0`.
+Current release: `v17.3.0`.
+
+Version 17.3.0 adds an Italian portfolio at `/it/`. English remains the
+default at `/`, and the header language menu shows English, Greek and Italian
+with flag icons. The site serves its flag images locally. [Flagcdn](https://flagcdn.com/)
 
 Version 17.2.0 adds a Greek portfolio at `/el/` and an ΕΛ / EN link in the
 header. Both versions share the same styles, navigation, and images.
@@ -85,14 +89,14 @@ and review data.
 
 ## Local preview
 
-Run a local HTTP server to preview both languages:
+Run a local HTTP server to preview all three languages:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Open `http://127.0.0.1:4173/` for English or `http://127.0.0.1:4173/el/`
-for Greek. Update both pages when changing portfolio content or contact details.
+Open `http://127.0.0.1:4173/` for English, `/el/` for Greek or `/it/` for
+Italian. Update all three pages when changing portfolio content or contact details.
 
 ## Source anchors
 
@@ -111,7 +115,7 @@ are available from the **Deploy personal site** GitHub Actions workflow.
 The production environment holds `FTP_HOST`, `FTP_USERNAME` and `FTP_PASSWORD`
 for the site-scoped account. Never commit their values. Deployments use verified
 explicit FTPS, stage and byte-check files before publishing, replace the
-English homepage last, and verify both pages over HTTPS. Concurrent deployments
+English homepage last, and verify all three pages over HTTPS. Concurrent deployments
 are serialized.
 `release.json` records the deployed commit and version. A failed verification
 fails the workflow; check the Actions result rather than assuming a push is live.
@@ -119,7 +123,7 @@ fails the workflow; check the Actions result rather than assuming a push is live
 Only tracked public files in the explicit deployment allowlist are uploaded.
 Remote files are never recursively deleted, preserving unrelated hosted apps.
 For rollback, revert the relevant site commit and push to `main`.
-Keep `VERSION`, both HTML build versions and footers, and this release note consistent
+Keep `VERSION`, the HTML build versions and footers, and this release note consistent
 when bumping releases; deployment does not silently create version commits.
 
 Local checks: `python3 -m unittest discover -s tests -v` and
@@ -130,6 +134,7 @@ domain or subdomain by uploading these files to the domain document root:
 
 - `index.html`
 - `el/index.html`
+- `it/index.html`
 - `VERSION`
 - `.htaccess`
 - `robots.txt`

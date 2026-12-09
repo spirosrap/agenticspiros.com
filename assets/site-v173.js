@@ -1,10 +1,27 @@
-const languageSwitch = document.querySelector(".language-switch");
-function syncLanguageLink() {
-  languageSwitch.hash = window.location.hash;
+const languageMenu = document.querySelector(".language-menu");
+const languageToggle = languageMenu.querySelector("summary");
+const languageLinks = [...languageMenu.querySelectorAll("a")];
+function syncLanguageLinks() {
+  languageLinks.forEach(link => { link.hash = window.location.hash; });
 }
-syncLanguageLink();
-window.addEventListener("hashchange", syncLanguageLink);
-languageSwitch.addEventListener("click", syncLanguageLink);
+syncLanguageLinks();
+window.addEventListener("hashchange", syncLanguageLinks);
+languageMenu.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  link.hash = window.location.hash;
+  languageMenu.open = false;
+  if (link.getAttribute("aria-current") === "page") languageToggle.focus();
+});
+languageMenu.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || !languageMenu.open) return;
+  event.preventDefault();
+  languageMenu.open = false;
+  languageToggle.focus();
+});
+document.addEventListener("click", event => {
+  if (languageMenu.open && !languageMenu.contains(event.target)) languageMenu.open = false;
+});
 
 const navigation = [...document.querySelectorAll('.site-nav a[href^="#"]')];
 const sections = navigation.map(link => document.querySelector(link.hash));
