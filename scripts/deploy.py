@@ -13,7 +13,8 @@ import time
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_ROOT_FILES = {"index.html", "VERSION", "robots.txt", ".htaccess"}
+PORTFOLIO_PAGES = {"index.html": ("en", ""), "el/index.html": ("el", "el/")}
+REQUIRED_PUBLIC_FILES = {"VERSION", "robots.txt", ".htaccess", *PORTFOLIO_PAGES}
 ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".woff2", ".css", ".js"}
 SITE = "https://agenticspiros.com/"
 
@@ -22,7 +23,7 @@ def allowed(path):
     parts = PurePosixPath(path).parts
     if not parts or path.startswith("/") or ".." in parts or any(c in path for c in "\r\n\\"):
         return False
-    if path in PUBLIC_ROOT_FILES or path == "assets/.htaccess":
+    if path in REQUIRED_PUBLIC_FILES or path == "assets/.htaccess":
         return True
     if any(part.startswith(".") for part in parts):
         return False
@@ -44,17 +45,20 @@ def collect(root=ROOT):
 
 
 def validate(files):
-    if not PUBLIC_ROOT_FILES <= files.keys():
+    if not REQUIRED_PUBLIC_FILES <= files.keys():
         raise ValueError("Required public files are missing")
     version = files["VERSION"].decode().strip()
-    html = files["index.html"].decode()
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("VERSION must be a semantic version")
-    if f'name="build-version" content="{version}"' not in html or f"v{version}" not in html:
-        raise ValueError("VERSION, build metadata and visible version must agree")
-    for asset in re.findall(r"assets/[a-zA-Z0-9_./-]+", html):
-        if asset not in files:
-            raise ValueError(f"Missing tracked asset: {asset}")
+    for filename, (language, _) in PORTFOLIO_PAGES.items():
+        html = files[filename].decode()
+        if f'<html lang="{language}">' not in html:
+            raise ValueError(f"Incorrect page language: {filename}")
+        if f'name="build-version" content="{version}"' not in html or f"v{version}" not in html:
+            raise ValueError(f"VERSION, build metadata and visible version must agree: {filename}")
+        for asset in re.findall(r"assets/[a-zA-Z0-9_./-]+", html):
+            if asset not in files:
+                raise ValueError(f"Missing tracked asset in {filename}: {asset}")
 
 
 class Remote:
@@ -101,16 +105,16 @@ def publish(remote, files, sha):
 
 
 def verify_live(files, sha):
-    targets = {name: files[name] for name in ("index.html", "VERSION", "release.json")}
+    targets = {path: files[filename] for filename, (_, path) in PORTFOLIO_PAGES.items()}
+    targets.update({name: files[name] for name in ("VERSION", "release.json")})
     for attempt in range(18):
         try:
-            for name, expected in targets.items():
-                path = "" if name == "index.html" else name
+            for path, expected in targets.items():
                 request = urllib.request.Request(SITE + path + "?deploy=" + sha,
                                                  headers={"Cache-Control": "no-cache", "User-Agent": "PortfolioRelease/1.0"})
                 with urllib.request.urlopen(request, timeout=20) as response:
                     if response.read() != expected:
-                        raise ValueError(f"Live bytes differ: {name}")
+                        raise ValueError(f"Live bytes differ: /{path}")
             return
         except (OSError, ValueError) as error:
             if attempt == 17:

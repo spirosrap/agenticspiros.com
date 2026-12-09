@@ -3,7 +3,10 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v17.1.2`.
+Current release: `v17.2.0`.
+
+Version 17.2.0 adds a Greek portfolio at `/el/` and an ΕΛ / EN link in the
+header. Both versions share the same styles, navigation, and images.
 
 Version 17.1.2 replaces the pending Greek contact number with the US number
 in the contact section, footer, and structured data.
@@ -71,11 +74,9 @@ Featured versions: Fleetlight for Linux 0.15.1 and Folio 17.0. The activity
 section covers work through 7 December 2026; older entries sit behind
 a native disclosure. Markets tooling stays explicitly labeled as earlier work.
 
-The page uses four self-hosted woff2 font files (about 96 KB in total, latin
-and Greek subsets), responsive local images, inline CSS, and a small
-progressive-enhancement script for navigation state and scroll reveals. All
-content and disclosures work without JavaScript. There are no third-party
-runtime resources or analytics.
+The site uses self-hosted Latin and Greek fonts, responsive local images, and
+shared CSS and JavaScript. Content, disclosures, and language links work
+without JavaScript. There are no third-party runtime resources or analytics.
 
 Content was checked on 7 December 2026 against repository commits, public
 READMEs, the notice on kalathitimon.com, and the public CV. The activity summaries
@@ -84,13 +85,14 @@ and review data.
 
 ## Local preview
 
-Open `index.html` directly in a browser, or run a simple local server:
+Run a local HTTP server to preview both languages:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Then visit `http://127.0.0.1:4173/`.
+Open `http://127.0.0.1:4173/` for English or `http://127.0.0.1:4173/el/`
+for Greek. Update both pages when changing portfolio content or contact details.
 
 ## Source anchors
 
@@ -108,15 +110,16 @@ are available from the **Deploy personal site** GitHub Actions workflow.
 
 The production environment holds `FTP_HOST`, `FTP_USERNAME` and `FTP_PASSWORD`
 for the site-scoped account. Never commit their values. Deployments use verified
-explicit FTPS, stage and byte-check files before publishing, replace the homepage
-last, and verify the release over HTTPS. Concurrent deployments are serialized.
+explicit FTPS, stage and byte-check files before publishing, replace the
+English homepage last, and verify both pages over HTTPS. Concurrent deployments
+are serialized.
 `release.json` records the deployed commit and version. A failed verification
 fails the workflow; check the Actions result rather than assuming a push is live.
 
 Only tracked public files in the explicit deployment allowlist are uploaded.
 Remote files are never recursively deleted, preserving unrelated hosted apps.
 For rollback, revert the relevant site commit and push to `main`.
-Keep `VERSION`, the HTML build-version/footer, and this release note consistent
+Keep `VERSION`, both HTML build versions and footers, and this release note consistent
 when bumping releases; deployment does not silently create version commits.
 
 Local checks: `python3 -m unittest discover -s tests -v` and
@@ -126,14 +129,13 @@ This is intentionally plain HTML/CSS. It can be deployed to any Plesk static
 domain or subdomain by uploading these files to the domain document root:
 
 - `index.html`
+- `el/index.html`
 - `VERSION`
 - `.htaccess`
 - `robots.txt`
 - `assets/` (including `assets/fonts/`)
 
 No Node build, database, WordPress theme edits, or plugin changes are required.
-The stylesheet and small interaction script are inline so the first viewport
-does not wait on extra text-resource requests.
 
 The root `.htaccess` disables Apache PageSpeed because the current Plesk host
 rewrites the homepage incorrectly when it is enabled. It also enables gzip for
