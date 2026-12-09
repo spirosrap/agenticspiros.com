@@ -8,6 +8,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 html[lang="el"]{--mono:var(--sans)}
 html[lang="ja"]{--sans:"IBM Plex Sans","Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans CJK JP",ui-sans-serif,system-ui,sans-serif;--mono:var(--sans);line-break:strict}
 html[lang="ko"]{--sans:"IBM Plex Sans","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",ui-sans-serif,system-ui,sans-serif;--mono:var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+html[lang="de"] main{hyphens:auto;overflow-wrap:anywhere}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,h4,p,figure,dl,dd,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}

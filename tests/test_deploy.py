@@ -4,15 +4,29 @@ from urllib.parse import urlsplit
 from scripts.deploy import allowed, collect, publish, validate, verify_live
 
 
+LOCALIZED_PAGES = {
+    "de/index.html": b"german",
+    "el/index.html": b"greek",
+    "it/index.html": b"italian",
+    "ja/index.html": b"japanese",
+    "ko/index.html": b"korean",
+}
+
+
 class DeploymentTests(unittest.TestCase):
     def test_allowlist(self):
-        for path in ("index.html", "el/index.html", "it/index.html", "ja/index.html", "ko/index.html", "VERSION", "assets/.htaccess", "assets/fonts/example.woff2", "demos/example/index.html"):
+        for path in ("index.html", *LOCALIZED_PAGES, "VERSION", "assets/.htaccess", "assets/fonts/example.woff2", "demos/example/index.html"):
             self.assertTrue(allowed(path), path)
-        for path in (".env", ".git/config", "README.md", "deploy/backup.html", "screenshots/private.png", "demo/app.php", "assets/../secret.png", "/index.html", "assets/.secret.js", "assets/leak.env", "el/draft.html", "ja/draft.html", "ko/draft.html"):
+        private_paths = (
+            ".env", ".git/config", "README.md", "deploy/backup.html", "screenshots/private.png",
+            "demo/app.php", "assets/../secret.png", "/index.html", "assets/.secret.js", "assets/leak.env",
+            *(filename.replace("index.html", "draft.html") for filename in LOCALIZED_PAGES),
+        )
+        for path in private_paths:
             self.assertFalse(allowed(path), path)
 
     def test_repository_validates(self):
-        self.assertTrue({"index.html", "el/index.html", "it/index.html", "ja/index.html", "ko/index.html"} <= collect().keys())
+        self.assertTrue({"index.html", *LOCALIZED_PAGES} <= collect().keys())
 
     def test_mismatched_version_fails(self):
         files = collect()
@@ -22,16 +36,14 @@ class DeploymentTests(unittest.TestCase):
 
     def test_homepage_published_last(self):
         remote = Mock()
-        files = {
-            "index.html": b"english", "el/index.html": b"greek", "it/index.html": b"italian",
-            "ja/index.html": b"japanese", "ko/index.html": b"korean", "VERSION": b"1", "assets/a.webp": b"image",
-        }
+        files = {"index.html": b"english", **LOCALIZED_PAGES, "VERSION": b"1", "assets/a.webp": b"image"}
         publish(remote, files, "a" * 40)
         calls = remote.method_calls
         self.assertTrue(all(c[0] == "stage" for c in calls[:len(files)]))
-        self.assertEqual(calls[-1].args[0], "index.html")
-        self.assertEqual(calls[-2].args[0], "VERSION")
-        self.assertEqual([call.args[0] for call in calls[-6:-2]], ["el/index.html", "it/index.html", "ja/index.html", "ko/index.html"])
+        self.assertEqual(
+            [call.args[0] for call in calls[len(files):]],
+            ["assets/a.webp", *sorted(LOCALIZED_PAGES), "VERSION", "index.html"],
+        )
 
     def test_failed_stage_never_publishes(self):
         remote = Mock()
@@ -43,15 +55,10 @@ class DeploymentTests(unittest.TestCase):
     @patch("scripts.deploy.time.sleep")
     @patch("scripts.deploy.urllib.request.urlopen")
     def test_stale_localized_page_is_failure(self, urlopen, sleep):
-        files = {
-            "index.html": b"english", "el/index.html": b"greek", "it/index.html": b"italian",
-            "ja/index.html": b"japanese", "ko/index.html": b"korean", "VERSION": b"1", "release.json": b"{}",
-        }
-        pages = {
-            "/": files["index.html"], "/el/": files["el/index.html"],
-            "/it/": files["it/index.html"], "/ja/": files["ja/index.html"], "/ko/": files["ko/index.html"],
-        }
-        for stale_path in ("/el/", "/it/", "/ja/", "/ko/"):
+        files = {"index.html": b"english", **LOCALIZED_PAGES, "VERSION": b"1", "release.json": b"{}"}
+        localized_routes = {"/" + filename.removesuffix("index.html"): body for filename, body in LOCALIZED_PAGES.items()}
+        pages = {"/": files["index.html"], **localized_routes}
+        for stale_path in localized_routes:
             with self.subTest(stale_path=stale_path):
                 def fetch(request, timeout):
                     path = urlsplit(request.full_url).path

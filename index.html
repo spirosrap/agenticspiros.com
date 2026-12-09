@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="build-version" content="17.6.0" />
+  <meta name="build-version" content="17.7.0" />
   <meta name="description" content="Spiros Raptis is an independent software and systems engineer building web products, native apps, automation, and practical AI workflows." />
   <meta name="theme-color" content="#0a100e" />
   <link rel="canonical" href="https://agenticspiros.com/" />
@@ -12,12 +12,14 @@
   <link rel="alternate" hreflang="it" href="https://agenticspiros.com/it/" />
   <link rel="alternate" hreflang="ja" href="https://agenticspiros.com/ja/" />
   <link rel="alternate" hreflang="ko" href="https://agenticspiros.com/ko/" />
+  <link rel="alternate" hreflang="de" href="https://agenticspiros.com/de/" />
   <link rel="alternate" hreflang="x-default" href="https://agenticspiros.com/" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:locale:alternate" content="el_GR" />
   <meta property="og:locale:alternate" content="it_IT" />
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="de_DE" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Spiros Raptis — Software & Systems Engineer" />
   <meta property="og:description" content="Software that ships. Systems that stay up. Web products, native apps, automation, and practical AI workflows." />
@@ -33,7 +35,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-mono-600-v1.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-sans-latin-v1.woff2" crossorigin />
   <link rel="preload" as="image" href="assets/folio-v170-light-1440.webp" imagesrcset="assets/folio-v170-light-800.webp 800w, assets/folio-v170-light-1440.webp 1440w" imagesizes="(max-width:960px) calc(100vw - 40px), 600px" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="assets/site-v176.css" />
+  <link rel="stylesheet" href="assets/site-v177.css" />
   <script src="assets/site-v173.js" defer></script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Spiros Raptis","url":"https://agenticspiros.com/","jobTitle":"Independent Software and Systems Engineer","telephone":"+19898637973","email":"hello@agenticspiros.com","address":{"@type":"PostalAddress","addressLocality":"Thessaloniki","addressCountry":"GR"},"sameAs":["https://github.com/spirosrap","https://x.com/srdevb"],"knowsAbout":["Software engineering","Web applications","macOS","iOS","Android","Linux","Workflow automation","AI-assisted workflows"]}
@@ -54,6 +56,7 @@
             <li><a href="it/" hreflang="it" lang="it"><img class="language-flag" src="assets/flag-it-v1.png" width="18" height="12" alt="" />Italiano</a></li>
             <li><a href="ja/" hreflang="ja" lang="ja"><img class="language-flag" src="assets/flag-jp-v1.png" width="18" height="12" alt="" />日本語</a></li>
             <li><a href="ko/" hreflang="ko" lang="ko"><img class="language-flag" src="assets/flag-kr-v1.png" width="18" height="12" alt="" />한국어</a></li>
+            <li><a href="de/" hreflang="de" lang="de"><img class="language-flag" src="assets/flag-de-v1.png" width="18" height="12" alt="" />Deutsch</a></li>
           </ul>
         </details>
       </nav>
@@ -210,7 +213,7 @@
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / Recent work</p><h2 id="updates-title">The work<br />between releases.</h2><p>Recent releases across products, native tools, and the systems underneath, newest first.</p></div>
         <div class="notes-list">
           <article class="note"><time datetime="2026-12-09">09 DEC 2026</time><div><span class="note-tag">Folio</span><h3>Folio becomes a Mac app.</h3><p>Folio for Mac is the same dashboard in a window of its own, with its server inside. Price alerts arrive as Mac notifications, and it can follow a Folio on another computer so both show the same portfolio. It is not a rewrite: the build stops if its copy of Folio’s files differs from the original.</p><a class="text-link" href="https://github.com/spirosrap/folio-macos">Explore Folio for Mac <span aria-hidden="true">↗</span></a></div></article>
-          <article class="note"><time datetime="2026-12-09">09 DEC 2026</time><div><span class="note-tag">This site</span><h3>Five languages, and a deploy that checks its own work.</h3><p>This site now reads in English, Greek, Italian, Japanese and Korean. Each push to the repository runs the tests, uploads every file under a temporary name and compares the bytes, replaces the homepage last, and then fetches all five pages over HTTPS to confirm they match the commit.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/main/scripts/deploy.py">Read the deploy script <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-09">09 DEC 2026</time><div><span class="note-tag">This site</span><h3>Six languages, and a deploy that checks its own work.</h3><p>This site now reads in English, Greek, Italian, Japanese, Korean and German. Each push to the repository runs the tests, uploads every file under a temporary name and compares the bytes, replaces the homepage last, and then fetches all six pages over HTTPS to confirm they match the commit.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/main/scripts/deploy.py">Read the deploy script <span aria-hidden="true">↗</span></a></div></article>
           <article class="note"><time datetime="2026-12-09">09 DEC 2026</time><div><span class="note-tag">Agent skills</span><h3>Shared skills for coding agents, checked before they were published.</h3><p>A public collection of nine skills for Codex and OpenClaw, from searching Hacker News to matching Greek subtitles to live dialogue. Each one states its workflow and what it needs. Two entries from an older backup referred to a malware campaign and were left out.</p><a class="text-link" href="https://github.com/spirosrap/agent-skills">Browse the skills <span aria-hidden="true">↗</span></a></div></article>
           <article class="note"><time datetime="2026-12-08">08 DEC 2026</time><div><span class="note-tag">Fleetlight</span><h3>Google AI quota beside Codex, Claude and Cursor.</h3><p>Fleetlight for Linux 0.16 adds a fourth agent card: a Google AI subscription’s five-hour and weekly allowance, as the Antigravity CLI reports it. Claude Code updates now follow Claude Code’s own release channel, because npm’s tag had left every computer one release behind.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/5f0b3a0">View the release <span aria-hidden="true">↗</span></a></div></article>
           <article class="note"><time datetime="2026-12-07">07 DEC 2026</time><div><span class="note-tag">Folio</span><h3>What your prices are counting on.</h3><p>Folio 17 adds a Worth page. Pick the return you want from your shares each year and over how many years; each holding’s price then becomes the profit the business has to be making by then. Version 16 reads every rule you have set together, and finds the ones that cannot both hold.</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/f82ce24">View the release <span aria-hidden="true">↗</span></a></div></article>
@@ -315,7 +318,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2026 Spiros Raptis</span>
-      <span>Updated 9 December 2026 · v17.6.0</span>
+      <span>Updated 9 December 2026 · v17.7.0</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Phone: +1 989 863 7973</a>
