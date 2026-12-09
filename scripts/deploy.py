@@ -1,0 +1,144 @@
+"""Publish only tracked public site files using certificate-verified explicit FTPS."""
+
+import argparse
+import ftplib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import ssl
+import subprocess
+import time
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_ROOT_FILES = {"index.html", "VERSION", "robots.txt", ".htaccess"}
+ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".woff2", ".css", ".js"}
+SITE = "https://agenticspiros.com/"
+
+
+def allowed(path):
+    parts = PurePosixPath(path).parts
+    if not parts or path.startswith("/") or ".." in parts or any(c in path for c in "\r\n\\"):
+        return False
+    if path in PUBLIC_ROOT_FILES or path == "assets/.htaccess":
+        return True
+    if any(part.startswith(".") for part in parts):
+        return False
+    return (parts[0] == "assets" and PurePosixPath(path).suffix in ASSET_SUFFIXES
+            or parts[0] == "demos" and PurePosixPath(path).suffix in {".html", ".css", ".js"})
+
+
+def collect(root=ROOT):
+    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
+    files = {}
+    for name in tracked:
+        if allowed(name):
+            path = root / name
+            if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+                raise ValueError(f"Refusing symlink/outside file: {name}")
+            files[name] = path.read_bytes()
+    validate(files)
+    return files
+
+
+def validate(files):
+    if not PUBLIC_ROOT_FILES <= files.keys():
+        raise ValueError("Required public files are missing")
+    version = files["VERSION"].decode().strip()
+    html = files["index.html"].decode()
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("VERSION must be a semantic version")
+    if f'name="build-version" content="{version}"' not in html or f"v{version}" not in html:
+        raise ValueError("VERSION, build metadata and visible version must agree")
+    for asset in re.findall(r"assets/[a-zA-Z0-9_./-]+", html):
+        if asset not in files:
+            raise ValueError(f"Missing tracked asset: {asset}")
+
+
+class Remote:
+    def __enter__(self):
+        self.ftp = ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=45)
+        self.ftp.connect(os.environ["FTP_HOST"], 21)
+        self.ftp.login(os.environ["FTP_USERNAME"], os.environ["FTP_PASSWORD"])
+        self.ftp.prot_p()
+        self.base = self.ftp.pwd()
+        return self
+
+    def __exit__(self, *_):
+        self.ftp.close()
+
+    def stage(self, name, data, suffix):
+        self.ftp.cwd(self.base)
+        for part in PurePosixPath(name).parts[:-1]:
+            try:
+                self.ftp.cwd(part)
+            except ftplib.error_perm:
+                self.ftp.mkd(part)
+                self.ftp.cwd(part)
+        filename = PurePosixPath(name).name + suffix
+        self.ftp.storbinary("STOR " + filename, io.BytesIO(data))
+        received = io.BytesIO()
+        self.ftp.retrbinary("RETR " + filename, received.write)
+        if received.getvalue() != data:
+            raise ValueError(f"Uploaded bytes differ: {name}")
+        self.ftp.cwd(self.base)
+
+    def publish(self, name, suffix):
+        self.ftp.rename(name + suffix, name)
+
+
+def publish(remote, files, sha):
+    suffix = ".stage-" + sha[:12]
+    # Complete and verify every upload before replacing any live file.
+    for name, data in sorted(files.items()):
+        remote.stage(name, data, suffix)
+    for name in sorted(files.keys() - {"index.html", "VERSION"}):
+        remote.publish(name, suffix)
+    remote.publish("VERSION", suffix)
+    remote.publish("index.html", suffix)
+
+
+def verify_live(files, sha):
+    targets = {name: files[name] for name in ("index.html", "VERSION", "release.json")}
+    for attempt in range(18):
+        try:
+            for name, expected in targets.items():
+                path = "" if name == "index.html" else name
+                request = urllib.request.Request(SITE + path + "?deploy=" + sha,
+                                                 headers={"Cache-Control": "no-cache", "User-Agent": "PortfolioRelease/1.0"})
+                with urllib.request.urlopen(request, timeout=20) as response:
+                    if response.read() != expected:
+                        raise ValueError(f"Live bytes differ: {name}")
+            return
+        except (OSError, ValueError) as error:
+            if attempt == 17:
+                raise RuntimeError("Live verification failed; inspect the deployment before retrying") from error
+            time.sleep(10)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--validate", action="store_true")
+    args = parser.parse_args()
+    files = collect()
+    print(f"Validated {len(files)} public files", flush=True)
+    if args.validate:
+        return
+    for key in ("FTP_HOST", "FTP_USERNAME", "FTP_PASSWORD"):
+        if not os.environ.get(key):
+            raise ValueError(f"Missing deployment secret: {key}")
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
+    files["release.json"] = (json.dumps({"version": files["VERSION"].decode().strip(), "commit": sha}) + "\n").encode()
+    with Remote() as remote:
+        publish(remote, files, sha)
+    verify_live(files, sha)
+    print(f"Published and HTTPS-verified {sha}", flush=True)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+            summary.write(f"## Deployment verified\n\n[Live site]({SITE})\n\nCommit: `{sha}`\n")
+
+
+if __name__ == "__main__":
+    main()

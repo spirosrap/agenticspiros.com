@@ -99,6 +99,26 @@ Then visit `http://127.0.0.1:4173/`.
 
 ## Deployment shape
 
+Pushes to `main` deploy automatically through `.github/workflows/deploy.yml`.
+Pull requests run validation only, without hosting credentials. Manual reruns
+are available from the **Deploy personal site** GitHub Actions workflow.
+
+The production environment holds `FTP_HOST`, `FTP_USERNAME` and `FTP_PASSWORD`
+for the site-scoped account. Never commit their values. Deployments use verified
+explicit FTPS, stage and byte-check files before publishing, replace the homepage
+last, and verify the release over HTTPS. Concurrent deployments are serialized.
+`release.json` records the deployed commit and version. A failed verification
+fails the workflow; check the Actions result rather than assuming a push is live.
+
+Only tracked public files in the explicit deployment allowlist are uploaded.
+Remote files are never recursively deleted, preserving unrelated hosted apps.
+For rollback, revert the relevant site commit and push to `main`.
+Keep `VERSION`, the HTML build-version/footer, and this release note consistent
+when bumping releases; deployment does not silently create version commits.
+
+Local checks: `python3 -m unittest discover -s tests -v` and
+`python3 scripts/deploy.py --validate`.
+
 This is intentionally plain HTML/CSS. It can be deployed to any Plesk static
 domain or subdomain by uploading these files to the domain document root:
 
