@@ -3,7 +3,10 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v17.8.0`.
+Current release: `v17.8.1`.
+
+Version 17.8.1 adds a secondary link to the public ChatGPT Business Agent
+under the main project buttons in all seven languages.
 
 Version 17.8.0 adds the French portfolio at `/fr/` and its flag in the
 header. English remains the default at `/`. The menu order is English,
