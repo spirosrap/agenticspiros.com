@@ -25,6 +25,7 @@ PORTFOLIO_PAGES = {
 REQUIRED_PUBLIC_FILES = {"VERSION", "robots.txt", ".htaccess", *PORTFOLIO_PAGES}
 ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".woff2", ".css", ".js"}
 SITE = "https://agenticspiros.com/"
+STYLESHEET = re.compile(r'<link rel="stylesheet" href="(?:\.\./)?(assets/site-v[0-9]+\.css)" />')
 
 
 def allowed(path):
@@ -48,8 +49,26 @@ def collect(root=ROOT):
             if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
                 raise ValueError(f"Refusing symlink/outside file: {name}")
             files[name] = path.read_bytes()
+    for filename, (_, route) in PORTFOLIO_PAGES.items():
+        if filename in files:
+            files[filename] = inline_styles(files[filename], files, "../" if route else "")
     validate(files)
     return files
+
+
+def inline_styles(page, files, prefix):
+    """Package only the portfolio stylesheet, using the existing public file map."""
+    html = page.decode()
+    links = list(STYLESHEET.finditer(html))
+    if len(links) != 1 or links[0][1] not in files:
+        raise ValueError("Expected one tracked portfolio stylesheet")
+    link = links[0]
+    css = files[link[1]].decode()
+    if "</style" in css.lower():
+        raise ValueError("Unexpected closing style tag in stylesheet")
+    # Font URLs now resolve relative to the page instead of assets/.
+    css = css.replace("url(fonts/", f"url({prefix}assets/fonts/")
+    return (html[:link.start()] + "<style>" + css + "</style>" + html[link.end():]).encode()
 
 
 def validate(files):

@@ -3,7 +3,17 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v18.0.1`.
+Current release: `v18.0.2`.
+
+Version 18.0.2 preloads the matching waterfront illustration and adds
+360-pixel previews for smaller display slots. The Waterfront web fonts are
+Latin subsets of IBM Plex Sans, IBM Plex Mono, and Source Serif 4; original
+Greek fonts remain separate. Font licenses are under `assets/fonts/`.
+
+The static source pages link one shared stylesheet for local preview.
+`scripts/deploy.py` embeds it in each portfolio page before upload, so the
+first paint does not wait for a second request. Live verification compares
+the published bytes with this packaged HTML, not the raw source files.
 
 Version 18.0.1 uses responsive AVIF images with WebP fallbacks, lightweight
 project thumbnails, and static Source Serif 4 fonts at weight 560. The

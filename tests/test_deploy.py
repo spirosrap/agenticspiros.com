@@ -2,7 +2,7 @@ import re
 import unittest
 from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
-from scripts.deploy import allowed, collect, publish, validate, verify_live
+from scripts.deploy import allowed, collect, inline_styles, publish, validate, verify_live
 
 
 LOCALIZED_PAGES = {
@@ -29,6 +29,27 @@ class DeploymentTests(unittest.TestCase):
 
     def test_repository_validates(self):
         self.assertTrue({"index.html", *LOCALIZED_PAGES} <= collect().keys())
+
+    def test_packaged_pages_embed_styles_and_resolve_fonts(self):
+        files = collect()
+        for filename in ("index.html", *LOCALIZED_PAGES):
+            with self.subTest(filename=filename):
+                html = files[filename].decode()
+                self.assertNotIn('rel="stylesheet"', html)
+                css = re.search(r"<style>(.*?)</style>", html, re.S)[1]
+                fonts = re.findall(r"url\(([^)]+\.woff2)\)", css)
+                self.assertTrue(fonts)
+                prefix = "" if filename == "index.html" else "../"
+                for font in fonts:
+                    self.assertTrue(font.startswith(prefix + "assets/fonts/"))
+                    self.assertIn(font.removeprefix(prefix), files)
+
+    def test_inline_styles_requires_a_single_tracked_stylesheet(self):
+        link = b'<link rel="stylesheet" href="assets/site-v1.css" />'
+        for html, files in [(link, {}), (link * 2, {"assets/site-v1.css": b""}),
+                            (link, {"assets/site-v1.css": b"</style>"})]:
+            with self.assertRaises(ValueError):
+                inline_styles(html, files, "")
 
     def test_language_menu_order_and_english_default(self):
         expected_options = [
