@@ -4,7 +4,7 @@
 </IfModule>
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(avif|webp|jpg|jpeg|png|gif|ico|woff2)$">
+  <FilesMatch "\.(avif|webp|jpg|jpeg|png|gif|ico|woff2)$|^site-v[0-9]+\.(css|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>

@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v18.0.0`.
+Current release: `v18.0.1`.
+
+Version 18.0.1 uses responsive AVIF images with WebP fallbacks, lightweight
+project thumbnails, and static Source Serif 4 fonts at weight 560. The
+larger screenshots load when their case study opens. Use a new versioned
+filename for CSS and JS changes, as well as for images and fonts.
 
 Version 18 introduces a Thessaloniki waterfront illustration, highlights
 selected projects before services, and adds keyboard-accessible project dialogs

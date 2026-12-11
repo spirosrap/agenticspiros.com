@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="build-version" content="18.0.0" />
+  <meta name="build-version" content="18.0.1" />
   <meta name="description" content="스피로스 랍티스는 웹 제품, 네이티브 앱, 자동화 도구, 실무에 쓰이는 AI 워크플로를 개발하는 독립 소프트웨어 및 시스템 엔지니어입니다." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://agenticspiros.com/ko/" />
@@ -34,9 +34,13 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>스피로스 랍티스 — 소프트웨어 및 시스템 엔지니어</title>
   <link rel="icon" href="../assets/favicon-48.webp" type="image/webp" />
+  <script>
+    document.documentElement.classList.add("enhancing");
+    document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("enhancing"));
+  </script>
+  <link rel="stylesheet" href="../assets/site-v181.css" />
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plex-sans-latin-v1.woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/site-v18.css" />
-  <script src="../assets/site-v18.js" defer></script>
+  <script src="../assets/site-v18.js" defer fetchpriority="high"></script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"스피로스 랍티스","url":"https://agenticspiros.com/","jobTitle":"독립 소프트웨어 및 시스템 엔지니어","telephone":"+19898637973","email":"hello@agenticspiros.com","address":{"@type":"PostalAddress","addressLocality":"테살로니키","addressCountry":"GR"},"sameAs":["https://github.com/spirosrap","https://x.com/srdevb"],"knowsAbout":["소프트웨어 엔지니어링","웹 애플리케이션","macOS","iOS","Android","Linux","워크플로 자동화","AI 워크플로"],"alternateName":"Spiros Raptis"}
   </script>
@@ -59,13 +63,13 @@
         <details class="language-menu">
           <summary aria-label="언어 (한국어)"><img class="language-flag" src="../assets/flag-kr-v1.png" width="18" height="12" alt="" /><span class="language-code">KO</span></summary>
           <ul>
-            <li><a href="../" hreflang="en" lang="en"><img class="language-flag" src="../assets/flag-gb-v1.png" width="18" height="12" alt="" />English</a></li>
-            <li><a href="../el/" hreflang="el" lang="el"><img class="language-flag" src="../assets/flag-gr-v1.png" width="18" height="12" alt="" />Ελληνικά</a></li>
-            <li><a href="../it/" hreflang="it" lang="it"><img class="language-flag" src="../assets/flag-it-v1.png" width="18" height="12" alt="" />Italiano</a></li>
-            <li><a href="../de/" hreflang="de" lang="de"><img class="language-flag" src="../assets/flag-de-v1.png" width="18" height="12" alt="" />Deutsch</a></li>
-            <li><a href="../fr/" hreflang="fr" lang="fr"><img class="language-flag" src="../assets/flag-fr-v1.png" width="18" height="12" alt="" />Français</a></li>
-            <li><a href="../ja/" hreflang="ja" lang="ja"><img class="language-flag" src="../assets/flag-jp-v1.png" width="18" height="12" alt="" />日本語</a></li>
-            <li><a href="./" hreflang="ko" lang="ko" aria-current="page"><img class="language-flag" src="../assets/flag-kr-v1.png" width="18" height="12" alt="" />한국어</a></li>
+            <li><a href="../" hreflang="en" lang="en"><img loading="lazy" class="language-flag" src="../assets/flag-gb-v1.png" width="18" height="12" alt="" />English</a></li>
+            <li><a href="../el/" hreflang="el" lang="el"><img loading="lazy" class="language-flag" src="../assets/flag-gr-v1.png" width="18" height="12" alt="" />Ελληνικά</a></li>
+            <li><a href="../it/" hreflang="it" lang="it"><img loading="lazy" class="language-flag" src="../assets/flag-it-v1.png" width="18" height="12" alt="" />Italiano</a></li>
+            <li><a href="../de/" hreflang="de" lang="de"><img loading="lazy" class="language-flag" src="../assets/flag-de-v1.png" width="18" height="12" alt="" />Deutsch</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr"><img loading="lazy" class="language-flag" src="../assets/flag-fr-v1.png" width="18" height="12" alt="" />Français</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja"><img loading="lazy" class="language-flag" src="../assets/flag-jp-v1.png" width="18" height="12" alt="" />日本語</a></li>
+            <li><a href="./" hreflang="ko" lang="ko" aria-current="page"><img loading="lazy" class="language-flag" src="../assets/flag-kr-v1.png" width="18" height="12" alt="" />한국어</a></li>
           </ul>
         </details>
         <a class="nav-contact" href="#contact">문의하기 <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
@@ -76,7 +80,9 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-scene">
         <picture aria-hidden="true">
+          <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-v181-mobile.avif" />
           <source media="(max-width: 760px)" srcset="../assets/thessaloniki-v18-mobile.webp" />
+          <source type="image/avif" srcset="../assets/thessaloniki-v181-1120.avif 1120w, ../assets/thessaloniki-v181-1560.avif 1560w, ../assets/thessaloniki-v181-2061.avif 2061w" sizes="(min-width: 1900px) 1460px, (min-width: 1600px) calc(50vw + 580px), 90vw" />
           <img src="../assets/thessaloniki-v18-2061.webp" srcset="../assets/thessaloniki-v18-1120.webp 1120w, ../assets/thessaloniki-v18-2061.webp 2061w" sizes="100vw" width="2061" height="763" alt="" fetchpriority="high" />
         </picture>
         <div class="wrap">
@@ -102,7 +108,10 @@
       <div class="projects">
         <article class="project project-folio" id="folio" aria-labelledby="folio-title">
           <a class="preview" href="#folio" aria-label="Folio · 프로젝트 세부 정보">
-            <span class="preview-image"><img src="../assets/folio-mac-v170-1440.webp" srcset="../assets/folio-mac-v170-800.webp 800w, ../assets/folio-mac-v170-1440.webp 1440w" sizes="(max-width:720px) 88vw, 350px" width="1440" height="981" loading="lazy" decoding="async" alt="" /></span>
+            <picture class="preview-image">
+              <source type="image/avif" srcset="../assets/folio-mac-v170-640.avif" />
+              <img src="../assets/folio-mac-v170-800.webp" width="800" height="545" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+            </picture>
             <span class="preview-label"><strong>Folio</strong><svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <span class="preview-type">포트폴리오 대시보드</span>
           </a>
@@ -129,7 +138,10 @@
         </article>
         <article class="project project-fleet" id="fleetlight" aria-labelledby="fleetlight-title">
           <a class="preview" href="#fleetlight" aria-label="Fleetlight · 프로젝트 세부 정보">
-            <span class="preview-image"><img src="../assets/fleetlight-linux-jobs-v0150-1440.webp" srcset="../assets/fleetlight-linux-jobs-v0150-800.webp 800w, ../assets/fleetlight-linux-jobs-v0150-1440.webp 1440w" sizes="(max-width:720px) 88vw, 350px" width="1440" height="1280" loading="lazy" decoding="async" alt="" /></span>
+            <picture class="preview-image">
+              <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v0150-640.avif" />
+              <img src="../assets/fleetlight-linux-jobs-v0150-800.webp" width="800" height="711" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+            </picture>
             <span class="preview-label"><strong>Fleetlight</strong><svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <span class="preview-type">컴퓨터 모니터링</span>
           </a>
@@ -156,7 +168,10 @@
         </article>
         <article class="project project-plex" id="plex" aria-labelledby="plex-title">
           <a class="preview" href="#plex" aria-label="Plex Open · 프로젝트 세부 정보">
-            <span class="preview-image"><img src="../assets/plex-open-web-library-v0262-1440.webp" srcset="../assets/plex-open-web-library-v0262-800.webp 800w, ../assets/plex-open-web-library-v0262-1440.webp 1440w" sizes="(max-width:760px) 86vw, 350px" width="1440" height="1064" loading="lazy" decoding="async" alt="" /></span>
+            <picture class="preview-image">
+              <source type="image/avif" srcset="../assets/plex-open-web-library-v0262-640.avif" />
+              <img src="../assets/plex-open-web-library-v0262-800.webp" width="800" height="591" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+            </picture>
             <span class="preview-label"><strong>Plex Open</strong><svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <span class="preview-type">오프라인 미디어 플레이어</span>
           </a>
@@ -351,7 +366,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2026 스피로스 랍티스</span>
-      <span>2026년 12월 11일 업데이트 · v18.0.0</span>
+      <span>2026년 12월 11일 업데이트 · v18.0.1</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">전화 +1 989 863 7973</a>
