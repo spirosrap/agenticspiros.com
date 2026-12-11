@@ -3,7 +3,19 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v17.8.1`.
+Current release: `v18.0.0`.
+
+Version 18 introduces a Thessaloniki waterfront illustration, highlights
+selected projects before services, and adds keyboard-accessible project dialogs
+and compact navigation across all seven languages. Without JavaScript, case
+studies and navigation stay inline. The activity feed starts with four entries.
+The project previews use real screenshots of Folio, Fleetlight and Plex Open
+with fictional data. The Plex Open Web v0.26.2 library and film details were
+captured using the public frontend, synthetic API responses and original demo
+posters. No personal server or account was used.
+
+Typography uses IBM Plex Sans, IBM Plex Mono and Source Serif 4. Icons come
+from Lucide and Simple Icons. License notices are in `assets/`.
 
 Version 17.8.1 adds a secondary link to the public ChatGPT Business Agent
 under the main project buttons in all seven languages.
@@ -101,7 +113,7 @@ expandable release notes, a four-step process, a dated activity timeline, the
 project index, and an about section with working principles and toolbox.
 
 Featured versions: Fleetlight for Linux 0.16.4 and Folio 17.0. The activity
-section covers work through 9 December 2026; older entries sit behind
+section covers work through 10 December 2026. Older entries sit behind
 a native disclosure. Markets tooling stays explicitly labeled as earlier work.
 
 The site uses self-hosted Latin and Greek fonts, responsive local images, and
