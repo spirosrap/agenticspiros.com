@@ -3,7 +3,21 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.1.1`.
+Current release: `v20.2.0`.
+
+Version 20.2.0 gives Folio, Fleetlight and Plex Open permanent pages at
+`/folio/`, `/fleetlight/` and `/plex-open/` in each of the seven languages.
+The homepage still has quick views. The full pages add engineering notes
+and group release history by project. Each has its own search title,
+description, preview image, canonical URL, language alternatives and
+breadcrumb data. The sitemap covers all 28 pages and their project images.
+
+The packager builds each project from its translated case study and
+matching timeline entries. Keep the project articles, notes and language
+menu XML-compatible (escape ampersands and self-close image tags).
+Edit the additional project copy in `scripts/project-copy.json` and
+the shared page template in `scripts/project.html`. When changing
+screenshots, update the corresponding image URLs in `sitemap.xml`.
 
 Version 20.1.1 uses smaller AVIF panoramas and project previews. The
 preload reads the same image candidates as the selected theme, including
@@ -215,13 +229,13 @@ are available from the **Deploy personal site** GitHub Actions workflow.
 The production environment holds `FTP_HOST`, `FTP_USERNAME` and `FTP_PASSWORD`
 for the site-scoped account. Never commit their values. Deployments use verified
 explicit FTPS, stage and byte-check files before publishing, replace the
-English homepage last, and verify all seven pages, robots.txt and the sitemap
+English homepage last, and verify all 28 pages, robots.txt and the sitemap
 over HTTPS. Concurrent deployments
 are serialized.
 `release.json` records the deployed commit and version. A failed verification
 fails the workflow; check the Actions result rather than assuming a push is live.
 
-Only tracked public files in the explicit deployment allowlist are uploaded.
+Only allowlisted tracked files and the 21 generated project pages are uploaded.
 Remote files are never recursively deleted, preserving unrelated hosted apps.
 For rollback, revert the relevant site commit and push to `main`.
 Keep `VERSION`, the HTML build versions and footers, and this release note consistent
@@ -241,26 +255,15 @@ npm install --prefix "$qa_dir" playwright@1.62.1
 NODE_PATH="$qa_dir/node_modules" node scripts/browser-qa.cjs
 ```
 
-The check renders the packaged pages at seven widths per language and
-tests the project dialog on desktop and mobile. It serves files locally
+The check renders all 28 packaged pages at seven widths and tests the project
+dialog, screenshots and language navigation. It serves files locally
 and blocks external requests. Exit code 77 means the Codex macOS sandbox
 blocked browser access. Run the check from a terminal with browser access.
 
-This is intentionally plain HTML/CSS. It can be deployed to any Plesk static
-domain or subdomain by uploading these files to the domain document root:
-
-- `index.html`
-- `el/index.html`
-- `it/index.html`
-- `ja/index.html`
-- `ko/index.html`
-- `de/index.html`
-- `fr/index.html`
-- `VERSION`
-- `.htaccess`
-- `robots.txt`
-- `sitemap.xml`
-- `assets/` (including `assets/fonts/`)
+The packaged site is static HTML/CSS. Use the output of
+`scripts.deploy.collect()` for a complete build, including the generated
+routes and links. Opening the source homepage directly previews only
+the quick views, not the generated project pages.
 
 No Node build, database, WordPress theme edits, or plugin changes are required.
 

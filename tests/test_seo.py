@@ -1,15 +1,21 @@
 import json
+import re
 import unittest
 from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
-from scripts.deploy import PORTFOLIO_PAGES, SITE, collect
+from scripts.deploy import PORTFOLIO_PAGES, PROJECT_PAGES, PUBLIC_PAGES, SITE, collect
 
 
 class PortfolioParser(HTMLParser):
     def __init__(self, content):
         super().__init__()
         self.links = []
+        self.anchors = []
+        self.ids = set()
+        self.images = []
+        self.headings = []
         self.meta = {}
         self.services = []
         self.in_service = False
@@ -18,6 +24,12 @@ class PortfolioParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        if tag == "a":
+            self.anchors.append(attrs)
+        if tag == "img" and "language-flag" not in attrs.get("class", ""):
+            self.images.append(attrs)
         if tag == "link":
             self.links.append(attrs)
         elif tag == "meta" and "content" in attrs:
@@ -36,6 +48,8 @@ class PortfolioParser(HTMLParser):
             return
         if self.lasttag == "title":
             self.title = data
+        elif self.lasttag == "h1":
+            self.headings.append(data)
         elif self.is_schema:
             self.profile = json.loads(data)
         elif self.in_service and self.lasttag == "h3":
@@ -47,20 +61,97 @@ class SearchTests(unittest.TestCase):
     def setUpClass(cls):
         cls.files = collect()
         cls.urls = {lang: SITE + route for lang, route in PORTFOLIO_PAGES.values()}
+        cls.pages = {SITE + route: PortfolioParser(cls.files[name]) for name, (_, route) in PUBLIC_PAGES.items()}
 
     def test_sitemap_lists_each_canonical_url_once(self):
         self.assertIn("Sitemap: " + SITE + "sitemap.xml", self.files["robots.txt"].decode().splitlines())
         root = ElementTree.fromstring(self.files["sitemap.xml"])
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         self.assertEqual(root.tag, ns + "urlset")
-        self.assertCountEqual([entry.findtext(ns + "loc") for entry in root], self.urls.values())
+        self.assertEqual(len(self.pages), 28)
+        self.assertCountEqual([entry.findtext(ns + "loc") for entry in root], self.pages)
+        image = "{http://www.google.com/schemas/sitemap-image/1.1}"
+        for entry in root:
+            url = entry.findtext(ns + "loc")
+            if url not in self.urls.values():
+                self.assertCountEqual(
+                    [item.findtext(image + "loc") for item in entry.findall(image + "image")],
+                    [urljoin(url, img["src"]) for img in self.pages[url].images], url)
+
+    def test_all_pages_have_working_internal_links(self):
+        for url, page in self.pages.items():
+            with self.subTest(url=url):
+                for link in page.anchors:
+                    href = link["href"]
+                    if urlsplit(href).scheme:
+                        continue  # External sites and separately hosted projects.
+                    target, _, anchor = urljoin(url, href).partition("#")
+                    if target.startswith(SITE + "assets/"):
+                        self.assertIn(target.removeprefix(SITE), self.files)
+                    else:
+                        self.assertIn(target, self.pages)
+                        if anchor:
+                            self.assertIn(anchor, self.pages[target].ids, target)
+
+    def test_explicit_index_redirect_is_scoped_to_public_routes(self):
+        rules = self.files[".htaccess"].decode()
+        pattern, replacement = re.search(r"RewriteRule (\S+) (\S+) \[R=301,L\]", rules).groups()
+        for filename, (_, route) in PUBLIC_PAGES.items():
+            for path in (filename, route):
+                match = re.fullmatch(pattern, path)
+                self.assertIsNotNone(match, path)
+                self.assertEqual(replacement.replace("$1", match[1]), SITE + route)
+        for path in ("demo/index.html", "fable-piano/", "el/other/index.html", "folio/draft.html"):
+            self.assertIsNone(re.fullmatch(pattern, path))
+
+    def test_project_discovery_and_localization(self):
+        self.assertEqual(len({p.title for p in self.pages.values()}), len(self.pages))
+        self.assertEqual(len({p.meta["description"] for p in self.pages.values()}), len(self.pages))
+        for language, route in PROJECT_PAGES.values():
+            url = SITE + route
+            with self.subTest(url=url):
+                page = self.pages[url]
+                home = self.urls[language]
+                slug = url.removeprefix(home)
+                urls = {lang: base + slug for lang, base in self.urls.items()}
+                self.assertIn(url, [urljoin(home, a["href"]) for a in self.pages[home].anchors])
+                source_tags = [a for a in self.pages[home].anchors
+                               if a.get("class") == "note-tag" and a["href"] == slug]
+                self.assertGreater(len(source_tags), 0)
+                self.assertEqual(self.files[route + "index.html"].count(b'<article class="note"'), len(source_tags))
+                self.assertEqual([a["href"] for a in page.links if a["rel"] == "canonical"], [url])
+                self.assertCountEqual([(a["hreflang"], a["href"]) for a in page.links if a["rel"] == "alternate"],
+                                      {**urls, "x-default": urls["en"]}.items())
+                self.assertCountEqual([(a["hreflang"], urljoin(url, a["href"])) for a in page.anchors
+                                       if "hreflang" in a], urls.items())
+                self.assertNotIn("noindex", page.meta["robots"].lower())
+                self.assertEqual(page.meta["og:url"], url)
+                self.assertEqual(page.meta["og:title"], page.title)
+                self.assertEqual(page.meta["og:description"], page.meta["description"])
+                self.assertEqual(len(page.headings), 1)
+                self.assertTrue(page.title.startswith(page.headings[0]))
+                self.assertEqual(len(page.images), 4 if slug == "plex-open/" else 1)
+                self.assertTrue(all(img["alt"] for img in page.images))
+                self.assertEqual(page.images[0].get("fetchpriority"), "high")
+                self.assertNotEqual(page.images[0].get("loading"), "lazy")
+                self.assertEqual(page.meta["og:image"], urljoin(url, page.images[0]["src"]))
+                schema = page.profile
+                self.assertEqual(schema["@type"], "WebPage")
+                self.assertEqual(schema["url"], url)
+                self.assertEqual(schema["name"], page.title)
+                self.assertEqual(schema["inLanguage"], language)
+                self.assertEqual(schema["image"], page.meta["og:image"])
+                self.assertEqual(schema["author"]["@id"], self.pages[home].profile["mainEntity"]["@id"])
+                crumbs = schema["breadcrumb"]["itemListElement"]
+                self.assertEqual([(c["position"], c["item"]) for c in crumbs], [(1, home), (2, url)])
+                self.assertEqual(crumbs[-1]["name"], page.headings[0])
 
     def test_every_translation_has_reciprocal_links_and_a_matching_profile(self):
         titles, descriptions = set(), set()
         for filename, (language, _) in PORTFOLIO_PAGES.items():
             with self.subTest(filename=filename):
-                page = PortfolioParser(self.files[filename])
                 url = self.urls[language]
+                page = self.pages[url]
                 canonical = [link["href"] for link in page.links if link["rel"] == "canonical"]
                 alternates = [(link["hreflang"], link["href"]) for link in page.links if link["rel"] == "alternate"]
                 self.assertEqual(canonical, [url])

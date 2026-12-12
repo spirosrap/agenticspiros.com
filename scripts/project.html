@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="$language">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="build-version" content="$version" />
+  <title>$title</title>
+  <meta name="description" content="$description" />
+  <meta name="robots" content="max-image-preview:large" />
+  <link rel="canonical" href="$url" />
+  $alternates
+  $locales
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="$author" />
+  <meta property="og:title" content="$title" />
+  <meta property="og:description" content="$description" />
+  <meta property="og:url" content="$url" />
+  <meta property="og:image" content="$image" />
+  <meta property="og:image:width" content="$width" />
+  <meta property="og:image:height" content="$height" />
+  <meta property="og:image:alt" content="$alt" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="$assets/harbor-v20.svg" type="image/svg+xml" />
+  <script>
+    try { if (localStorage.getItem("portfolio-theme") === "day") document.documentElement.dataset.theme = "day"; } catch {}
+  </script>
+  $stylesheet
+  <style>
+    .site-nav {flex:none;margin-left:auto}
+    .wrap {max-width:1100px}
+    .path {display:flex;gap:12px;align-items:center;padding-block:24px;font-size:15px;color:var(--muted)}
+    .path a,.related a {color:var(--green);font-weight:600}
+    .path a:hover,.related a:hover {text-decoration:underline}
+    .case-study h1 {font:560 58px/1.1 var(--serif);margin:6px 0 0}
+    .case-study {padding-bottom:48px}
+    .notes-layout {padding-block:52px}
+    .notes-layout h2 {font-size:32px;line-height:1.22}
+    .note:last-child {border-bottom:0;padding-bottom:0}
+    .related {display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding-block:30px;border-bottom:1px solid var(--line)}
+    .related .button {margin-left:auto;color:#122c32}
+    @media (max-width:760px) {
+      .path {padding-block:18px}
+      .case-study h1 {font-size:42px}
+      .notes-layout {padding-block:32px;gap:32px}
+      .notes-layout h2 {font-size:27px}
+      .related .button {margin-left:0}
+    }
+  </style>
+  <script type="application/ld+json">$schema</script>
+</head>
+<body id="top">
+  $skip
+  <header class="site-header">
+    <div class="wrap header-inner">
+      $wordmark
+      <nav class="site-nav">
+        $theme
+        $menu
+        $contact
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <nav class="path"><a href="../#work">$work</a><span aria-hidden="true">/</span><span aria-current="page">$name</span></nav>
+      $study
+    </div>
+    <section class="section-alt">
+      <div class="wrap notes-layout">
+        <div class="notes-intro">
+          <p class="eyebrow">$name</p>
+          <h2>$heading</h2>
+          <p>$decision</p>
+        </div>
+        <div class="notes-list">
+          <h2>$updates</h2>
+          $notes
+        </div>
+      </div>
+    </section>
+    <nav class="wrap related">
+      $siblings
+      $cta
+    </nav>
+  </main>
+  $footer
+  <script>
+    const menu = document.querySelector(".language-menu");
+    const theme = document.querySelector(".theme-toggle");
+    const root = document.documentElement;
+    function labelTheme() {
+      const label = root.dataset.theme === "day" ? theme.dataset.dusk : theme.dataset.day;
+      theme.setAttribute("aria-label", label);
+      theme.title = label;
+    }
+    labelTheme();
+    theme.hidden = false;
+    theme.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "day" ? "dusk" : "day";
+      labelTheme();
+      try { localStorage.setItem("portfolio-theme", root.dataset.theme); } catch {}
+    });
+    for (const event of ["click", "focusin"]) {
+      document.addEventListener(event, e => { if (!menu.contains(e.target)) menu.open = false; });
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+  </script>
+</body>
+</html>

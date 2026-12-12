@@ -8,9 +8,15 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import ssl
+from string import Template
 import subprocess
 import time
 import urllib.request
+
+if __package__:
+    from .projects import PROJECTS, render_projects
+else:
+    from projects import PROJECTS, render_projects
 
 ROOT = Path(__file__).resolve().parents[1]
 PORTFOLIO_PAGES = {
@@ -22,6 +28,11 @@ PORTFOLIO_PAGES = {
     "de/index.html": ("de", "de/"),
     "fr/index.html": ("fr", "fr/"),
 }
+PROJECT_PAGES = {
+    f"{route}{slug}/index.html": (language, f"{route}{slug}/")
+    for language, route in PORTFOLIO_PAGES.values() for slug in PROJECTS.values()
+}
+PUBLIC_PAGES = {**PORTFOLIO_PAGES, **PROJECT_PAGES}
 REQUIRED_PUBLIC_FILES = {"VERSION", "robots.txt", "sitemap.xml", ".htaccess", *PORTFOLIO_PAGES}
 ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".woff2", ".css", ".js"}
 SITE = "https://agenticspiros.com/"
@@ -50,10 +61,17 @@ def collect(root=ROOT):
             if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
                 raise ValueError(f"Refusing symlink/outside file: {name}")
             files[name] = path.read_bytes()
-    for filename, (_, route) in PORTFOLIO_PAGES.items():
-        if filename in files:
-            page = inline_styles(files[filename], files, "../" if route else "")
-            files[filename] = inline_script(page, files)
+    template = Template((root / "scripts/project.html").read_text(encoding="utf-8"))
+    copy = json.loads((root / "scripts/project-copy.json").read_text(encoding="utf-8"))
+    homes = {lang: SITE + route for lang, route in PORTFOLIO_PAGES.values()}
+    for filename, (lang, route) in PORTFOLIO_PAGES.items():
+        if filename not in files:
+            raise ValueError(f"Missing portfolio page: {filename}")
+        page, projects = render_projects(files[filename].decode(), lang, homes, template, copy[lang])
+        prefix = "../" if route else ""
+        files[filename] = inline_script(inline_styles(page, files, prefix), files)
+        for slug, study in projects.items():
+            files[f"{route}{slug}/index.html"] = inline_styles(study, files, "../" + prefix)
     validate(files)
     return files
 
@@ -90,12 +108,12 @@ def inline_script(page, files):
 
 
 def validate(files):
-    if not REQUIRED_PUBLIC_FILES <= files.keys():
+    if not (REQUIRED_PUBLIC_FILES | PROJECT_PAGES.keys()) <= files.keys():
         raise ValueError("Required public files are missing")
     version = files["VERSION"].decode().strip()
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("VERSION must be a semantic version")
-    for filename, (language, _) in PORTFOLIO_PAGES.items():
+    for filename, (language, _) in PUBLIC_PAGES.items():
         html = files[filename].decode()
         if f'<html lang="{language}">' not in html:
             raise ValueError(f"Incorrect page language: {filename}")
@@ -143,14 +161,19 @@ def publish(remote, files, sha):
     # Complete and verify every upload before replacing any live file.
     for name, data in sorted(files.items()):
         remote.stage(name, data, suffix)
-    for name in sorted(files.keys() - {"index.html", "VERSION"}):
-        remote.publish(name, suffix)
+    # Publish new routes before their referring pages and the sitemap.
+    assets = files.keys() - PUBLIC_PAGES.keys() - {"VERSION", "sitemap.xml", "release.json"}
+    projects = files.keys() & PROJECT_PAGES.keys()
+    translations = (files.keys() & PORTFOLIO_PAGES.keys()) - {"index.html"}
+    for group in (assets, projects, translations, files.keys() & {"sitemap.xml", "release.json"}):
+        for name in sorted(group):
+            remote.publish(name, suffix)
     remote.publish("VERSION", suffix)
     remote.publish("index.html", suffix)
 
 
 def verify_live(files, sha):
-    targets = {path: files[filename] for filename, (_, path) in PORTFOLIO_PAGES.items()}
+    targets = {path: files[filename] for filename, (_, path) in PUBLIC_PAGES.items()}
     targets.update({name: files[name] for name in ("VERSION", "release.json", "robots.txt", "sitemap.xml")})
     for attempt in range(18):
         try:

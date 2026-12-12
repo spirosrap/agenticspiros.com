@@ -1,0 +1,149 @@
+{
+  "en": {
+    "link": "Project & updates",
+    "folio": {
+      "title": "Stock portfolio tracker for Mac and web",
+      "description": "Track holdings, daily gains and price alerts in Folio. This self-hosted portfolio dashboard runs in a browser or as a Mac app, without a broker connection.",
+      "heading": "One dashboard, two ways to run it",
+      "decision": "I wanted native price alerts on the Mac without maintaining two sets of portfolio calculations. The Mac app runs the same Python server and dashboard as the web version. If the bundled files differ from the originals, the build stops."
+    },
+    "fleetlight": {
+      "title": "Mac and Linux fleet monitoring",
+      "description": "Monitor Macs and Linux computers over SSH with Fleetlight. Check failed jobs and update history on the desktop or follow alerts on Android and iPhone.",
+      "heading": "An incident isn’t always an alert",
+      "decision": "A crash report can outlive the problem that caused it. I separated the incident history from the current health check so you can still investigate yesterday’s crash without getting a new alert on your phone today."
+    },
+    "plex-open": {
+      "title": "Self-hosted media library for web and Android",
+      "description": "Browse a self-hosted media library with Plex Open, resume a film on another screen and save videos with subtitles for offline viewing on Android.",
+      "heading": "Two reasons to tap a poster",
+      "decision": "When you’re choosing a film, you want details. When you’re halfway through one, you want to get back to it. I gave the poster and its play button separate actions so you can browse without starting playback or resume without opening another screen."
+    }
+  },
+  "el": {
+    "link": "Το έργο και οι ενημερώσεις του",
+    "folio": {
+      "title": "Παρακολούθηση μετοχών σε Mac και web",
+      "description": "Δείτε την αξία του χαρτοφυλακίου σας, τις ημερήσιες μεταβολές και τις ειδοποιήσεις τιμών με το Folio, σε Mac ή στον browser, χωρίς σύνδεση με χρηματιστηριακή.",
+      "heading": "Μία εφαρμογή, δύο τρόποι χρήσης",
+      "decision": "Ήθελα οι ειδοποιήσεις τιμών να εμφανίζονται απευθείας στο Mac, χωρίς να συντηρώ δύο εκδοχές των υπολογισμών. Η εφαρμογή για Mac χρησιμοποιεί τον ίδιο διακομιστή Python και τον ίδιο πίνακα με την έκδοση ιστού. Αν τα αρχεία διαφέρουν από τα πρωτότυπα, η δημιουργία της εφαρμογής σταματά."
+    },
+    "fleetlight": {
+      "title": "Παρακολούθηση υπολογιστών Mac και Linux",
+      "description": "Με το Fleetlight ελέγχετε υπολογιστές Mac και Linux μέσω SSH, βλέπετε ποιες εργασίες απέτυχαν και λαμβάνετε ειδοποιήσεις σε Android και iPhone.",
+      "heading": "Πότε χρειάζεται ειδοποίηση;",
+      "decision": "Μια αναφορά σφάλματος παραμένει στον υπολογιστή ακόμη κι όταν το πρόβλημα έχει λυθεί. Ξεχώρισα το ιστορικό συμβάντων από τον έλεγχο της τρέχουσας κατάστασης. Έτσι μπορείτε να διερευνήσετε ένα χθεσινό σφάλμα χωρίς να λάβετε σήμερα νέα ειδοποίηση στο κινητό."
+    },
+    "plex-open": {
+      "title": "Ταινίες και σειρές σε web και Android",
+      "description": "Με το Plex Open βλέπετε τη δική σας συλλογή ταινιών και σειρών, συνεχίζετε σε άλλη οθόνη και αποθηκεύετε βίντεο με υπότιτλους για προβολή εκτός σύνδεσης.",
+      "heading": "Άλλο η επιλογή, άλλο η προβολή",
+      "decision": "Όταν ψάχνετε ταινία, θέλετε να διαβάσετε την περιγραφή της. Όταν έχετε ήδη δει τη μισή, θέλετε να συνεχίσετε αμέσως. Γι’ αυτό το πάτημα στην αφίσα ανοίγει τις λεπτομέρειες, ενώ το κουμπί αναπαραγωγής ξεκινά το βίντεο χωρίς ενδιάμεση οθόνη."
+    }
+  },
+  "it": {
+    "link": "Progetto e aggiornamenti",
+    "folio": {
+      "title": "Portafoglio azionario su Mac e web",
+      "description": "Con Folio segui il valore dei titoli, le variazioni giornaliere e gli avvisi di prezzo dal Mac o dal browser. I dati restano sul tuo server, senza accesso al broker.",
+      "heading": "Un solo motore di calcolo",
+      "decision": "Volevo ricevere gli avvisi di prezzo nelle notifiche del Mac senza dover mantenere due versioni dei calcoli. L’app usa lo stesso server Python e la stessa interfaccia della versione web. Se i file inclusi non coincidono con gli originali, la compilazione si interrompe."
+    },
+    "fleetlight": {
+      "title": "Monitoraggio di Mac e sistemi Linux",
+      "description": "Fleetlight monitora Mac e sistemi Linux via SSH. Controlla le attività non riuscite e gli aggiornamenti dal desktop e ricevi avvisi su Android e iPhone.",
+      "heading": "Un evento passato non è un allarme",
+      "decision": "Il resoconto di un arresto anomalo può restare sul computer anche dopo la risoluzione del problema. Ho separato la cronologia degli eventi dal controllo dello stato attuale: puoi indagare sul guasto di ieri senza ricevere oggi un nuovo avviso sul telefono."
+    },
+    "plex-open": {
+      "title": "Libreria multimediale per web e Android",
+      "description": "Con Plex Open sfogli la tua raccolta di film e serie, riprendi la visione su un altro schermo e salvi video con sottotitoli per guardarli offline su Android.",
+      "heading": "Scegliere un film o riprenderlo?",
+      "decision": "Quando cerchi un film ti interessa la trama. Se sei già a metà, vuoi riprendere subito la visione. Ho separato le due azioni: un tocco sulla locandina apre la scheda, mentre il pulsante di riproduzione avvia il video senza passaggi intermedi."
+    }
+  },
+  "de": {
+    "link": "Projekt und Änderungen",
+    "folio": {
+      "title": "Depotübersicht für Mac und Web",
+      "description": "Mit Folio behalten Sie Aktienkurse, Tagesgewinne und Verluste im Blick. Das Dashboard läuft auf Ihrem Mac oder im Browser, ohne Verbindung zum Broker.",
+      "heading": "Eine gemeinsame Berechnungsgrundlage",
+      "decision": "Ich wollte Kursmeldungen direkt auf dem Mac anzeigen, ohne die Berechnungen doppelt zu pflegen. Die Mac-App verwendet denselben Python-Server und dasselbe Dashboard wie die Webversion. Weichen die eingebundenen Dateien vom Original ab, bricht der Build ab."
+    },
+    "fleetlight": {
+      "title": "Monitoring für Mac und Linux",
+      "description": "Fleetlight überwacht Macs und Linux-Rechner per SSH. Prüfen Sie fehlgeschlagene Aufgaben und Updates am Rechner und erhalten Sie Meldungen auf Android und iPhone.",
+      "heading": "Wann ist eine Warnung noch aktuell?",
+      "decision": "Ein Absturzbericht bleibt oft auf dem Rechner, wenn das Problem längst behoben ist. Ich habe deshalb die Ereignishistorie von der aktuellen Zustandsprüfung getrennt. So lässt sich der Absturz von gestern untersuchen, ohne dass er heute erneut eine Warnung auf dem Smartphone auslöst."
+    },
+    "plex-open": {
+      "title": "Eigene Mediathek für Web und Android",
+      "description": "Mit Plex Open durchsuchen Sie Ihre Mediathek, setzen Filme auf einem anderen Gerät fort und speichern Videos mit Untertiteln für die Offline-Wiedergabe.",
+      "heading": "Film auswählen oder weiterschauen?",
+      "decision": "Wer einen Film sucht, möchte erst die Beschreibung lesen. Wer schon die Hälfte gesehen hat, möchte direkt weiterschauen. Deshalb habe ich die Aktionen getrennt: Das Filmplakat öffnet die Details, die Wiedergabetaste startet das Video ohne Umweg."
+    }
+  },
+  "fr": {
+    "link": "Projet et mises à jour",
+    "folio": {
+      "title": "Suivi de portefeuille boursier sur Mac et web",
+      "description": "Suivez vos actions, leurs variations du jour et vos alertes de cours avec Folio, un tableau de bord sur Mac ou navigateur, sans connexion à votre courtier.",
+      "heading": "Les mêmes calculs sur Mac et sur le web",
+      "decision": "Je voulais recevoir les alertes de cours dans les notifications du Mac sans maintenir deux versions des calculs. L’application Mac intègre le même serveur Python et la même interface que la version web. Si les fichiers intégrés diffèrent des originaux, la compilation s’arrête."
+    },
+    "fleetlight": {
+      "title": "Supervision de Mac et de postes Linux",
+      "description": "Fleetlight surveille vos Mac et postes Linux via SSH. Repérez les tâches en échec, vérifiez les mises à jour et recevez les alertes sur Android et iPhone.",
+      "heading": "Un incident passé n’est pas une alerte",
+      "decision": "Un rapport de plantage peut rester sur le disque longtemps après la résolution du problème. J’ai séparé l’historique des incidents du contrôle de l’état actuel. Vous pouvez ainsi analyser la panne d’hier sans recevoir une nouvelle alerte sur votre téléphone aujourd’hui."
+    },
+    "plex-open": {
+      "title": "Médiathèque pour le web et Android",
+      "description": "Parcourez votre médiathèque avec Plex Open, reprenez un film sur un autre écran ou enregistrez une vidéo avec ses sous-titres pour la regarder hors ligne.",
+      "heading": "Choisir un film ou reprendre la lecture ?",
+      "decision": "Quand on choisit un film, on veut en lire le résumé. Quand on en a déjà vu la moitié, on souhaite reprendre la lecture sans attendre. J’ai donc séparé les deux gestes : toucher l’affiche ouvre la fiche, tandis que le bouton de lecture lance la vidéo directement."
+    }
+  },
+  "ja": {
+    "link": "プロジェクトと更新履歴",
+    "folio": {
+      "title": "Macとブラウザで使える株式ポートフォリオ管理",
+      "description": "Folioは保有株の評価額や当日の損益を確認できる、自分の環境で動かすダッシュボードです。証券口座に接続する必要はなく、Macでは株価の通知も受け取れます。",
+      "heading": "Mac版とWeb版で計算処理を共有",
+      "decision": "計算処理を二重に管理せずに、株価のアラートをMacの通知として届けたいと考えました。そこでMac版にはWeb版と同じPythonサーバーと画面を組み込みました。同梱するファイルが元のファイルと異なる場合はビルドが止まります。"
+    },
+    "fleetlight": {
+      "title": "MacとLinuxの稼働監視ツール",
+      "description": "FleetlightはSSHで複数のMacとLinuxマシンを監視します。失敗したジョブや更新履歴をデスクトップで確認し、AndroidやiPhoneで通知を受け取れます。",
+      "heading": "過去の障害と現在の状態を区別する",
+      "decision": "問題が解消しても、クラッシュレポートは端末に残ります。そこで障害の履歴と現在の稼働状況の判定を分けました。昨日のクラッシュを後から調べられる一方で、同じ記録を理由に今日またスマートフォンに通知が届くことはありません。"
+    },
+    "plex-open": {
+      "title": "WebとAndroidで使える動画ライブラリ",
+      "description": "Plex Openで自分のサーバーにある映画やドラマを探し、別の端末で続きから再生できます。Androidでは動画と字幕を一緒に保存してオフラインでも視聴できます。",
+      "heading": "作品を選ぶ操作と再生する操作",
+      "decision": "映画を選ぶときはあらすじを読みたいものですが、途中まで見た映画ならすぐに続きを再生したいはずです。そこでポスターをタップすると詳細が開き、再生ボタンを押すと画面を切り替えずに動画が始まるようにしました。"
+    }
+  },
+  "ko": {
+    "link": "프로젝트 및 업데이트 내역",
+    "folio": {
+      "title": "Mac과 웹에서 쓰는 주식 포트폴리오 관리 도구",
+      "description": "Folio에서 보유 주식의 평가액과 당일 손익을 확인하고 Mac으로 주가 알림을 받아 보세요. 증권 계좌에 연결하지 않고 내 컴퓨터나 서버에서 실행할 수 있습니다.",
+      "heading": "Mac 앱과 웹의 계산 방식은 하나로",
+      "decision": "계산 코드를 두 벌로 관리하지 않고도 Mac에서 주가 알림을 받을 수 있게 하고 싶었습니다. 그래서 Mac 앱에 웹 버전과 같은 Python 서버와 대시보드를 넣었습니다. 앱에 포함된 파일이 원본과 다르면 빌드가 중단됩니다."
+    },
+    "fleetlight": {
+      "title": "Mac과 Linux 시스템 모니터링",
+      "description": "Fleetlight로 SSH를 통해 여러 Mac과 Linux 컴퓨터를 모니터링하세요. 데스크톱에서 실패한 작업과 업데이트 기록을 확인하고 Android와 iPhone에서 알림을 받을 수 있습니다.",
+      "heading": "지난 장애 기록과 현재 상태 구분하기",
+      "decision": "문제가 해결된 뒤에도 컴퓨터에는 충돌 보고서가 남아 있을 수 있습니다. 그래서 장애 이력과 현재 상태를 판단하는 과정을 분리했습니다. 어제 발생한 충돌을 나중에 조사할 수 있지만 그 기록 때문에 오늘 휴대폰으로 다시 알림이 오지는 않습니다."
+    },
+    "plex-open": {
+      "title": "웹과 Android용 미디어 라이브러리",
+      "description": "Plex Open에서 내 서버에 저장한 영화와 시리즈를 찾고 다른 기기에서 이어 보세요. Android에서는 동영상과 자막을 함께 저장해 오프라인으로 시청할 수 있습니다.",
+      "heading": "작품을 고를 때와 이어 볼 때",
+      "decision": "영화를 고를 때는 줄거리를 먼저 읽고 싶지만, 절반쯤 본 영화라면 바로 이어 보고 싶습니다. 그래서 포스터를 누르면 작품 정보가 열리고 재생 버튼을 누르면 중간 화면 없이 영상이 시작되도록 두 동작을 나눴습니다."
+    }
+  }
+}

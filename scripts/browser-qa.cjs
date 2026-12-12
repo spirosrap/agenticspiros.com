@@ -22,10 +22,12 @@ async function checkSite(playwrightModule) {
   const browser = await launchBrowser(playwrightModule)
   try {
     const files = JSON.parse(execFileSync('python3', ['-B', '-c', [
-      'from scripts.deploy import collect, PORTFOLIO_PAGES',
+      'from scripts.deploy import collect, PUBLIC_PAGES, PROJECT_PAGES',
       'import json',
       'files = collect()',
-      'print(json.dumps({"pages": {"/"+route: [lang, files[name].decode()] for name, (lang, route) in PORTFOLIO_PAGES.items()},',
+      'pages = {"/"+route: dict(language=lang, html=files[name].decode(), project=name in PROJECT_PAGES)',
+      '         for name, (lang, route) in PUBLIC_PAGES.items()}',
+      'print(json.dumps({"pages": pages,',
       '                  "assets": ["/"+name for name in files if name.startswith("assets/")]}))'
     ].join('\n')], { cwd: site, maxBuffer: 8 * 1024 * 1024 }))
     const context = await browser.newContext({ reducedMotion: 'reduce', serviceWorkers: 'block' })
@@ -35,7 +37,7 @@ async function checkSite(playwrightModule) {
     await context.route('**/*', route => {
       const { origin: source, pathname } = new URL(route.request().url())
       if (source === origin && Object.hasOwn(files.pages, pathname)) {
-        return route.fulfill({ contentType: 'text/html;charset=utf-8', body: files.pages[pathname][1] })
+        return route.fulfill({ contentType: 'text/html;charset=utf-8', body: files.pages[pathname].html })
       }
       if (source === origin && assets.has(pathname)) {
         return route.fulfill({ path: path.join(site, pathname) })
@@ -45,7 +47,7 @@ async function checkSite(playwrightModule) {
     })
     const widths = [1440, 1024, 900, 768, 390, 360, 320]
     let checked = 0
-    for (const [route, [language]] of Object.entries(files.pages)) {
+    for (const [route, { language, project }] of Object.entries(files.pages)) {
       const page = await context.newPage()
       page.setDefaultTimeout(8000)
       page.on('pageerror', error => errors.push(language + ' ' + error.message))
@@ -53,25 +55,41 @@ async function checkSite(playwrightModule) {
       assert.equal(await page.locator('html').getAttribute('lang'), language)
       for (const width of widths) {
         await page.setViewportSize({ width, height: width < 768 ? 844 : 900 })
+        const images = project ? '.case-study img' : '.hero img'
+        await page.waitForFunction(selector => {
+          const elements = Array.from(document.querySelectorAll(selector))
+          return elements.length > 0 && elements.every(img => img.complete && img.naturalWidth > 0)
+        }, images)
         const overflow = await page.evaluate(async () => {
           await document.fonts.ready
-          await document.querySelector('.hero img').decode()
           return document.documentElement.scrollWidth - innerWidth
         })
-        assert.ok(overflow <= 1, language + ' overflows at ' + width + 'px')
+        assert.ok(overflow <= 1, route + ' overflows at ' + width + 'px')
         if (width === 390 || width === 1440) {
           assert.ok((await page.screenshot()).length > 0)
-          await page.locator('#folio .preview').click()
-          await page.locator('.project-dialog[open]').waitFor()
-          await page.keyboard.press('Escape')
-          await page.locator('.project-dialog[open]').waitFor({ state: 'detached' })
+          if (project) {
+            await page.locator('.theme-toggle').click()
+          } else {
+            await page.locator('#folio .preview').click()
+            await page.locator('.project-dialog[open]').waitFor()
+            assert.equal(await page.locator('.project-dialog .project-links a').first().getAttribute('href'), 'folio/')
+            await page.keyboard.press('Escape')
+            await page.locator('.project-dialog[open]').waitFor({ state: 'detached' })
+          }
         }
         checked++
+      }
+      if (project) {
+        const slug = route.split('/').at(-2)
+        await page.locator('.language-menu summary').click()
+        await page.locator('.language-menu a:not([aria-current])').first().click()
+        assert.ok(page.url().endsWith('/' + slug + '/'))
+        assert.notEqual(await page.locator('html').getAttribute('lang'), language)
       }
       await page.close()
     }
     assert.deepEqual(errors, [])
-    console.log('Passed ' + checked + ' layouts across ' + Object.keys(files.pages).length + ' languages in Chromium ' + browser.version())
+    console.log('Passed ' + checked + ' layouts across ' + Object.keys(files.pages).length + ' pages in Chromium ' + browser.version())
   } finally {
     await browser.close()
   }

@@ -2,7 +2,8 @@ import re
 import unittest
 from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
-from scripts.deploy import allowed, collect, inline_script, inline_styles, publish, validate, verify_live
+from scripts.deploy import (PROJECT_PAGES, PUBLIC_PAGES, allowed, collect, inline_script,
+                            inline_styles, publish, validate, verify_live)
 
 
 LOCALIZED_PAGES = {
@@ -22,6 +23,7 @@ class DeploymentTests(unittest.TestCase):
             self.assertTrue(allowed(path), path)
         private_paths = (
             ".env", ".git/config", "README.md", "deploy/backup.html", "screenshots/private.png", "draft.xml",
+            "scripts/project-copy.json", "scripts/project.html", "el/folio/index.html", "folio/draft.html",
             "demo/app.php", "assets/../secret.png", "/index.html", "assets/.secret.js", "assets/leak.env",
             *(filename.replace("index.html", "draft.html") for filename in LOCALIZED_PAGES),
         )
@@ -155,13 +157,14 @@ class DeploymentTests(unittest.TestCase):
 
     def test_homepage_published_last(self):
         remote = Mock()
-        files = {"index.html": b"english", **LOCALIZED_PAGES, "VERSION": b"1", "assets/a.webp": b"image"}
+        files = {"index.html": b"english", **LOCALIZED_PAGES, "VERSION": b"1", "assets/a.webp": b"image",
+                 "sitemap.xml": b"xml", "el/folio/index.html": b"project"}
         publish(remote, files, "a" * 40)
         calls = remote.method_calls
         self.assertTrue(all(c[0] == "stage" for c in calls[:len(files)]))
         self.assertEqual(
             [call.args[0] for call in calls[len(files):]],
-            ["assets/a.webp", *sorted(LOCALIZED_PAGES), "VERSION", "index.html"],
+            ["assets/a.webp", "el/folio/index.html", *sorted(LOCALIZED_PAGES), "sitemap.xml", "VERSION", "index.html"],
         )
 
     def test_failed_stage_never_publishes(self):
@@ -174,12 +177,12 @@ class DeploymentTests(unittest.TestCase):
     @patch("scripts.deploy.time.sleep")
     @patch("scripts.deploy.urllib.request.urlopen")
     def test_stale_translation_or_crawler_file_is_failure(self, urlopen, sleep):
-        files = {"index.html": b"english", **LOCALIZED_PAGES, "VERSION": b"1", "release.json": b"{}",
+        files = {"index.html": b"english", **LOCALIZED_PAGES, **dict.fromkeys(PROJECT_PAGES, b"project"),
+                 "VERSION": b"1", "release.json": b"{}",
                  "robots.txt": b"robots", "sitemap.xml": b"sitemap"}
-        localized_routes = {"/" + filename.removesuffix("index.html"): body for filename, body in LOCALIZED_PAGES.items()}
-        pages = {"/": files["index.html"], **localized_routes,
+        pages = {**{"/" + route: files[name] for name, (_, route) in PUBLIC_PAGES.items()},
                  **{"/" + name: files[name] for name in ("VERSION", "release.json", "robots.txt", "sitemap.xml")}}
-        for stale_path in (*localized_routes, "/robots.txt", "/sitemap.xml"):
+        for stale_path in ("/el/", "/fr/plex-open/", "/fleetlight/", "/robots.txt", "/sitemap.xml"):
             with self.subTest(stale_path=stale_path):
                 def fetch(request, timeout):
                     path = urlsplit(request.full_url).path

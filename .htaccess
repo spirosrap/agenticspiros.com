@@ -6,8 +6,8 @@ ModPagespeed off
   # internally, so check the original request before redirecting the bare host.
   RewriteCond %{HTTP_HOST} ^(?:www\.)?agenticspiros\.com(?::[0-9]+)?$ [NC]
   RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
-  RewriteCond %{THE_REQUEST} "\s/+([^/?\s]+/)?index\.html[?\s]"
-  RewriteRule ^((?:el|it|de|fr|ja|ko)/)?(?:index\.html)?$ https://agenticspiros.com/$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} "\s/+[^?\s]*index\.html[?\s]"
+  RewriteRule ^((?:(?:el|it|de|fr|ja|ko)/)?(?:(?:folio|fleetlight|plex-open)/)?)(?:index\.html)?$ https://agenticspiros.com/$1 [R=301,L]
 </IfModule>
 
 <IfModule mod_deflate.c>
