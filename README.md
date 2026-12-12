@@ -3,7 +3,13 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v19.0.1`.
+Current release: `v20.0.0`.
+
+Version 20 pairs the dusk waterfront with a daylight illustration. The theme
+switch stores the choice locally across languages; only the chosen panorama
+is preloaded. With JavaScript disabled, the dusk artwork, navigation and
+inline project descriptions remain available. The gallery uses the Folio,
+Fleetlight and Plex Open app marks and the original demo screenshots.
 
 Version 19.0.1 makes the mobile menu and project gallery interactive as
 soon as their markup is parsed, without waiting for a separate script request.

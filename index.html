@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="build-version" content="19.0.1" />
+  <meta name="build-version" content="20.0.0" />
   <meta name="description" content="Spiros Raptis is an independent software and systems engineer building web products, native apps, automation, and practical AI workflows." />
   <meta name="theme-color" content="#042626" />
   <link rel="canonical" href="https://agenticspiros.com/" />
@@ -33,17 +33,50 @@
   <meta property="og:site_name" content="Spiros Raptis" />
   <meta name="twitter:card" content="summary_large_image" />
   <title>Spiros Raptis — Software & Systems Engineer</title>
-  <link rel="icon" href="assets/favicon-48.webp" type="image/webp" />
+  <link rel="icon" href="assets/harbor-v20.svg" type="image/svg+xml" />
+  <template id="dusk">
+    <picture aria-hidden="true">
+      <source type="image/avif" media="(max-width: 760px)" srcset="assets/thermaic-v19-mobile.avif" />
+      <source media="(max-width: 760px)" srcset="assets/thermaic-v19-mobile.webp" />
+      <source type="image/avif" srcset="assets/thermaic-v19-1120.avif 1120w, assets/thermaic-v19-1560.avif 1560w, assets/thermaic-v19-2041.avif 2041w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <img src="assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
+    </picture>
+  </template>
+  <template id="day">
+    <picture aria-hidden="true">
+      <source type="image/avif" media="(max-width: 760px)" srcset="assets/thessaloniki-v181-mobile.avif" />
+      <source media="(max-width: 760px)" srcset="assets/thessaloniki-v18-mobile.webp" />
+      <source type="image/avif" srcset="assets/thessaloniki-v181-1120.avif 1120w, assets/thessaloniki-v181-1560.avif 1560w, assets/thessaloniki-v181-2061.avif 2061w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <img src="assets/thessaloniki-v18-2061.webp" width="2061" height="763" alt="" fetchpriority="high" />
+    </picture>
+  </template>
   <script>
     document.documentElement.classList.add("enhancing");
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("enhancing"));
+    let theme = "dusk";
+    try { if (localStorage.getItem("portfolio-theme") === "day") theme = "day"; } catch {}
+    document.documentElement.dataset.theme = theme;
+
+    // Preload just the chosen illustration, using the same candidates as the picture.
+    const scene = document.getElementById(theme).content;
+    const mobile = matchMedia("(max-width: 760px)").matches;
+    const art = scene.querySelector(mobile ? "source[type][media]" : "source[type]:not([media])");
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "image";
+    preload.type = art.type;
+    preload.fetchPriority = "high";
+    if (mobile) preload.href = art.srcset;
+    else {
+      preload.imageSrcset = art.srcset;
+      preload.imageSizes = art.sizes;
+    }
+    document.head.append(preload);
   </script>
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" href="assets/thermaic-v19-mobile.avif" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="assets/thermaic-v19-1120.avif 1120w, assets/thermaic-v19-1560.avif 1560w, assets/thermaic-v19-2041.avif 2041w" imagesizes="(min-width: 1900px) 1760px, 94vw" fetchpriority="high" />
-  <link rel="stylesheet" href="assets/site-v19.css" />
+  <link rel="stylesheet" href="assets/site-v20.css" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/waterfront-sans-v1.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/waterfront-serif-v1.woff2" crossorigin />
-  <script src="assets/site-v19.js" defer fetchpriority="high"></script>
+  <script src="assets/site-v20.js" defer fetchpriority="high"></script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Spiros Raptis","url":"https://agenticspiros.com/","jobTitle":"Independent Software and Systems Engineer","telephone":"+19898637973","email":"hello@agenticspiros.com","address":{"@type":"PostalAddress","addressLocality":"Thessaloniki","addressCountry":"GR"},"sameAs":["https://github.com/spirosrap","https://x.com/srdevb"],"knowsAbout":["Software engineering","Web applications","macOS","iOS","Android","Linux","Workflow automation","AI-assisted workflows"]}
   </script>
@@ -52,7 +85,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#top" aria-label="SR — Spiros Raptis, home"><span class="monogram" aria-hidden="true">SR</span><span class="wordmark-name">Spiros Raptis</span></a>
+      <a class="wordmark" href="#top" aria-label="Spiros Raptis, home"><svg class="harbor-mark" width="37" height="37" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#ff955b" d="M3 20a17 17 0 0 1 34 0H3Z"/><path fill="none" stroke="#ff955b" stroke-width="3.2" stroke-linecap="round" d="M2 25h36M7 30.5h26M14 36h12"/></svg><span class="wordmark-name">Spiros Raptis</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <button class="nav-toggle" type="button" aria-label="Main navigation" aria-controls="navigation" aria-expanded="false" hidden><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
         <div class="nav-links" id="navigation">
@@ -63,6 +96,9 @@
           <a href="#about">About</a>
           <a href="#contact" class="mobile-contact">Start a project</a>
         </div>
+        <button class="theme-toggle" hidden type="button" data-day="Switch to daylight" data-dusk="Switch to dusk" aria-label="Switch to daylight">
+          <svg class="lucide lucide-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg><svg class="lucide lucide-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+        </button>
         <details class="language-menu">
           <summary aria-label="Language (English)"><img class="language-flag" src="assets/flag-gb-v1.png" width="18" height="12" alt="" /><span class="language-code">EN</span></summary>
           <ul>
@@ -82,17 +118,17 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-scene">
-        <picture aria-hidden="true">
-          <source type="image/avif" media="(max-width: 760px)" srcset="assets/thermaic-v19-mobile.avif" />
-          <source media="(max-width: 760px)" srcset="assets/thermaic-v19-mobile.webp" />
-          <source type="image/avif" srcset="assets/thermaic-v19-1120.avif 1120w, assets/thermaic-v19-1560.avif 1560w, assets/thermaic-v19-2041.avif 2041w" sizes="(min-width: 1900px) 1760px, 94vw" />
-          <img src="assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
-        </picture>
+        <script>document.currentScript.before(scene.cloneNode(true));</script>
+        <noscript>
+          <picture aria-hidden="true">
+            <source media="(max-width: 760px)" srcset="assets/thermaic-v19-mobile.webp" />
+            <img src="assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
+          </picture>
+        </noscript>
         <div class="wrap">
           <div class="hero-copy">
             <div class="hero-meta">
               <p class="status"><i aria-hidden="true"></i>Available for new projects</p>
-              <span class="local-time"><svg aria-hidden="true" class="lucide lucide-map-pin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Thessaloniki<time></time></span>
             </div>
             <h1 id="hero-title">Spiros Raptis<span aria-hidden="true">.</span></h1>
             <p class="hero-role">Software & systems engineer</p>
@@ -103,6 +139,7 @@
             </div>
             <a class="hero-note" href="https://chatgpt.com/b/spiros-raptis"><svg aria-hidden="true" class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg> Ask about my services in ChatGPT <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
           </div>
+          <span class="local-time"><svg aria-hidden="true" class="lucide lucide-map-pin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Thessaloniki<time></time></span>
         </div>
       </div>
     </section>
@@ -114,12 +151,15 @@
       <div class="projects">
         <article class="project project-folio" id="folio" aria-labelledby="folio-title">
           <a class="preview" href="#folio" aria-label="Folio · Project details">
+            <span class="preview-label">
+              <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#12161c"/><path d="M22 86 46 62l18 14 42-42" fill="none" stroke="#3987e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="34" r="9" fill="#f0efec"/></svg>
+              <span><strong>Folio</strong><span class="preview-type">Portfolio dashboard</span></span>
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </span>
             <picture class="preview-image">
               <source type="image/avif" srcset="assets/folio-mac-v170-360.avif 360w, assets/folio-mac-v170-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="assets/folio-mac-v170-800.webp" width="800" height="545" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
-            <span class="preview-label"><strong>Folio</strong><svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
-            <span class="preview-type">Portfolio dashboard</span>
           </a>
           <div class="case-study">
             <div class="project-top"><div><p class="eyebrow">Self-hosted finance dashboard</p><h3 id="folio-title">Folio</h3></div><div class="versions"><span>v17.0</span><span>Web</span><span>macOS</span><span>MIT</span></div></div>
@@ -143,12 +183,15 @@
         </article>
         <article class="project project-fleet" id="fleetlight" aria-labelledby="fleetlight-title">
           <a class="preview" href="#fleetlight" aria-label="Fleetlight · Project details">
+            <span class="preview-label">
+              <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="15 15 78 78"><defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22344A"/><stop offset="1" stop-color="#121B27"/></linearGradient></defs><rect x="0" y="0" width="108" height="108" fill="url(#deep)"/><g fill="none" stroke-width="8" stroke-linecap="round"><path d="M58.74,28.44A26,26 0 0 1 73.77,37.11" stroke="#6CD5B0"/><path d="M78.51,45.32A26,26 0 0 1 78.51,62.68" stroke="#6CD5B0"/><path d="M73.77,70.89A26,26 0 0 1 58.74,79.56" stroke="#F6C76E"/><path d="M49.26,79.56A26,26 0 0 1 34.23,70.89" stroke="#6CD5B0"/><path d="M29.49,62.68A26,26 0 0 1 29.49,45.32" stroke="#8CA9E8"/><path d="M34.23,37.11A26,26 0 0 1 49.26,28.44" stroke="#6CD5B0"/></g><circle cx="54" cy="54" r="13" fill="#6CD5B0" fill-opacity="0.22"/><circle cx="54" cy="54" r="7.5" fill="#EAFFF6"/></svg>
+              <span><strong>Fleetlight</strong><span class="preview-type">Fleet monitoring</span></span>
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </span>
             <picture class="preview-image">
               <source type="image/avif" srcset="assets/fleetlight-linux-jobs-v0150-360.avif 360w, assets/fleetlight-linux-jobs-v0150-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="assets/fleetlight-linux-jobs-v0150-800.webp" width="800" height="711" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
-            <span class="preview-label"><strong>Fleetlight</strong><svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
-            <span class="preview-type">Fleet monitoring</span>
           </a>
           <div class="case-study">
             <div class="project-top"><div><p class="eyebrow">Native operations software</p><h3 id="fleetlight-title">Fleetlight</h3></div><div class="versions"><span>macOS</span><span>Linux 0.16.4</span><span>Android</span><span>iPhone</span></div></div>
@@ -172,12 +215,15 @@
         </article>
         <article class="project project-plex" id="plex" aria-labelledby="plex-title">
           <a class="preview" href="#plex" aria-label="Plex Open · Project details">
+            <span class="preview-label">
+              <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><rect width="108" height="108" fill="#151515"/><g fill="none" stroke="#F4F0E8" stroke-linecap="round" stroke-width="7"><path d="M33 28a31 31 0 1 0 .1 0"/><path d="M27 54h20"/></g><path fill="#E5A00D" d="M48 22h16l25 32-25 32H48l25-32z"/><path fill="#F4F0E8" d="M25 78h26c2 0 4 2 4 4s-2 4-4 4H25c-2 0-4-2-4-4s2-4 4-4z"/></svg>
+              <span><strong>Plex Open</strong><span class="preview-type">Offline media player</span></span>
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </span>
             <picture class="preview-image">
               <source type="image/avif" srcset="assets/plex-open-web-library-v0262-360.avif 360w, assets/plex-open-web-library-v0262-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="assets/plex-open-web-library-v0262-800.webp" width="800" height="591" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
-            <span class="preview-label"><strong>Plex Open</strong><svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
-            <span class="preview-type">Offline media player</span>
           </a>
           <div class="case-study">
             <div class="project-top"><div><p class="eyebrow">Self-hosted media</p><h3 id="plex-title">Plex Open</h3></div><div class="versions"><span>Android</span><span>Web</span></div></div>
@@ -371,7 +417,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2026 Spiros Raptis</span>
-      <span>Updated 12 December 2026 · v19.0.1</span>
+      <span>Updated 12 December 2026 · v20.0.0</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Phone: +1 989 863 7973</a>

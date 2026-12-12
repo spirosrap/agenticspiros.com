@@ -63,6 +63,21 @@ class DeploymentTests(unittest.TestCase):
                 self.assertLess(html.index("</footer>"), html.index('projects.classList.add("interactive")'))
                 self.assertIn("</script>\n</body>", html)
 
+    def test_packaged_pages_offer_both_scenes_and_a_no_script_picture(self):
+        files = collect()
+        for filename in ("index.html", *LOCALIZED_PAGES):
+            with self.subTest(filename=filename):
+                html = files[filename].decode()
+                scenes = dict(re.findall(r'<template id="(day|dusk)">(.*?)</template>', html, re.S))
+                self.assertEqual(set(scenes), {"day", "dusk"})
+                self.assertNotEqual(scenes["day"], scenes["dusk"])
+                for scene in scenes.values():
+                    self.assertIn('<picture', scene)
+                    self.assertRegex(scene, r'<source type="image/avif" media="[^"]+" srcset=')
+                    self.assertRegex(scene, r'<source type="image/avif" srcset=')
+                self.assertRegex(html, r'<button class="theme-toggle"[^>]+data-day="[^"]+" data-dusk="[^"]+"')
+                self.assertRegex(html, r'(?s)<noscript>\s*<picture.*?<img src="[^"]+\.webp".*?</noscript>')
+
     def test_inline_script_rejects_missing_ambiguous_or_unsafe_input(self):
         tag = b'<script src="assets/site-v1.js" defer fetchpriority="high"></script>'
         script = {"assets/site-v1.js": b"run()"}
