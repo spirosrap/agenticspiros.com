@@ -3,7 +3,15 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.0.3`.
+Current release: `v20.1.0`.
+
+Version 20.1.0 refreshes Plex Open in all seven languages. The desktop
+library, phone library and sign-in screen were captured from Plex Open Web
+0.26.2 (2043149) with the original fictional demo posters and local API
+fixtures. The episode guide is a native Android 0.23.0 screenshot (c073d31)
+without personal playback history. Full-size images open on demand.
+Seven notes cover the Plex Open releases, Fleetlight updates and portfolio
+changes on 10-12 December. The four latest notes stay visible by default.
 
 Version 20.0.3 adds a sitemap, localized search titles and descriptions,
 and profile data connecting all seven translations to one engineer and
@@ -157,8 +165,8 @@ continues with a services section, three case studies with facts, stack and
 expandable release notes, a four-step process, a dated activity timeline, the
 project index, and an about section with working principles and toolbox.
 
-Featured versions: Fleetlight for Linux 0.16.4 and Folio 17.0. The activity
-section covers work through 10 December 2026. Older entries sit behind
+Featured versions: Fleetlight for Linux 0.16.6, Folio 17.0, Plex Open Web
+0.26.2 and Android 0.23.0. The timeline covers work through 12 December 2026. Older entries sit behind
 a native disclosure. Markets tooling stays explicitly labeled as earlier work.
 
 The site uses self-hosted Latin and Greek fonts, responsive local images, and

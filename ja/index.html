@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="build-version" content="20.0.3" />
+  <meta name="build-version" content="20.1.0" />
   <meta name="description" content="ギリシャのテッサロニキを拠点に、スピロス・ラプティスがWeb・デスクトップ・モバイルアプリの開発、業務の自動化、チーム向けAIツールの開発を手がけます。試作から公開後のサポートまで直接対応します。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -74,7 +74,7 @@
     }
     document.head.append(preload);
   </script>
-  <link rel="stylesheet" href="../assets/site-v201.css" />
+  <link rel="stylesheet" href="../assets/site-v2010.css" />
   <script src="../assets/site-v201.js" defer fetchpriority="high"></script>
   <script type="application/ld+json">
 {
@@ -242,7 +242,7 @@
             </picture>
           </a>
           <div class="case-study">
-            <div class="project-top"><div><p class="eyebrow">ネイティブのシステム運用ツール</p><h3 id="fleetlight-title">Fleetlight</h3></div><div class="versions"><span>macOS</span><span>Linux 0.16.4</span><span>Android</span><span>iPhone</span></div></div>
+            <div class="project-top"><div><p class="eyebrow">ネイティブのシステム運用ツール</p><h3 id="fleetlight-title">Fleetlight</h3></div><div class="versions"><span>macOS</span><span>Linux 0.16.6</span><span>Android</span><span>iPhone</span></div></div>
             <div class="project-grid">
               <figure class="project-media">
                 <a class="frame frame-dark" href="https://github.com/spirosrap/fleetlight-linux" aria-label="GitHubでFleetlight for Linuxのコードを見る">
@@ -256,7 +256,7 @@
                 <dl class="facts"><div><dt>4つのエディション</dt><dd>macOS、Linux、Android、iPhone向けのネイティブアプリ</dd></div><div><dt>SSHのみ</dt><dd>利用中のアクセス権限で動作</dd></div><div><dt>結果を検証</dt><dd>すべての更新を実行後に確認</dd></div></dl>
                 <ul class="stack" aria-label="使用技術"><li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Python</li><li>GTK4 / libadwaita</li><li>SSH</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/fleetlight-macos">macOS版のコード <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-linux">Linux版のコード <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-android">Android版のコード <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-ios">iPhone版のコード <span aria-hidden="true">↗</span></a></div>
-                <details class="release"><summary>最新情報 · iPhone版とLinux版のGoogle AI利用枠</summary><div class="release-body"><p>Fleetlight for iPhone 1.0はSwiftUIで作ったネイティブアプリです。端末全体の概要、各端末の詳細、定期ジョブ、更新、イベントが見られます。新たな問題が起きた端末の通知や、ホーム画面ウィジェットも用意しています。Android版と同じデータを表示する閲覧専用アプリです。</p><p>Linux版のバージョン0.16では、Codex、Claude、Cursorに加えてGoogle AIの利用枠を表示します。Claude Codeの更新は、数日遅れることのあるnpmのタグではなく、Claude Code自身のリリース情報を参照するようになりました。バージョン0.15.0で追加した画面では、各端末のタイマーと定期実行エージェントを一覧でき、失敗したジョブには警告が表示されます。</p></div></details>
+                <details class="release"><summary>Linux版0.16.6でスマートフォンの誤通知を削減</summary><div class="release-body"><p>昨日Macのアプリが異常終了しただけで、今日もスマートフォンに警告が届くことがありました。Linux版Fleetlight 0.16.6では、記録をStabilityとEventsに残しつつ、その記録だけでMacを要対応とは判定しません。</p><p>Fleetlight for iPhone 1.0はSwiftUIで作ったネイティブアプリです。端末全体の概要、各端末の詳細、定期ジョブ、更新、イベントが見られます。新たな問題が起きた端末の通知や、ホーム画面ウィジェットも用意しています。Android版と同じデータを表示する閲覧専用アプリです。</p><p>Linux版のバージョン0.16では、Codex、Claude、Cursorに加えてGoogle AIの利用枠を表示します。Claude Codeの更新は、数日遅れることのあるnpmのタグではなく、Claude Code自身のリリース情報を参照するようになりました。バージョン0.15.0で追加した画面では、各端末のタイマーと定期実行エージェントを一覧でき、失敗したジョブには警告が表示されます。</p></div></details>
               </div>
             </div>
           </div>
@@ -269,29 +269,37 @@
               <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
             </span>
             <picture class="preview-image">
-              <source type="image/avif" srcset="../assets/plex-open-web-library-v0262-360.avif 360w, ../assets/plex-open-web-library-v0262-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
-              <img src="../assets/plex-open-web-library-v0262-800.webp" width="800" height="591" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+              <source type="image/avif" srcset="../assets/plex-open-web-library-v2010-360.avif 360w, ../assets/plex-open-web-library-v2010-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <img src="../assets/plex-open-web-library-v2010-800.webp" width="800" height="441" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
           </a>
           <div class="case-study">
-            <div class="project-top"><div><p class="eyebrow">セルフホスト型メディア</p><h3 id="plex-title">Plex Open</h3></div><div class="versions"><span>Android</span><span>Web</span></div></div>
+            <div class="project-top"><div><p class="eyebrow">セルフホスト型メディア</p><h3 id="plex-title">Plex Open</h3></div><div class="versions"><span>Android 0.23.0</span><span>Web 0.26.2</span></div></div>
             <div class="project-grid">
               <figure class="project-media">
-                <a class="frame" href="../assets/plex-open-web-library-v0262-1440.webp" target="_blank" rel="noopener">
-                  <img src="../assets/plex-open-web-library-v0262-1440.webp" srcset="../assets/plex-open-web-library-v0262-800.webp 800w, ../assets/plex-open-web-library-v0262-1440.webp 1440w" sizes="(max-width:630px) calc(94vw - 44px), 550px" width="1440" height="1064" loading="lazy" decoding="async" alt="架空の映画12本と検索、絞り込み、再生ボタンが並ぶPlex Open Webのライブラリ" />
+                <a class="frame" href="../assets/plex-open-web-library-v2010-1440.webp" target="_blank" rel="noopener">
+                  <img src="../assets/plex-open-web-library-v2010-1440.webp" srcset="../assets/plex-open-web-library-v2010-800.webp 800w, ../assets/plex-open-web-library-v2010-1440.webp 1440w" sizes="(max-width: 760px) calc(94vw - 40px), (max-width: 900px) calc(94vw - 64px), 480px" width="1440" height="794" loading="lazy" decoding="async" alt="架空の映画のポスター一覧と、その上に途中から再生できる4作品を並べたPlex Open Web" />
                 </a>
-                <a class="frame" href="../assets/plex-open-web-detail-v0262-1000.webp" target="_blank" rel="noopener">
-                  <img src="../assets/plex-open-web-detail-v0262-1000.webp" width="1000" height="500" loading="lazy" decoding="async" alt="映画「Ember Coast」の詳細画面。続きから再生、字幕、再生キューの操作が可能" />
-                </a>
-                <figcaption><span>Plex Open Web / ライブラリと映画の詳細（架空のデモデータ）</span><span>v0.26.2</span></figcaption>
+                <div class="plex-mobile">
+                  <a class="frame" href="../assets/plex-open-web-signin-v2010-780.webp" target="_blank" rel="noopener">
+                    <img src="../assets/plex-open-web-signin-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="夕暮れの野外映画館を背景にしたPlex Open Webのログイン画面" />
+                  </a>
+                  <a class="frame" href="../assets/plex-open-web-phone-v2010-780.webp" target="_blank" rel="noopener">
+                    <img src="../assets/plex-open-web-phone-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="視聴途中の作品とポスターの再生ボタンが見えるスマートフォンのWeb画面" />
+                  </a>
+                  <a class="frame" href="../assets/plex-open-android-episodes-v2010-1080.webp" target="_blank" rel="noopener">
+                    <img src="../assets/plex-open-android-episodes-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Android版Plex OpenでCivilisationのシーズン1を表示。各話に横長の場面写真と再生ボタンがある" />
+                  </a>
+                </div>
+                <figcaption>Web版のデモ用ライブラリ、ログイン画面、スマートフォン表示。右下はAndroid版のエピソード一覧です。</figcaption>
               </figure>
               <div class="project-copy">
                 <p class="project-tagline">オフラインでも、前回の続きから再生できる。</p>
-                <p class="project-description">自分のサーバーに置いたメディアライブラリを使うWebアプリとAndroidネイティブアプリです。ダウンロード時に動画、カバー画像、字幕をまとめて保存できます。使用容量を確認でき、削除する際には確認が表示されます。</p>
+                <p class="project-description">自分のサーバーに置いたメディアライブラリをWebとAndroidで利用できます。ポスターから映画を再生したり、別の端末で続きを見たり、映像を画像や字幕と一緒に保存してオフラインで楽しんだりできます。</p>
                 <dl class="facts"><div><dt>オフライン</dt><dd>動画、カバー画像、字幕をまとめて保存</dd></div><div><dt>続きから再生</dt><dd>端末間で再生位置を同期</dd></div><div><dt>バックグラウンド</dt><dd>ピクチャーインピクチャーとロック画面での再生</dd></div></dl>
                 <ul class="stack" aria-label="使用技術"><li>Java</li><li>Media3</li><li>Python</li><li>JavaScript</li><li>HLS</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/plex-open-android">Android版のコード <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-web">Web版のコード <span aria-hidden="true">↗</span></a></div>
-                <details class="release"><summary>オフライン再生とWeb版ライブラリの機能拡充</summary><div class="release-body"><p>保存した作品には動画、カバー画像、字幕が含まれ、オフラインでも再生できます。オンラインでは保存済みの作品に字幕を追加したり、別の端末で続きを再生したりできます。</p><p>Web版では、ダウンロード画面でブラウザの保存領域を管理できます。ライブラリの検索、コレクション、セッション期限切れを案内するログイン画面もあります。</p></div></details>
+                <details class="release"><summary>Web版とAndroid版で作品を探しやすく</summary><div class="release-body"><p>表示を切り替えられる「視聴を続ける」欄で、残り時間を確認できます。ポスターを選ぶと詳細が開き、再生ボタンを押すとすぐに映画が始まります。</p><p>Android版では検索とダウンロードを上部のバーにまとめました。各話を横長の場面写真で見分けられます。Web版では操作ボタンが映像に重なる範囲を小さくしました。</p></div></details>
               </div>
             </div>
           </div>
@@ -359,12 +367,19 @@
       <div class="wrap notes-layout">
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / 最近の取り組み</p><h2 id="updates-title">最近の変更点</h2><p>最近のリリースでどんな課題に取り組み、コードをどう変えたかを紹介します。</p></div>
         <div class="notes-list">
-          <article class="note"><time datetime="2026-12-10">2026年12月10日</time><div><span class="note-tag">このサイト</span><h3>7言語に対応し、公開結果も自動で確認。</h3><p>このサイトは英語、ギリシャ語、イタリア語、ドイツ語、フランス語、日本語、韓国語で読めます。リポジトリへのプッシュでテストが走り、各ファイルを仮名でアップロードして内容を照合します。トップページは最後に置き換え、公開後に7言語のページをHTTPSで取得してコミットと一致することを確認します。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/main/scripts/deploy.py">デプロイスクリプトを読む <span aria-hidden="true">↗</span></a></div></article>
-          <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">Folio</span><h3>FolioがMacアプリに。</h3><p>Folio for Macは、サーバーを内蔵し、同じダッシュボードを独立したウィンドウで表示するアプリです。価格アラートはMacの通知に届き、別の端末で動くFolioのポートフォリオも表示できます。元のFolioのファイルをそのまま使用し、差分があるとビルドを停止します。</p><a class="text-link" href="https://github.com/spirosrap/folio-macos">Folio for Macを見る <span aria-hidden="true">↗</span></a></div></article>
-          <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">エージェント用スキル</span><h3>コーディングエージェント向けのスキルを検証して公開。</h3><p>CodexとOpenClaw向けの9つのスキルを公開しました。Hacker Newsの検索から、再生中の音声にギリシャ語字幕のタイミングを合わせる作業まで扱います。それぞれに手順と前提条件を記載しています。旧バックアップにあった2件はマルウェア活動に言及していたため、公開対象から外しました。</p><a class="text-link" href="https://github.com/spirosrap/agent-skills">スキル一覧を見る <span aria-hidden="true">↗</span></a></div></article>
-          <article class="note"><time datetime="2026-12-08">2026年12月8日</time><div><span class="note-tag">Fleetlight</span><h3>Google AIの利用枠をCodex、Claude、Cursorと並べて表示。</h3><p>Fleetlight for Linux 0.16では4つ目のカードとして、Antigravity CLIが報告するGoogle AIサブスクリプションの5時間枠と週間枠を表示します。npmのタグが遅れ、全端末が1リリース分古い状態だったため、Claude Codeの更新には公式のリリースチャンネルを参照するようにしました。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/5f0b3a0">リリースを見る <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-12">2026年12月12日</time><div><span class="note-tag">Plex Open Android</span><h3>ポスターからワンタップで映画を再生。</h3><p>Android版Plex Open 0.23.0では、ポスターをタップすると詳細が開き、再生ボタンをタップすると映画が始まります。各話には横長の場面写真を付け、「視聴を続ける」欄には話数と残り時間を表示します。</p><a class="text-link" href="https://github.com/spirosrap/plex-open-android/commit/c073d319bf98d87818c6f1ccb23ded6577f9d7e6">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-12">2026年12月12日</time><div><span class="note-tag">Fleetlight</span><h3>過去のクラッシュは履歴に残し、今の異常と区別。</h3><p>昨日Macのアプリが異常終了しただけで、今日もスマートフォンに警告が届くことがありました。Linux版Fleetlight 0.16.6では、記録をStabilityとEventsに残しつつ、その記録だけでMacを要対応とは判定しません。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/7a1830c0e364d45b4741460da6efa1e5e50aac0a">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-12">2026年12月12日</time><div><span class="note-tag">Plex Open Web</span><h3>詳細を開かずに映画の続きを再生。</h3><p>Plex Open Webでは視聴途中の映画やエピソードをライブラリの上部に並べました。残り時間を確認して、ワンクリックで再生を再開できます。スマートフォンでは操作ボタンもコンパクトになりました。</p><a class="text-link" href="https://github.com/spirosrap/plex-open-web/commit/2043149a0c8a8554a40557fda3c66b01a4061a92">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-12">2026年12月12日</time><div><span class="note-tag">このサイト</span><h3>7言語すべてで初回表示を軽く。</h3><p>海辺のパノラマをフォントより先に読み込み、画面外のプレビューはスクロールするまで待つようにしました。各言語に検索用の説明文を用意し、サイトマップに全7ページを掲載しました。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/a153a2556baf003378654d2a39043b8b16d93205">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
           <details class="earlier">
             <summary>以前の取り組み</summary>
+            <article class="note"><time datetime="2026-12-11">2026年12月11日</time><div><span class="note-tag">Fleetlight</span><h3>更新中も画面ロックを維持。</h3><p>Omarchyの画面ロック状態をFleetlightが確認する際、応答にQtの警告が混ざることがありました。更新処理のロケールをUTF-8に変更し、ロック状態を正しく読み取って維持できるようにしました。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/59502bda2bbc5482d0ece4fc1ae972b4ce1371b9">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-10">2026年12月10日</time><div><span class="note-tag">このサイト</span><h3>ChatGPTで開発の相談を。</h3><p>トップページから、私のサービスについて質問できる公開ChatGPTアシスタントを開けるようにしました。電話とメールでも引き続きご連絡いただけます。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/20f607c14ca927de00158d46b7cd293a8d8289da">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-10">2026年12月10日</time><div><span class="note-tag">Fleetlight</span><h3>使用量が取得できなくても契約プランを表示。</h3><p>Linux版Fleetlight 0.16.5はClaudeの契約と使用量を別々に確認します。使用量の問い合わせが制限されたときも、プランと更新日を表示できます。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/17be701f2278d051e573b3841ce9bf20b335f4d7">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-10">2026年12月10日</time><div><span class="note-tag">このサイト</span><h3>7言語に対応し、公開結果も自動で確認。</h3><p>このサイトは英語、ギリシャ語、イタリア語、ドイツ語、フランス語、日本語、韓国語で読めます。リポジトリへのプッシュでテストが走り、各ファイルを仮名でアップロードして内容を照合します。トップページは最後に置き換え、公開後に7言語のページをHTTPSで取得してコミットと一致することを確認します。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/main/scripts/deploy.py">デプロイスクリプトを読む <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">Folio</span><h3>FolioがMacアプリに。</h3><p>Folio for Macは、サーバーを内蔵し、同じダッシュボードを独立したウィンドウで表示するアプリです。価格アラートはMacの通知に届き、別の端末で動くFolioのポートフォリオも表示できます。元のFolioのファイルをそのまま使用し、差分があるとビルドを停止します。</p><a class="text-link" href="https://github.com/spirosrap/folio-macos">Folio for Macを見る <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">エージェント用スキル</span><h3>コーディングエージェント向けのスキルを検証して公開。</h3><p>CodexとOpenClaw向けの9つのスキルを公開しました。Hacker Newsの検索から、再生中の音声にギリシャ語字幕のタイミングを合わせる作業まで扱います。それぞれに手順と前提条件を記載しています。旧バックアップにあった2件はマルウェア活動に言及していたため、公開対象から外しました。</p><a class="text-link" href="https://github.com/spirosrap/agent-skills">スキル一覧を見る <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-08">2026年12月8日</time><div><span class="note-tag">Fleetlight</span><h3>Google AIの利用枠をCodex、Claude、Cursorと並べて表示。</h3><p>Fleetlight for Linux 0.16では4つ目のカードとして、Antigravity CLIが報告するGoogle AIサブスクリプションの5時間枠と週間枠を表示します。npmのタグが遅れ、全端末が1リリース分古い状態だったため、Claude Codeの更新には公式のリリースチャンネルを参照するようにしました。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/5f0b3a0">リリースを見る <span aria-hidden="true">↗</span></a></div></article>
           <article class="note"><time datetime="2026-12-07">2026年12月7日</time><div><span class="note-tag">Folio</span><h3>今の株価が織り込んでいること。</h3><p>Folio 17ではWorthページを追加しました。目標とする年率リターンと投資期間を選ぶと、各銘柄の現在の価格から、目標達成に必要な企業の将来利益を計算します。バージョン16では設定したルールをまとめて評価し、両立しないものを見つけます。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/f82ce24">リリースを見る <span aria-hidden="true">↗</span></a></div></article>
           <article class="note"><time datetime="2026-12-07">2026年12月7日</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>価格カタログを公開停止。</h3><p>Καλάθι Τιμώνは自動更新を止め、PosoKanei由来の小売価格、価格履歴、ダウンロード用データを取り下げました。PosoKaneiのチームから、当局は第三者のアプリによるスーパーのデータ再配布を承認できないとの書面回答がありました。コードは引き続き公開しています。</p><a class="text-link" href="https://kalathitimon.com/">お知らせを読む <span aria-hidden="true">↗</span></a></div></article>
           <article class="note"><time datetime="2026-12-06">2026年12月6日</time><div><span class="note-tag">Fleetlight</span><h3>FleetlightのiPhone版を公開。</h3><p>Fleetlight for iPhone 1.0はSwiftUIで作ったネイティブアプリです。端末全体の概要、各端末の詳細、定期ジョブ、更新、イベントが見られます。新たな問題が起きた端末の通知や、ホーム画面ウィジェットも用意しています。Android版と同じデータを表示する閲覧専用アプリです。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-ios/commit/cf98658">リリースを見る <span aria-hidden="true">↗</span></a></div></article>
@@ -465,7 +480,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2026 スピロス・ラプティス</span>
-      <span>最終更新 2026年12月12日 · v20.0.3</span>
+      <span>最終更新 2026年12月12日 · v20.1.0</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">電話 +1 989 863 7973</a>
