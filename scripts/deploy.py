@@ -22,7 +22,7 @@ PORTFOLIO_PAGES = {
     "de/index.html": ("de", "de/"),
     "fr/index.html": ("fr", "fr/"),
 }
-REQUIRED_PUBLIC_FILES = {"VERSION", "robots.txt", ".htaccess", *PORTFOLIO_PAGES}
+REQUIRED_PUBLIC_FILES = {"VERSION", "robots.txt", "sitemap.xml", ".htaccess", *PORTFOLIO_PAGES}
 ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".woff2", ".css", ".js"}
 SITE = "https://agenticspiros.com/"
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="(?:\.\./)?(assets/site-v[0-9]+\.css)" />')
@@ -151,7 +151,7 @@ def publish(remote, files, sha):
 
 def verify_live(files, sha):
     targets = {path: files[filename] for filename, (_, path) in PORTFOLIO_PAGES.items()}
-    targets.update({name: files[name] for name in ("VERSION", "release.json")})
+    targets.update({name: files[name] for name in ("VERSION", "release.json", "robots.txt", "sitemap.xml")})
     for attempt in range(18):
         try:
             for path, expected in targets.items():

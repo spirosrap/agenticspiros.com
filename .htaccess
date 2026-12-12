@@ -1,5 +1,15 @@
 ModPagespeed off
 
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Only redirect portfolio aliases. DirectoryIndex also resolves / to index.html
+  # internally, so check the original request before redirecting the bare host.
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?agenticspiros\.com(?::[0-9]+)?$ [NC]
+  RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
+  RewriteCond %{THE_REQUEST} "\s/+([^/?\s]+/)?index\.html[?\s]"
+  RewriteRule ^((?:el|it|de|fr|ja|ko)/)?(?:index\.html)?$ https://agenticspiros.com/$1 [R=301,L]
+</IfModule>
+
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>

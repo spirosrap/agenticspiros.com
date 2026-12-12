@@ -17,10 +17,11 @@ LOCALIZED_PAGES = {
 
 class DeploymentTests(unittest.TestCase):
     def test_allowlist(self):
-        for path in ("index.html", *LOCALIZED_PAGES, "VERSION", "assets/.htaccess", "assets/fonts/example.woff2", "demos/example/index.html"):
+        for path in ("index.html", *LOCALIZED_PAGES, "VERSION", "robots.txt", "sitemap.xml",
+                     "assets/.htaccess", "assets/fonts/example.woff2", "demos/example/index.html"):
             self.assertTrue(allowed(path), path)
         private_paths = (
-            ".env", ".git/config", "README.md", "deploy/backup.html", "screenshots/private.png",
+            ".env", ".git/config", "README.md", "deploy/backup.html", "screenshots/private.png", "draft.xml",
             "demo/app.php", "assets/../secret.png", "/index.html", "assets/.secret.js", "assets/leak.env",
             *(filename.replace("index.html", "draft.html") for filename in LOCALIZED_PAGES),
         )
@@ -140,11 +141,13 @@ class DeploymentTests(unittest.TestCase):
 
     @patch("scripts.deploy.time.sleep")
     @patch("scripts.deploy.urllib.request.urlopen")
-    def test_stale_localized_page_is_failure(self, urlopen, sleep):
-        files = {"index.html": b"english", **LOCALIZED_PAGES, "VERSION": b"1", "release.json": b"{}"}
+    def test_stale_translation_or_crawler_file_is_failure(self, urlopen, sleep):
+        files = {"index.html": b"english", **LOCALIZED_PAGES, "VERSION": b"1", "release.json": b"{}",
+                 "robots.txt": b"robots", "sitemap.xml": b"sitemap"}
         localized_routes = {"/" + filename.removesuffix("index.html"): body for filename, body in LOCALIZED_PAGES.items()}
-        pages = {"/": files["index.html"], **localized_routes}
-        for stale_path in localized_routes:
+        pages = {"/": files["index.html"], **localized_routes,
+                 **{"/" + name: files[name] for name in ("VERSION", "release.json", "robots.txt", "sitemap.xml")}}
+        for stale_path in (*localized_routes, "/robots.txt", "/sitemap.xml"):
             with self.subTest(stale_path=stale_path):
                 def fetch(request, timeout):
                     path = urlsplit(request.full_url).path

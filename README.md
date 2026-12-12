@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.0.2`.
+Current release: `v20.0.3`.
+
+Version 20.0.3 adds a sitemap, localized search titles and descriptions,
+and profile data connecting all seven translations to one engineer and
+the four services shown on each page. The portfolio's www and explicit
+index.html URLs redirect to the canonical language directories.
 
 Version 20.0.2 revises the copy in all seven languages, including search
 and social descriptions. It explains how clients work with Spiros and
@@ -194,7 +199,8 @@ are available from the **Deploy personal site** GitHub Actions workflow.
 The production environment holds `FTP_HOST`, `FTP_USERNAME` and `FTP_PASSWORD`
 for the site-scoped account. Never commit their values. Deployments use verified
 explicit FTPS, stage and byte-check files before publishing, replace the
-English homepage last, and verify all seven pages over HTTPS. Concurrent deployments
+English homepage last, and verify all seven pages, robots.txt and the sitemap
+over HTTPS. Concurrent deployments
 are serialized.
 `release.json` records the deployed commit and version. A failed verification
 fails the workflow; check the Actions result rather than assuming a push is live.
@@ -221,6 +227,7 @@ domain or subdomain by uploading these files to the domain document root:
 - `VERSION`
 - `.htaccess`
 - `robots.txt`
+- `sitemap.xml`
 - `assets/` (including `assets/fonts/`)
 
 No Node build, database, WordPress theme edits, or plugin changes are required.
