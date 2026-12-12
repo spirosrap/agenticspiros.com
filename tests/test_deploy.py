@@ -2,7 +2,7 @@ import re
 import unittest
 from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
-from scripts.deploy import allowed, collect, inline_styles, publish, validate, verify_live
+from scripts.deploy import allowed, collect, inline_script, inline_styles, publish, validate, verify_live
 
 
 LOCALIZED_PAGES = {
@@ -50,6 +50,27 @@ class DeploymentTests(unittest.TestCase):
                             (link, {"assets/site-v1.css": b"</style>"})]:
             with self.assertRaises(ValueError):
                 inline_styles(html, files, "")
+
+    def test_packaged_pages_run_portfolio_script_once_after_markup(self):
+        files = collect()
+        for filename in ("index.html", *LOCALIZED_PAGES):
+            with self.subTest(filename=filename):
+                html = files[filename].decode()
+                self.assertNotIn("<script src=", html)
+                self.assertIn('<script type="application/ld+json">', html)
+                self.assertLess(html.index('classList.add("enhancing")'), html.index("<body>"))
+                self.assertEqual(html.count('projects.classList.add("interactive")'), 1)
+                self.assertLess(html.index("</footer>"), html.index('projects.classList.add("interactive")'))
+                self.assertIn("</script>\n</body>", html)
+
+    def test_inline_script_rejects_missing_ambiguous_or_unsafe_input(self):
+        tag = b'<script src="assets/site-v1.js" defer fetchpriority="high"></script>'
+        script = {"assets/site-v1.js": b"run()"}
+        page = tag + b"<body></body>"
+        for html, files in [(page, {}), (tag + page, script), (tag, script),
+                            (page, {"assets/site-v1.js": b"const end = '</ScRiPt>';"})]:
+            with self.assertRaises(ValueError):
+                inline_script(html, files)
 
     def test_language_menu_order_and_english_default(self):
         expected_options = [

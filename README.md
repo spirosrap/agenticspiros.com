@@ -3,7 +3,10 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v19.0.0`.
+Current release: `v19.0.1`.
+
+Version 19.0.1 makes the mobile menu and project gallery interactive as
+soon as their markup is parsed, without waiting for a separate script request.
 
 Version 19 introduces an evening panorama of the Thessaloniki waterfront,
 local time in Greece, and a gallery with keyboard navigation between case
@@ -15,10 +18,10 @@ Version 18.0.2 preloads the matching waterfront illustration and adds
 Latin subsets of IBM Plex Sans, IBM Plex Mono, and Source Serif 4; original
 Greek fonts remain separate. Font licenses are under `assets/fonts/`.
 
-The static source pages link one shared stylesheet for local preview.
-`scripts/deploy.py` embeds it in each portfolio page before upload, so the
-first paint does not wait for a second request. Live verification compares
-the published bytes with this packaged HTML, not the raw source files.
+The static source pages link a shared stylesheet and deferred script for local
+preview. Before upload, `scripts/deploy.py` embeds the styles in the document
+head and the script at the end of the body on all seven pages. Live verification
+compares the published bytes with this packaged HTML, not the raw source files.
 
 Version 18.0.1 uses responsive AVIF images with WebP fallbacks, lightweight
 project thumbnails, and static Source Serif 4 fonts at weight 560. The

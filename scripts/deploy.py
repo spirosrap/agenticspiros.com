@@ -26,6 +26,7 @@ REQUIRED_PUBLIC_FILES = {"VERSION", "robots.txt", ".htaccess", *PORTFOLIO_PAGES}
 ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".woff2", ".css", ".js"}
 SITE = "https://agenticspiros.com/"
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="(?:\.\./)?(assets/site-v[0-9]+\.css)" />')
+SCRIPT = re.compile(r'<script src="(?:\.\./)?(assets/site-v[0-9]+\.js)" defer fetchpriority="high"></script>')
 
 
 def allowed(path):
@@ -51,7 +52,8 @@ def collect(root=ROOT):
             files[name] = path.read_bytes()
     for filename, (_, route) in PORTFOLIO_PAGES.items():
         if filename in files:
-            files[filename] = inline_styles(files[filename], files, "../" if route else "")
+            page = inline_styles(files[filename], files, "../" if route else "")
+            files[filename] = inline_script(page, files)
     validate(files)
     return files
 
@@ -69,6 +71,22 @@ def inline_styles(page, files, prefix):
     # Font URLs now resolve relative to the page instead of assets/.
     css = css.replace("url(fonts/", f"url({prefix}assets/fonts/")
     return (html[:link.start()] + "<style>" + css + "</style>" + html[link.end():]).encode()
+
+
+def inline_script(page, files):
+    """An inline classic script ignores defer, so run it after the portfolio markup."""
+    html = page.decode()
+    scripts = list(SCRIPT.finditer(html))
+    if len(scripts) != 1 or scripts[0][1] not in files:
+        raise ValueError("Expected one tracked portfolio script")
+    script = scripts[0]
+    js = files[script[1]].decode()
+    if "</script" in js.lower():
+        raise ValueError("Unexpected closing script tag in portfolio script")
+    before, closing, after = html[script.end():].rpartition("</body>")
+    if not closing:
+        raise ValueError("Expected closing body tag after portfolio script")
+    return (html[:script.start()] + before + "<script>" + js + "</script>\n" + closing + after).encode()
 
 
 def validate(files):
