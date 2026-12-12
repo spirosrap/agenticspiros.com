@@ -1,0 +1,203 @@
+const menu = document.querySelector(".language-menu");
+const toggle = document.querySelector(".nav-toggle");
+const links = document.querySelector(".nav-links");
+const compact = matchMedia("(max-width: 999px)");
+
+if (location.protocol === "file:") {
+  menu.querySelectorAll("a").forEach(link => {
+    link.href = new URL("index.html", link.href).href;
+  });
+}
+
+function closeNav() {
+  toggle.setAttribute("aria-expanded", "false");
+}
+
+function adaptNav() {
+  toggle.hidden = !compact.matches;
+  closeNav();
+}
+
+adaptNav();
+compact.addEventListener("change", adaptNav);
+toggle.addEventListener("click", () => {
+  toggle.setAttribute("aria-expanded", toggle.getAttribute("aria-expanded") !== "true");
+});
+document.addEventListener("click", event => {
+  if (!toggle.contains(event.target)) closeNav();
+  if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
+});
+document.addEventListener("focusin", event => {
+  if (!toggle.contains(event.target) && !links.contains(event.target)) closeNav();
+  if (!menu.contains(event.target)) menu.open = false;
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  if (menu.open) {
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  } else if (toggle.getAttribute("aria-expanded") === "true") {
+    closeNav();
+    toggle.focus();
+  }
+});
+
+const themeButton = document.querySelector(".theme-toggle");
+
+function labelThemeButton() {
+  const next = document.documentElement.dataset.theme === "day" ? "dusk" : "day";
+  themeButton.setAttribute("aria-label", themeButton.dataset[next]);
+  themeButton.title = themeButton.dataset[next];
+}
+
+themeButton.hidden = false;
+labelThemeButton();
+themeButton.addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "day" ? "dusk" : "day";
+  const picture = document.getElementById(next).content.cloneNode(true);
+  document.querySelector(".hero-scene picture").replaceWith(picture);
+  root.dataset.theme = next;
+  labelThemeButton();
+  try { localStorage.setItem("portfolio-theme", next); } catch {}
+});
+
+const clock = document.querySelector(".local-time time");
+const localTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Athens", hour: "2-digit", minute: "2-digit"
+});
+let clockTimer;
+function showTime() {
+  clearTimeout(clockTimer);
+  if (document.hidden) return;
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = localTime.format(now);
+  clockTimer = setTimeout(showTime, 60000 - now.getTime() % 60000);
+}
+document.addEventListener("visibilitychange", showTime);
+showTime();
+
+const projects = document.querySelector(".projects");
+const dialog = document.querySelector(".project-dialog");
+const archive = document.querySelector(".earlier");
+const cases = Array.from(projects.querySelectorAll(".project"));
+const position = dialog.querySelector(".dialog-position");
+let activeProject;
+let opener;
+
+function clearDialog() {
+  if (!activeProject) return;
+  activeProject.append(dialog.querySelector(".case-study"));
+  activeProject = null;
+}
+
+function applyHash() {
+  menu.querySelectorAll("a").forEach(link => { link.hash = location.hash; });
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && archive.contains(target)) {
+    archive.open = true;
+    target.scrollIntoView();
+  }
+  if (!dialog.showModal) return;
+  const project = target?.matches(".project") ? target : null;
+  if (project === activeProject) return;
+  if (!project && dialog.open) dialog.close();
+  clearDialog();
+  if (project) {
+    activeProject = project;
+    dialog.append(project.querySelector(".case-study"));
+    dialog.setAttribute("aria-labelledby", project.id + "-title");
+    position.textContent = (cases.indexOf(project) + 1) + " / " + cases.length;
+    if (!dialog.open) {
+      opener = project.querySelector(".preview");
+      dialog.showModal();
+    }
+    dialog.scrollTop = 0;
+  }
+}
+
+function showAdjacent(step) {
+  const index = (cases.indexOf(activeProject) + step + cases.length) % cases.length;
+  history.replaceState(null, "", "#" + cases[index].id);
+  applyHash();
+}
+
+if (dialog.showModal) {
+  dialog.querySelectorAll("[data-step]").forEach(button => {
+    button.addEventListener("click", () => showAdjacent(Number(button.dataset.step)));
+  });
+  dialog.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    showAdjacent(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  projects.classList.add("interactive");
+
+  // Keep offscreen covers out of the initial download. Their picture elements
+  // reserve space, so observing them doesn't depend on the images loading.
+  if ("IntersectionObserver" in window && !location.hash) {
+    const covers = projects.querySelectorAll(".preview-image");
+    const gallery = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.remove("pending");
+        gallery.unobserve(entry.target);
+      }
+    }, {rootMargin:"0px 0px 24px 0px"}); // Include the shadow above the image.
+    covers.forEach(cover => {
+      cover.classList.add("pending");
+      gallery.observe(cover);
+    });
+    // Let native lazy loading look ahead as soon as the visitor starts scrolling.
+    window.addEventListener("scroll", () => {
+      gallery.disconnect();
+      covers.forEach(cover => cover.classList.remove("pending"));
+    }, {once:true, passive:true});
+  }
+
+  projects.querySelectorAll(".preview").forEach(link => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.parentElement.removeAttribute("aria-labelledby");
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      history.pushState(null, "", link.hash);
+      applyHash();
+    });
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    if (dialog.open || !activeProject) return;
+    clearDialog();
+    history.replaceState(null, "", "#work");
+    applyHash();
+    opener.focus({preventScroll:true});
+  });
+}
+window.addEventListener("hashchange", applyHash);
+applyHash();
+
+const anchors = Array.from(links.querySelectorAll("a:not(.mobile-contact)"));
+const sections = anchors.map(a => document.querySelector(a.hash));
+if ("IntersectionObserver" in window) {
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    const current = sections.find(section => visible.has(section));
+    anchors.forEach(link => {
+      if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }, {rootMargin:"-90px 0px -55% 0px"});
+  sections.forEach(section => observer.observe(section));
+}

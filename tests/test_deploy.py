@@ -44,6 +44,19 @@ class DeploymentTests(unittest.TestCase):
                     self.assertTrue(font.startswith(prefix + "assets/fonts/"))
                     self.assertIn(font.removeprefix(prefix), files)
 
+    def test_first_view_font_budget(self):
+        files = collect()
+        for filename in ("index.html", *LOCALIZED_PAGES):
+            with self.subTest(filename=filename):
+                html = files[filename].decode()
+                self.assertNotRegex(html, r'<link [^>]*as="font"')
+                # Count only the faces that cover basic Latin, not the rare-character fallback.
+                faces = re.findall(r"@font-face\s*\{([^}]+)\}", html)
+                latin = [re.search(r"url\((?:\.\./)?([^)]+)\)", face)[1]
+                         for face in faces if "U+0000-00FF" in face]
+                self.assertEqual(len(latin), 3)
+                self.assertLess(sum(len(files[path]) for path in latin), 35 * 1024)
+
     def test_inline_styles_requires_a_single_tracked_stylesheet(self):
         link = b'<link rel="stylesheet" href="assets/site-v1.css" />'
         for html, files in [(link, {}), (link * 2, {"assets/site-v1.css": b""}),

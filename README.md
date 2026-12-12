@@ -3,7 +3,14 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.0.0`.
+Current release: `v20.0.1`.
+
+Version 20.0.1 gives the chosen panorama priority over fonts. The smaller
+Waterfront files cover the Latin text in all seven languages and total under
+35 KiB. The original files cover less common characters on demand. Greek
+fonts are unchanged. The gallery requests visible screenshots first and
+lets native lazy loading take over on scroll. The clock updates once a
+minute while the tab is visible.
 
 Version 20 pairs the dusk waterfront with a daylight illustration. The theme
 switch stores the choice locally across languages; only the chosen panorama
