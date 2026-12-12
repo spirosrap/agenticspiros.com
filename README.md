@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.0.1`.
+Current release: `v20.0.2`.
+
+Version 20.0.2 revises the copy in all seven languages, including search
+and social descriptions. It explains how clients work with Spiros and
+uses Folio and Fleetlight to illustrate his approach to building software.
 
 Version 20.0.1 gives the chosen panorama priority over fonts. The smaller
 Waterfront files cover the Latin text in all seven languages and total under
