@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="build-version" content="20.1.0" />
+  <meta name="build-version" content="20.1.1" />
   <meta name="description" content="그리스 테살로니키에서 활동하는 소프트웨어 엔지니어 스피로스 랍티스입니다. 맞춤형 웹, 데스크톱, 모바일 앱과 팀을 위한 AI 도구를 개발하고 반복 업무를 자동화합니다." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -37,17 +37,17 @@
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
   <template id="dusk">
     <picture aria-hidden="true">
-      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.avif" />
+      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
       <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
-      <source type="image/avif" srcset="../assets/thermaic-v19-1120.avif 1120w, ../assets/thermaic-v19-1560.avif 1560w, ../assets/thermaic-v19-2041.avif 2041w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
       <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
     </picture>
   </template>
   <template id="day">
     <picture aria-hidden="true">
-      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-v181-mobile.avif" />
+      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-mobile-v2011-480.avif 480w, ../assets/thessaloniki-mobile-v2011-768.avif 768w" sizes="100vw" />
       <source media="(max-width: 760px)" srcset="../assets/thessaloniki-v18-mobile.webp" />
-      <source type="image/avif" srcset="../assets/thessaloniki-v181-1120.avif 1120w, ../assets/thessaloniki-v181-1560.avif 1560w, ../assets/thessaloniki-v181-2061.avif 2061w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <source type="image/avif" srcset="../assets/thessaloniki-v2011-1120.avif 1120w, ../assets/thessaloniki-v2011-1560.avif 1560w, ../assets/thessaloniki-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
       <img src="../assets/thessaloniki-v18-2061.webp" width="2061" height="763" alt="" fetchpriority="high" />
     </picture>
   </template>
@@ -67,14 +67,11 @@
     preload.as = "image";
     preload.type = art.type;
     preload.fetchPriority = "high";
-    if (mobile) preload.href = art.srcset;
-    else {
-      preload.imageSrcset = art.srcset;
-      preload.imageSizes = art.sizes;
-    }
+    preload.imageSrcset = art.srcset;
+    preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <link rel="stylesheet" href="../assets/site-v2010.css" />
+  <link rel="stylesheet" href="../assets/site-v2011.css" />
   <script src="../assets/site-v201.js" defer fetchpriority="high"></script>
   <script type="application/ld+json">
 {
@@ -169,7 +166,9 @@
         <script>document.currentScript.before(scene.cloneNode(true));</script>
         <noscript>
           <picture aria-hidden="true">
+            <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
             <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
+            <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
             <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
           </picture>
         </noscript>
@@ -205,7 +204,7 @@
               <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
             </span>
             <picture class="preview-image">
-              <source type="image/avif" srcset="../assets/folio-mac-v170-360.avif 360w, ../assets/folio-mac-v170-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="../assets/folio-mac-v170-800.webp" width="800" height="545" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
           </a>
@@ -214,7 +213,10 @@
             <div class="project-grid">
               <figure class="project-media">
                 <a class="frame frame-dark" href="https://github.com/spirosrap/folio-macos" aria-label="GitHub에서 Folio for Mac 소스 코드 보기">
-                  <img src="../assets/folio-mac-v170-1440.webp" srcset="../assets/folio-mac-v170-800.webp 800w, ../assets/folio-mac-v170-1440.webp 1440w" sizes="(max-width:960px) calc(100vw - 80px), 590px" width="1440" height="981" loading="lazy" decoding="async" alt="Folio for Mac의 독립 창. 포트폴리오 평가액과 오늘의 변동, 개장 전 구간을 표시한 실시간 장중 차트, 종목별 오늘의 변동이 표시됩니다." />
+                  <picture>
+                    <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w, ../assets/folio-mac-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/folio-mac-v170-1440.webp" srcset="../assets/folio-mac-v170-800.webp 800w, ../assets/folio-mac-v170-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="981" loading="lazy" decoding="async" alt="Folio for Mac의 독립 창. 포트폴리오 평가액과 오늘의 변동, 개장 전 구간을 표시한 실시간 장중 차트, 종목별 오늘의 변동이 표시됩니다." />
+                  </picture>
                 </a>
                 <figcaption><span>Folio for Mac / 가상 포트폴리오로 보는 개요 화면</span><span>macOS</span></figcaption>
               </figure>
@@ -237,7 +239,7 @@
               <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
             </span>
             <picture class="preview-image">
-              <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v0150-360.avif 360w, ../assets/fleetlight-linux-jobs-v0150-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="../assets/fleetlight-linux-jobs-v0150-800.webp" width="800" height="711" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
           </a>
@@ -246,7 +248,10 @@
             <div class="project-grid">
               <figure class="project-media">
                 <a class="frame frame-dark" href="https://github.com/spirosrap/fleetlight-linux" aria-label="GitHub에서 Fleetlight for Linux 소스 코드 보기">
-                  <img src="../assets/fleetlight-linux-jobs-v0150-1440.webp" srcset="../assets/fleetlight-linux-jobs-v0150-800.webp 800w, ../assets/fleetlight-linux-jobs-v0150-1440.webp 1440w" sizes="(max-width:960px) calc(100vw - 80px), 590px" width="1440" height="1280" loading="lazy" decoding="async" alt="Fleetlight for Linux의 예약 작업 화면. 컴퓨터 네 대의 예약 작업 18개와 실패한 작업 한 개의 최근 실행 시각 및 원인을 보여 주는 출력 줄, 현재 실행 중인 작업 두 개, 장비별 작업의 일정, 다음 실행 시각, 최근 결과가 표시됩니다." />
+                  <picture>
+                    <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w, ../assets/fleetlight-linux-jobs-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/fleetlight-linux-jobs-v0150-1440.webp" srcset="../assets/fleetlight-linux-jobs-v0150-800.webp 800w, ../assets/fleetlight-linux-jobs-v0150-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="1280" loading="lazy" decoding="async" alt="Fleetlight for Linux의 예약 작업 화면. 컴퓨터 네 대의 예약 작업 18개와 실패한 작업 한 개의 최근 실행 시각 및 원인을 보여 주는 출력 줄, 현재 실행 중인 작업 두 개, 장비별 작업의 일정, 다음 실행 시각, 최근 결과가 표시됩니다." />
+                  </picture>
                 </a>
                 <figcaption><span>Fleetlight for Linux / 예약 작업 화면, 가상 데모 데이터</span><span>GTK4</span></figcaption>
               </figure>
@@ -269,7 +274,7 @@
               <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
             </span>
             <picture class="preview-image">
-              <source type="image/avif" srcset="../assets/plex-open-web-library-v2010-360.avif 360w, ../assets/plex-open-web-library-v2010-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="../assets/plex-open-web-library-v2010-800.webp" width="800" height="441" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
           </a>
@@ -278,17 +283,29 @@
             <div class="project-grid">
               <figure class="project-media">
                 <a class="frame" href="../assets/plex-open-web-library-v2010-1440.webp" target="_blank" rel="noopener">
-                  <img src="../assets/plex-open-web-library-v2010-1440.webp" srcset="../assets/plex-open-web-library-v2010-800.webp 800w, ../assets/plex-open-web-library-v2010-1440.webp 1440w" sizes="(max-width: 760px) calc(94vw - 40px), (max-width: 900px) calc(94vw - 64px), 480px" width="1440" height="794" loading="lazy" decoding="async" alt="가상 영화 포스터 목록 위에 이어 볼 영화 네 편을 보여 주는 Plex Open Web" />
+                  <picture>
+                    <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w, ../assets/plex-open-web-library-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/plex-open-web-library-v2010-1440.webp" srcset="../assets/plex-open-web-library-v2010-800.webp 800w, ../assets/plex-open-web-library-v2010-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="794" loading="lazy" decoding="async" alt="가상 영화 포스터 목록 위에 이어 볼 영화 네 편을 보여 주는 Plex Open Web" />
+                  </picture>
                 </a>
                 <div class="plex-mobile">
                   <a class="frame" href="../assets/plex-open-web-signin-v2010-780.webp" target="_blank" rel="noopener">
-                    <img src="../assets/plex-open-web-signin-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="해 질 무렵의 야외 영화관을 배경으로 한 Plex Open Web 로그인 화면" />
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-web-signin-v2011-360.avif" />
+                      <img src="../assets/plex-open-web-signin-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="해 질 무렵의 야외 영화관을 배경으로 한 Plex Open Web 로그인 화면" />
+                    </picture>
                   </a>
                   <a class="frame" href="../assets/plex-open-web-phone-v2010-780.webp" target="_blank" rel="noopener">
-                    <img src="../assets/plex-open-web-phone-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="이어 보기 목록과 영화 포스터의 재생 버튼이 보이는 모바일 웹 화면" />
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-web-phone-v2011-360.avif" />
+                      <img src="../assets/plex-open-web-phone-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="이어 보기 목록과 영화 포스터의 재생 버튼이 보이는 모바일 웹 화면" />
+                    </picture>
                   </a>
                   <a class="frame" href="../assets/plex-open-android-episodes-v2010-1080.webp" target="_blank" rel="noopener">
-                    <img src="../assets/plex-open-android-episodes-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Android용 Plex Open에서 가로형 장면 사진과 재생 버튼이 있는 Civilisation 시즌 1 에피소드 목록" />
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-android-episodes-v2011-360.avif" />
+                      <img src="../assets/plex-open-android-episodes-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Android용 Plex Open에서 가로형 장면 사진과 재생 버튼이 있는 Civilisation 시즌 1 에피소드 목록" />
+                    </picture>
                   </a>
                 </div>
                 <figcaption>웹 버전의 데모 라이브러리, 로그인 화면, 모바일 화면입니다. 오른쪽 아래는 Android 앱의 에피소드 목록입니다.</figcaption>
@@ -480,7 +497,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2026 스피로스 랍티스</span>
-      <span>2026년 12월 12일 업데이트 · v20.1.0</span>
+      <span>2026년 12월 12일 업데이트 · v20.1.1</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">전화 +1 989 863 7973</a>

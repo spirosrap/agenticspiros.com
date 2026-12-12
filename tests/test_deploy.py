@@ -57,6 +57,10 @@ class DeploymentTests(unittest.TestCase):
                          for face in faces if "U+0000-00FF" in face]
                 self.assertEqual(len(latin), 3)
                 self.assertLess(sum(len(files[path]) for path in latin), 35 * 1024)
+                greek = [re.search(r"url\((?:\.\./)?([^)]+)\)", face)[1]
+                         for face in faces if "U+0370" in face]
+                self.assertEqual(len(greek), 2)
+                self.assertLess(sum(len(files[path]) for path in greek), 20 * 1024)
 
     def test_inline_styles_requires_a_single_tracked_stylesheet(self):
         link = b'<link rel="stylesheet" href="assets/site-v1.css" />'
@@ -91,6 +95,34 @@ class DeploymentTests(unittest.TestCase):
                     self.assertRegex(scene, r'<source type="image/avif" srcset=')
                 self.assertRegex(html, r'<button class="theme-toggle"[^>]+data-day="[^"]+" data-dusk="[^"]+"')
                 self.assertRegex(html, r'(?s)<noscript>\s*<picture.*?<img src="[^"]+\.webp".*?</noscript>')
+
+    def test_responsive_image_budgets(self):
+        files = collect()
+
+        def candidates(markup):
+            return re.findall(r'(assets/[\w.-]+\.avif) \d+w', markup)
+
+        for filename in ("index.html", *LOCALIZED_PAGES):
+            with self.subTest(filename=filename):
+                html = files[filename].decode()
+                scenes = dict(re.findall(r'<template id="(day|dusk)">(.*?)</template>', html, re.S))
+                fallback = re.search(r'<noscript>(.*?)</noscript>', html, re.S)[1]
+                self.assertEqual(candidates(fallback), candidates(scenes["dusk"]))
+                for scene in scenes.values():
+                    mobile, desktop = re.findall(r'<source type="image/avif"[^>]+>', scene)
+                    self.assertIn('sizes="100vw"', mobile)
+                    self.assertGreaterEqual(len(candidates(mobile)), 2)
+                    self.assertLess(max(len(files[p]) for p in candidates(mobile)), 24 * 1024)
+                    self.assertLess(max(len(files[p]) for p in candidates(desktop)), 60 * 1024)
+
+                previews = re.findall(r'<picture class="preview-image">(.*?)</picture>', html, re.S)
+                self.assertEqual(len(previews), 3)
+                self.assertLess(sum(max(len(files[p]) for p in candidates(card)) for card in previews),
+                                34 * 1024)
+                for card in previews:
+                    for path in candidates(card):
+                        # The dialog can reuse the preview at matching resolutions.
+                        self.assertEqual(html.count(path), 2)
 
     def test_inline_script_rejects_missing_ambiguous_or_unsafe_input(self):
         tag = b'<script src="assets/site-v1.js" defer fetchpriority="high"></script>'

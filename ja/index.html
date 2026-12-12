@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="build-version" content="20.1.0" />
+  <meta name="build-version" content="20.1.1" />
   <meta name="description" content="ギリシャのテッサロニキを拠点に、スピロス・ラプティスがWeb・デスクトップ・モバイルアプリの開発、業務の自動化、チーム向けAIツールの開発を手がけます。試作から公開後のサポートまで直接対応します。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -37,17 +37,17 @@
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
   <template id="dusk">
     <picture aria-hidden="true">
-      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.avif" />
+      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
       <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
-      <source type="image/avif" srcset="../assets/thermaic-v19-1120.avif 1120w, ../assets/thermaic-v19-1560.avif 1560w, ../assets/thermaic-v19-2041.avif 2041w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
       <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
     </picture>
   </template>
   <template id="day">
     <picture aria-hidden="true">
-      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-v181-mobile.avif" />
+      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-mobile-v2011-480.avif 480w, ../assets/thessaloniki-mobile-v2011-768.avif 768w" sizes="100vw" />
       <source media="(max-width: 760px)" srcset="../assets/thessaloniki-v18-mobile.webp" />
-      <source type="image/avif" srcset="../assets/thessaloniki-v181-1120.avif 1120w, ../assets/thessaloniki-v181-1560.avif 1560w, ../assets/thessaloniki-v181-2061.avif 2061w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <source type="image/avif" srcset="../assets/thessaloniki-v2011-1120.avif 1120w, ../assets/thessaloniki-v2011-1560.avif 1560w, ../assets/thessaloniki-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
       <img src="../assets/thessaloniki-v18-2061.webp" width="2061" height="763" alt="" fetchpriority="high" />
     </picture>
   </template>
@@ -67,14 +67,11 @@
     preload.as = "image";
     preload.type = art.type;
     preload.fetchPriority = "high";
-    if (mobile) preload.href = art.srcset;
-    else {
-      preload.imageSrcset = art.srcset;
-      preload.imageSizes = art.sizes;
-    }
+    preload.imageSrcset = art.srcset;
+    preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <link rel="stylesheet" href="../assets/site-v2010.css" />
+  <link rel="stylesheet" href="../assets/site-v2011.css" />
   <script src="../assets/site-v201.js" defer fetchpriority="high"></script>
   <script type="application/ld+json">
 {
@@ -169,7 +166,9 @@
         <script>document.currentScript.before(scene.cloneNode(true));</script>
         <noscript>
           <picture aria-hidden="true">
+            <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
             <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
+            <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
             <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
           </picture>
         </noscript>
@@ -205,7 +204,7 @@
               <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
             </span>
             <picture class="preview-image">
-              <source type="image/avif" srcset="../assets/folio-mac-v170-360.avif 360w, ../assets/folio-mac-v170-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="../assets/folio-mac-v170-800.webp" width="800" height="545" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
           </a>
@@ -214,7 +213,10 @@
             <div class="project-grid">
               <figure class="project-media">
                 <a class="frame frame-dark" href="https://github.com/spirosrap/folio-macos" aria-label="GitHubでFolio for Macのコードを見る">
-                  <img src="../assets/folio-mac-v170-1440.webp" srcset="../assets/folio-mac-v170-800.webp 800w, ../assets/folio-mac-v170-1440.webp 1440w" sizes="(max-width:960px) calc(100vw - 80px), 590px" width="1440" height="981" loading="lazy" decoding="async" alt="Folio for Macの独立したウィンドウ。ポートフォリオの評価額と当日の変動、時間外取引のうち寄り付き前の時間帯を色分けしたリアルタイムチャート、銘柄別の当日の変動が表示されています。" />
+                  <picture>
+                    <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w, ../assets/folio-mac-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/folio-mac-v170-1440.webp" srcset="../assets/folio-mac-v170-800.webp 800w, ../assets/folio-mac-v170-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="981" loading="lazy" decoding="async" alt="Folio for Macの独立したウィンドウ。ポートフォリオの評価額と当日の変動、時間外取引のうち寄り付き前の時間帯を色分けしたリアルタイムチャート、銘柄別の当日の変動が表示されています。" />
+                  </picture>
                 </a>
                 <figcaption><span>Folio for Mac / 架空のポートフォリオを使った概要画面</span><span>macOS</span></figcaption>
               </figure>
@@ -237,7 +239,7 @@
               <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
             </span>
             <picture class="preview-image">
-              <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v0150-360.avif 360w, ../assets/fleetlight-linux-jobs-v0150-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="../assets/fleetlight-linux-jobs-v0150-800.webp" width="800" height="711" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
           </a>
@@ -246,7 +248,10 @@
             <div class="project-grid">
               <figure class="project-media">
                 <a class="frame frame-dark" href="https://github.com/spirosrap/fleetlight-linux" aria-label="GitHubでFleetlight for Linuxのコードを見る">
-                  <img src="../assets/fleetlight-linux-jobs-v0150-1440.webp" srcset="../assets/fleetlight-linux-jobs-v0150-800.webp 800w, ../assets/fleetlight-linux-jobs-v0150-1440.webp 1440w" sizes="(max-width:960px) calc(100vw - 80px), 590px" width="1440" height="1280" loading="lazy" decoding="async" alt="Fleetlight for Linuxの定期ジョブ画面。4台の端末の18件のジョブ、失敗した1件の直近の実行と原因を示す出力行、実行中の2件、各ジョブのスケジュール・次回実行・直近の結果が表示されています。" />
+                  <picture>
+                    <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w, ../assets/fleetlight-linux-jobs-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/fleetlight-linux-jobs-v0150-1440.webp" srcset="../assets/fleetlight-linux-jobs-v0150-800.webp 800w, ../assets/fleetlight-linux-jobs-v0150-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="1280" loading="lazy" decoding="async" alt="Fleetlight for Linuxの定期ジョブ画面。4台の端末の18件のジョブ、失敗した1件の直近の実行と原因を示す出力行、実行中の2件、各ジョブのスケジュール・次回実行・直近の結果が表示されています。" />
+                  </picture>
                 </a>
                 <figcaption><span>Fleetlight for Linux / スケジュール済みジョブ画面（架空のデモデータ）</span><span>GTK4</span></figcaption>
               </figure>
@@ -269,7 +274,7 @@
               <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
             </span>
             <picture class="preview-image">
-              <source type="image/avif" srcset="../assets/plex-open-web-library-v2010-360.avif 360w, ../assets/plex-open-web-library-v2010-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="../assets/plex-open-web-library-v2010-800.webp" width="800" height="441" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
           </a>
@@ -278,17 +283,29 @@
             <div class="project-grid">
               <figure class="project-media">
                 <a class="frame" href="../assets/plex-open-web-library-v2010-1440.webp" target="_blank" rel="noopener">
-                  <img src="../assets/plex-open-web-library-v2010-1440.webp" srcset="../assets/plex-open-web-library-v2010-800.webp 800w, ../assets/plex-open-web-library-v2010-1440.webp 1440w" sizes="(max-width: 760px) calc(94vw - 40px), (max-width: 900px) calc(94vw - 64px), 480px" width="1440" height="794" loading="lazy" decoding="async" alt="架空の映画のポスター一覧と、その上に途中から再生できる4作品を並べたPlex Open Web" />
+                  <picture>
+                    <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w, ../assets/plex-open-web-library-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/plex-open-web-library-v2010-1440.webp" srcset="../assets/plex-open-web-library-v2010-800.webp 800w, ../assets/plex-open-web-library-v2010-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="794" loading="lazy" decoding="async" alt="架空の映画のポスター一覧と、その上に途中から再生できる4作品を並べたPlex Open Web" />
+                  </picture>
                 </a>
                 <div class="plex-mobile">
                   <a class="frame" href="../assets/plex-open-web-signin-v2010-780.webp" target="_blank" rel="noopener">
-                    <img src="../assets/plex-open-web-signin-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="夕暮れの野外映画館を背景にしたPlex Open Webのログイン画面" />
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-web-signin-v2011-360.avif" />
+                      <img src="../assets/plex-open-web-signin-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="夕暮れの野外映画館を背景にしたPlex Open Webのログイン画面" />
+                    </picture>
                   </a>
                   <a class="frame" href="../assets/plex-open-web-phone-v2010-780.webp" target="_blank" rel="noopener">
-                    <img src="../assets/plex-open-web-phone-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="視聴途中の作品とポスターの再生ボタンが見えるスマートフォンのWeb画面" />
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-web-phone-v2011-360.avif" />
+                      <img src="../assets/plex-open-web-phone-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="視聴途中の作品とポスターの再生ボタンが見えるスマートフォンのWeb画面" />
+                    </picture>
                   </a>
                   <a class="frame" href="../assets/plex-open-android-episodes-v2010-1080.webp" target="_blank" rel="noopener">
-                    <img src="../assets/plex-open-android-episodes-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Android版Plex OpenでCivilisationのシーズン1を表示。各話に横長の場面写真と再生ボタンがある" />
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-android-episodes-v2011-360.avif" />
+                      <img src="../assets/plex-open-android-episodes-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Android版Plex OpenでCivilisationのシーズン1を表示。各話に横長の場面写真と再生ボタンがある" />
+                    </picture>
                   </a>
                 </div>
                 <figcaption>Web版のデモ用ライブラリ、ログイン画面、スマートフォン表示。右下はAndroid版のエピソード一覧です。</figcaption>
@@ -480,7 +497,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2026 スピロス・ラプティス</span>
-      <span>最終更新 2026年12月12日 · v20.1.0</span>
+      <span>最終更新 2026年12月12日 · v20.1.1</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">電話 +1 989 863 7973</a>

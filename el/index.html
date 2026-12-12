@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="build-version" content="20.1.0" />
+  <meta name="build-version" content="20.1.1" />
   <meta name="description" content="Ο Σπύρος Ράπτης αναπτύσσει εφαρμογές για το διαδίκτυο, υπολογιστές και κινητά, αυτοματοποιεί εργασίες και δημιουργεί εργαλεία AI για την ομάδα σας." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -37,17 +37,17 @@
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
   <template id="dusk">
     <picture aria-hidden="true">
-      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.avif" />
+      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
       <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
-      <source type="image/avif" srcset="../assets/thermaic-v19-1120.avif 1120w, ../assets/thermaic-v19-1560.avif 1560w, ../assets/thermaic-v19-2041.avif 2041w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
       <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
     </picture>
   </template>
   <template id="day">
     <picture aria-hidden="true">
-      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-v181-mobile.avif" />
+      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-mobile-v2011-480.avif 480w, ../assets/thessaloniki-mobile-v2011-768.avif 768w" sizes="100vw" />
       <source media="(max-width: 760px)" srcset="../assets/thessaloniki-v18-mobile.webp" />
-      <source type="image/avif" srcset="../assets/thessaloniki-v181-1120.avif 1120w, ../assets/thessaloniki-v181-1560.avif 1560w, ../assets/thessaloniki-v181-2061.avif 2061w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <source type="image/avif" srcset="../assets/thessaloniki-v2011-1120.avif 1120w, ../assets/thessaloniki-v2011-1560.avif 1560w, ../assets/thessaloniki-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
       <img src="../assets/thessaloniki-v18-2061.webp" width="2061" height="763" alt="" fetchpriority="high" />
     </picture>
   </template>
@@ -67,14 +67,11 @@
     preload.as = "image";
     preload.type = art.type;
     preload.fetchPriority = "high";
-    if (mobile) preload.href = art.srcset;
-    else {
-      preload.imageSrcset = art.srcset;
-      preload.imageSizes = art.sizes;
-    }
+    preload.imageSrcset = art.srcset;
+    preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <link rel="stylesheet" href="../assets/site-v2010.css" />
+  <link rel="stylesheet" href="../assets/site-v2011.css" />
   <script src="../assets/site-v201.js" defer fetchpriority="high"></script>
   <script type="application/ld+json">
 {
@@ -169,7 +166,9 @@
         <script>document.currentScript.before(scene.cloneNode(true));</script>
         <noscript>
           <picture aria-hidden="true">
+            <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
             <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
+            <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
             <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
           </picture>
         </noscript>
@@ -205,7 +204,7 @@
               <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
             </span>
             <picture class="preview-image">
-              <source type="image/avif" srcset="../assets/folio-mac-v170-360.avif 360w, ../assets/folio-mac-v170-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="../assets/folio-mac-v170-800.webp" width="800" height="545" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
           </a>
@@ -214,7 +213,10 @@
             <div class="project-grid">
               <figure class="project-media">
                 <a class="frame frame-dark" href="https://github.com/spirosrap/folio-macos" aria-label="Κώδικας του Folio για Mac στο GitHub">
-                  <img src="../assets/folio-mac-v170-1440.webp" srcset="../assets/folio-mac-v170-800.webp 800w, ../assets/folio-mac-v170-1440.webp 1440w" sizes="(max-width:960px) calc(100vw - 80px), 590px" width="1440" height="981" loading="lazy" decoding="async" alt="Το Folio για Mac σε δικό του παράθυρο, με την αξία του χαρτοφυλακίου και τη σημερινή μεταβολή, ζωντανό ημερήσιο γράφημα με σκίαση για τις ώρες πριν από τη συνεδρίαση, και ανάλυση της ημερήσιας μεταβολής ανά θέση" />
+                  <picture>
+                    <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w, ../assets/folio-mac-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/folio-mac-v170-1440.webp" srcset="../assets/folio-mac-v170-800.webp 800w, ../assets/folio-mac-v170-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="981" loading="lazy" decoding="async" alt="Το Folio για Mac σε δικό του παράθυρο, με την αξία του χαρτοφυλακίου και τη σημερινή μεταβολή, ζωντανό ημερήσιο γράφημα με σκίαση για τις ώρες πριν από τη συνεδρίαση, και ανάλυση της ημερήσιας μεταβολής ανά θέση" />
+                  </picture>
                 </a>
                 <figcaption><span>Folio για Mac / Επισκόπηση με υποθετικό χαρτοφυλάκιο</span><span>macOS</span></figcaption>
               </figure>
@@ -237,7 +239,7 @@
               <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
             </span>
             <picture class="preview-image">
-              <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v0150-360.avif 360w, ../assets/fleetlight-linux-jobs-v0150-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="../assets/fleetlight-linux-jobs-v0150-800.webp" width="800" height="711" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
           </a>
@@ -246,7 +248,10 @@
             <div class="project-grid">
               <figure class="project-media">
                 <a class="frame frame-dark" href="https://github.com/spirosrap/fleetlight-linux" aria-label="Κώδικας του Fleetlight για Linux στο GitHub">
-                  <img src="../assets/fleetlight-linux-jobs-v0150-1440.webp" srcset="../assets/fleetlight-linux-jobs-v0150-800.webp 800w, ../assets/fleetlight-linux-jobs-v0150-1440.webp 1440w" sizes="(max-width:960px) calc(100vw - 80px), 590px" width="1440" height="1280" loading="lazy" decoding="async" alt="Σελίδα προγραμματισμένων εργασιών του Fleetlight για Linux με δεκαοκτώ εργασίες σε τέσσερις υπολογιστές, μία από τις οποίες αποτυγχάνει, την τελευταία εκτέλεσή της και τη γραμμή εξόδου που εξηγεί την αιτία, δύο εργασίες σε εξέλιξη, και τις εργασίες κάθε υπολογιστή με το πρόγραμμα, την επόμενη εκτέλεση και το τελευταίο αποτέλεσμα" />
+                  <picture>
+                    <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w, ../assets/fleetlight-linux-jobs-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/fleetlight-linux-jobs-v0150-1440.webp" srcset="../assets/fleetlight-linux-jobs-v0150-800.webp 800w, ../assets/fleetlight-linux-jobs-v0150-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="1280" loading="lazy" decoding="async" alt="Σελίδα προγραμματισμένων εργασιών του Fleetlight για Linux με δεκαοκτώ εργασίες σε τέσσερις υπολογιστές, μία από τις οποίες αποτυγχάνει, την τελευταία εκτέλεσή της και τη γραμμή εξόδου που εξηγεί την αιτία, δύο εργασίες σε εξέλιξη, και τις εργασίες κάθε υπολογιστή με το πρόγραμμα, την επόμενη εκτέλεση και το τελευταίο αποτέλεσμα" />
+                  </picture>
                 </a>
                 <figcaption><span>Fleetlight για Linux / Προγραμματισμένες εργασίες, υποθετικά δεδομένα</span><span>GTK4</span></figcaption>
               </figure>
@@ -269,7 +274,7 @@
               <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
             </span>
             <picture class="preview-image">
-              <source type="image/avif" srcset="../assets/plex-open-web-library-v2010-360.avif 360w, ../assets/plex-open-web-library-v2010-640.avif 640w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
               <img src="../assets/plex-open-web-library-v2010-800.webp" width="800" height="441" loading="lazy" fetchpriority="low" decoding="async" alt="" />
             </picture>
           </a>
@@ -278,17 +283,29 @@
             <div class="project-grid">
               <figure class="project-media">
                 <a class="frame" href="../assets/plex-open-web-library-v2010-1440.webp" target="_blank" rel="noopener">
-                  <img src="../assets/plex-open-web-library-v2010-1440.webp" srcset="../assets/plex-open-web-library-v2010-800.webp 800w, ../assets/plex-open-web-library-v2010-1440.webp 1440w" sizes="(max-width: 760px) calc(94vw - 40px), (max-width: 900px) calc(94vw - 64px), 480px" width="1440" height="794" loading="lazy" decoding="async" alt="Το Plex Open Web με τέσσερις ταινίες σε εξέλιξη πάνω από τις αφίσες μιας δοκιμαστικής βιβλιοθήκης" />
+                  <picture>
+                    <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w, ../assets/plex-open-web-library-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/plex-open-web-library-v2010-1440.webp" srcset="../assets/plex-open-web-library-v2010-800.webp 800w, ../assets/plex-open-web-library-v2010-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="794" loading="lazy" decoding="async" alt="Το Plex Open Web με τέσσερις ταινίες σε εξέλιξη πάνω από τις αφίσες μιας δοκιμαστικής βιβλιοθήκης" />
+                  </picture>
                 </a>
                 <div class="plex-mobile">
                   <a class="frame" href="../assets/plex-open-web-signin-v2010-780.webp" target="_blank" rel="noopener">
-                    <img src="../assets/plex-open-web-signin-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Οθόνη σύνδεσης στο Plex Open Web με θερινό σινεμά το σούρουπο" />
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-web-signin-v2011-360.avif" />
+                      <img src="../assets/plex-open-web-signin-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Οθόνη σύνδεσης στο Plex Open Web με θερινό σινεμά το σούρουπο" />
+                    </picture>
                   </a>
                   <a class="frame" href="../assets/plex-open-web-phone-v2010-780.webp" target="_blank" rel="noopener">
-                    <img src="../assets/plex-open-web-phone-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Η βιβλιοθήκη στο κινητό με επιλογές συνέχισης και κουμπιά αναπαραγωγής στις αφίσες" />
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-web-phone-v2011-360.avif" />
+                      <img src="../assets/plex-open-web-phone-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Η βιβλιοθήκη στο κινητό με επιλογές συνέχισης και κουμπιά αναπαραγωγής στις αφίσες" />
+                    </picture>
                   </a>
                   <a class="frame" href="../assets/plex-open-android-episodes-v2010-1080.webp" target="_blank" rel="noopener">
-                    <img src="../assets/plex-open-android-episodes-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Η πρώτη σεζόν του Civilisation στο Plex Open για Android με οριζόντιες εικόνες και κουμπί αναπαραγωγής για κάθε επεισόδιο" />
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-android-episodes-v2011-360.avif" />
+                      <img src="../assets/plex-open-android-episodes-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Η πρώτη σεζόν του Civilisation στο Plex Open για Android με οριζόντιες εικόνες και κουμπί αναπαραγωγής για κάθε επεισόδιο" />
+                    </picture>
                   </a>
                 </div>
                 <figcaption>Στο web: δοκιμαστική βιβλιοθήκη, σύνδεση και προβολή σε κινητό. Δεξιά: επεισόδια στο Android.</figcaption>
@@ -480,7 +497,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© 2026 Σπύρος Ράπτης</span>
-      <span>Ενημέρωση 12 Δεκεμβρίου 2026 · v20.1.0</span>
+      <span>Ενημέρωση 12 Δεκεμβρίου 2026 · v20.1.1</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Τηλέφωνο: +1 989 863 7973</a>

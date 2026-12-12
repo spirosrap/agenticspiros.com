@@ -3,7 +3,15 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.1.0`.
+Current release: `v20.1.1`.
+
+Version 20.1.1 uses smaller AVIF panoramas and project previews. The
+preload reads the same image candidates as the selected theme, including
+two phone sizes. The no-script view also uses responsive AVIF with WebP
+fallbacks. Project details reuse preview images where the resolution fits
+and offer a larger AVIF otherwise. The original full-size links remain.
+Waterfront Greek is a subset of IBM Plex Sans Greek with the original
+character coverage and a weight range of 400 to 700.
 
 Version 20.1.0 refreshes Plex Open in all seven languages. The desktop
 library, phone library and sign-in screen were captured from Plex Open Web
