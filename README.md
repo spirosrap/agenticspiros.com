@@ -230,6 +230,22 @@ when bumping releases; deployment does not silently create version commits.
 Local checks: `python3 -m unittest discover -s tests -v` and
 `python3 scripts/deploy.py --validate`.
 
+For an optional browser check, run the following from the checkout with
+Node.js and npm available. This keeps Playwright outside the site and
+installs the matching Chromium headless shell.
+
+```sh
+qa_dir="$HOME/.cache/portfolio-qa"
+npm install --prefix "$qa_dir" playwright@1.62.1
+"$qa_dir/node_modules/.bin/playwright" install --only-shell chromium
+NODE_PATH="$qa_dir/node_modules" node scripts/browser-qa.cjs
+```
+
+The check renders the packaged pages at seven widths per language and
+tests the project dialog on desktop and mobile. It serves files locally
+and blocks external requests. Exit code 77 means the Codex macOS sandbox
+blocked browser access. Run the check from a terminal with browser access.
+
 This is intentionally plain HTML/CSS. It can be deployed to any Plesk static
 domain or subdomain by uploading these files to the domain document root:
 

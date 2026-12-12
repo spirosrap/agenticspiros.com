@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+'use strict'
+
+const assert = require('node:assert/strict')
+const { execFileSync } = require('node:child_process')
+const path = require('node:path')
+const site = path.resolve(__dirname, '..')
+
+async function launchBrowser(playwrightModule = 'playwright') {
+  // Even the headless shell needs macOS services denied by Seatbelt.
+  if (process.env.CODEX_SANDBOX === 'seatbelt') {
+    const error = new Error('Browser checks did not run. This restricted Codex shell blocks macOS browser services. Run in a session with browser access.')
+    error.code = 'BROWSER_ACCESS_REQUIRED'
+    throw error
+  }
+  const { chromium } = require(playwrightModule)
+  // Playwright selects the matching headless shell when no executable path is forced.
+  return chromium.launch({ headless: true, chromiumSandbox: true, timeout: 15000 })
+}
+
+async function checkSite(playwrightModule) {
+  const browser = await launchBrowser(playwrightModule)
+  try {
+    const files = JSON.parse(execFileSync('python3', ['-B', '-c', [
+      'from scripts.deploy import collect, PORTFOLIO_PAGES',
+      'import json',
+      'files = collect()',
+      'print(json.dumps({"pages": {"/"+route: [lang, files[name].decode()] for name, (lang, route) in PORTFOLIO_PAGES.items()},',
+      '                  "assets": ["/"+name for name in files if name.startswith("assets/")]}))'
+    ].join('\n')], { cwd: site, maxBuffer: 8 * 1024 * 1024 }))
+    const context = await browser.newContext({ reducedMotion: 'reduce', serviceWorkers: 'block' })
+    const origin = 'https://portfolio.test'
+    const assets = new Set(files.assets)
+    const errors = []
+    await context.route('**/*', route => {
+      const { origin: source, pathname } = new URL(route.request().url())
+      if (source === origin && Object.hasOwn(files.pages, pathname)) {
+        return route.fulfill({ contentType: 'text/html;charset=utf-8', body: files.pages[pathname][1] })
+      }
+      if (source === origin && assets.has(pathname)) {
+        return route.fulfill({ path: path.join(site, pathname) })
+      }
+      errors.push('Blocked unexpected request to ' + source + pathname)
+      return route.abort()
+    })
+    const widths = [1440, 1024, 900, 768, 390, 360, 320]
+    let checked = 0
+    for (const [route, [language]] of Object.entries(files.pages)) {
+      const page = await context.newPage()
+      page.setDefaultTimeout(8000)
+      page.on('pageerror', error => errors.push(language + ' ' + error.message))
+      await page.goto(origin + route)
+      assert.equal(await page.locator('html').getAttribute('lang'), language)
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: width < 768 ? 844 : 900 })
+        const overflow = await page.evaluate(async () => {
+          await document.fonts.ready
+          await document.querySelector('.hero img').decode()
+          return document.documentElement.scrollWidth - innerWidth
+        })
+        assert.ok(overflow <= 1, language + ' overflows at ' + width + 'px')
+        if (width === 390 || width === 1440) {
+          assert.ok((await page.screenshot()).length > 0)
+          await page.locator('#folio .preview').click()
+          await page.locator('.project-dialog[open]').waitFor()
+          await page.keyboard.press('Escape')
+          await page.locator('.project-dialog[open]').waitFor({ state: 'detached' })
+        }
+        checked++
+      }
+      await page.close()
+    }
+    assert.deepEqual(errors, [])
+    console.log('Passed ' + checked + ' layouts across ' + Object.keys(files.pages).length + ' languages in Chromium ' + browser.version())
+  } finally {
+    await browser.close()
+  }
+}
+
+async function main(playwrightModule) {
+  try {
+    await checkSite(playwrightModule)
+  } catch (error) {
+    console.error(error.message)
+    process.exitCode = error.code === 'BROWSER_ACCESS_REQUIRED' ? 77 : 1
+  }
+}
+
+module.exports = { launchBrowser, main }
+if (require.main === module) main()
