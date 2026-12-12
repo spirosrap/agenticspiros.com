@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v18.0.2`.
+Current release: `v19.0.0`.
+
+Version 19 introduces an evening panorama of the Thessaloniki waterfront,
+local time in Greece, and a gallery with keyboard navigation between case
+studies. The services use native disclosures. The new responsive artwork
+retains the AVIF and WebP delivery paths.
 
 Version 18.0.2 preloads the matching waterfront illustration and adds
 360-pixel previews for smaller display slots. The Waterfront web fonts are
