@@ -1,15 +1,14 @@
-"""Publish only tracked public site files using certificate-verified explicit FTPS."""
+"""Publish only tracked public site files using SSH with a pinned host key."""
 
 import argparse
-import ftplib
-import io
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
-import ssl
 from string import Template
 import subprocess
+import tempfile
 import time
 import urllib.request
 
@@ -125,35 +124,60 @@ def validate(files):
 
 
 class Remote:
+    """Stage an ordered release, then send it over a restricted SSH connection."""
+
+    def __init__(self, check_only=False):
+        self.check_only = check_only
+        self.staged = {}
+        self.order = []
+
     def __enter__(self):
-        self.ftp = ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=45)
-        self.ftp.connect(os.environ["FTP_HOST"], 21)
-        self.ftp.login(os.environ["FTP_USERNAME"], os.environ["FTP_PASSWORD"])
-        self.ftp.prot_p()
-        self.base = self.ftp.pwd()
         return self
 
-    def __exit__(self, *_):
-        self.ftp.close()
-
     def stage(self, name, data, suffix):
-        self.ftp.cwd(self.base)
-        for part in PurePosixPath(name).parts[:-1]:
-            try:
-                self.ftp.cwd(part)
-            except ftplib.error_perm:
-                self.ftp.mkd(part)
-                self.ftp.cwd(part)
-        filename = PurePosixPath(name).name + suffix
-        self.ftp.storbinary("STOR " + filename, io.BytesIO(data))
-        received = io.BytesIO()
-        self.ftp.retrbinary("RETR " + filename, received.write)
-        if received.getvalue() != data:
-            raise ValueError(f"Uploaded bytes differ: {name}")
-        self.ftp.cwd(self.base)
+        if not (allowed(name) or name in PROJECT_PAGES or name == "release.json"):
+            raise ValueError(f"Unexpected deployment path: {name}")
+        # Apache routing is configured on the server.
+        if not name.endswith(".htaccess"):
+            self.staged[name] = data
 
     def publish(self, name, suffix):
-        self.ftp.rename(name + suffix, name)
+        if name in self.staged:
+            self.order.append(name)
+
+    def __exit__(self, kind, value, traceback):
+        if kind is not None:
+            return False
+        if (len(set(self.order)) != len(self.staged) or len(self.order) != len(self.staged)
+                or not self.order or self.order[-1] != "index.html"):
+            raise ValueError("Incomplete publication order")
+        target = os.environ["PUBLISH_TARGET"]
+        if not re.fullmatch(r"[a-z][a-z0-9-]*@[A-Za-z0-9.-]+", target):
+            raise ValueError("Unexpected deployment target")
+        mode = "check-v1" if self.check_only else "publish-v1"
+        with tempfile.TemporaryDirectory() as folder:
+            identity = Path(folder) / "key"
+            hosts = Path(folder) / "known_hosts"
+            identity.touch(mode=0o600)
+            identity.write_text(os.environ["PUBLISH_SSH_KEY"].strip() + "\n")
+            hosts.write_text(os.environ["PUBLISH_HOST_KEY"].strip() + "\n")
+            command = ["ssh", "-F", "/dev/null", "-T", "-i", str(identity),
+                       "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
+                       "-o", "StrictHostKeyChecking=yes", "-o", f"UserKnownHostsFile={hosts}",
+                       "-o", "GlobalKnownHostsFile=/dev/null", "-o", "ConnectTimeout=15", target, mode]
+            payload = bytearray()
+            for name in self.order:
+                data = self.staged[name]
+                row = [name, len(data), hashlib.sha256(data).hexdigest()]
+                payload.extend(json.dumps(row).encode() + b"\n")
+                payload.extend(data)
+            payload.extend(b"END\n")
+            reply = subprocess.run(command, input=payload, stdout=subprocess.PIPE,
+                                   check=True, timeout=360, env={"PATH": os.environ["PATH"]})
+            expected = f"{mode} {len(self.order)} {sum(map(len, self.staged.values()))}"
+            if reply.stdout.decode().strip() != expected:
+                raise RuntimeError("Missing or incorrect deployment receipt")
+            print(f"Server verified {len(self.order)} files", flush=True)
 
 
 def publish(remote, files, sha):
@@ -193,18 +217,21 @@ def verify_live(files, sha):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--validate", action="store_true")
+    parser.add_argument("--check-upload", action="store_true", help="Verify the upload without publishing")
     args = parser.parse_args()
     files = collect()
     print(f"Validated {len(files)} public files", flush=True)
     if args.validate:
         return
-    for key in ("FTP_HOST", "FTP_USERNAME", "FTP_PASSWORD"):
+    for key in ("PUBLISH_TARGET", "PUBLISH_SSH_KEY", "PUBLISH_HOST_KEY"):
         if not os.environ.get(key):
             raise ValueError(f"Missing deployment secret: {key}")
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
     files["release.json"] = (json.dumps({"version": files["VERSION"].decode().strip(), "commit": sha}) + "\n").encode()
-    with Remote() as remote:
+    with Remote(check_only=args.check_upload) as remote:
         publish(remote, files, sha)
+    if args.check_upload:
+        return
     verify_live(files, sha)
     print(f"Published and HTTPS-verified {sha}", flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

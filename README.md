@@ -226,12 +226,14 @@ Pushes to `main` deploy automatically through `.github/workflows/deploy.yml`.
 Pull requests run validation only, without hosting credentials. Manual reruns
 are available from the **Deploy personal site** GitHub Actions workflow.
 
-The production environment holds `FTP_HOST`, `FTP_USERNAME` and `FTP_PASSWORD`
-for the site-scoped account. Never commit their values. Deployments use verified
-explicit FTPS, stage and byte-check files before publishing, replace the
-English homepage last, and verify all 28 pages, robots.txt and the sitemap
-over HTTPS. Concurrent deployments
-are serialized.
+The GitHub production environment holds `PUBLISH_TARGET`, `PUBLISH_HOST_KEY`
+and `PUBLISH_SSH_KEY`. Never commit their values. The workflow pins the SSH host key.
+The server restricts the key to publishing portfolio files. It stages the entire
+release and verifies the uploaded bytes against SHA-256 checksums before publishing
+the English homepage last. Apache routing stays in server configuration. The
+workflow then checks all 28 pages, release metadata, robots.txt and the sitemap
+over HTTPS. Concurrent deployments are serialized.
+
 `release.json` records the deployed commit and version. A failed verification
 fails the workflow; check the Actions result rather than assuming a push is live.
 
@@ -267,8 +269,7 @@ the quick views, not the generated project pages.
 
 No Node build, database, WordPress theme edits, or plugin changes are required.
 
-The root `.htaccess` disables Apache PageSpeed because the current Plesk host
-rewrites the homepage incorrectly when it is enabled. It also enables gzip for
-text assets and gives versioned release assets long-lived cache headers. The
-asset-level rules cache versioned images without applying that policy to other
-applications hosted below the same document root.
+Apache handles canonical URLs, text compression and caching in its site
+configuration. The legacy `.htaccess` files remain in the checkout for reference.
+The publisher omits both files. Changes to routing or headers need a matching
+server configuration update.

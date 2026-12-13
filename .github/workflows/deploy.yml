@@ -37,7 +37,7 @@ jobs:
           persist-credentials: false
       - name: Publish and verify live release
         env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          PUBLISH_TARGET: ${{ secrets.PUBLISH_TARGET }}
+          PUBLISH_HOST_KEY: ${{ secrets.PUBLISH_HOST_KEY }}
+          PUBLISH_SSH_KEY: ${{ secrets.PUBLISH_SSH_KEY }}
         run: python3 scripts/deploy.py
