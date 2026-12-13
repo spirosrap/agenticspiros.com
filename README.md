@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.2.1`.
+Current release: `v20.3.0`.
+
+Version 20.3.0 adds seven notes across all seven languages covering the
+CHIMERA and Italian Coach downloads, the move to a new VPS, scheduled
+jobs on Fleetlight for Android, Plex Open for iOS, Italian Coach accounts
+and the new project pages. Only the four most recent notes are expanded.
 
 Version 20.2.1 links directly to the [Italian Coach web app](https://agenticspiros.com/italian-coach/)
 from the project index in all seven languages, alongside the source link.
@@ -191,7 +196,8 @@ expandable release notes, a four-step process, a dated activity timeline, the
 project index, and an about section with working principles and toolbox.
 
 Featured versions: Fleetlight for Linux 0.16.6, Folio 17.0, Plex Open Web
-0.26.2 and Android 0.23.0. The timeline covers work through 12 December 2026. Older entries sit behind
+0.26.2 and Android 0.23.0. The timeline covers work through 13 December 2026.
+Older entries sit behind
 a native disclosure. Markets tooling stays explicitly labeled as earlier work.
 
 The site uses self-hosted Latin and Greek fonts, responsive local images, and
