@@ -3,7 +3,10 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.2.0`.
+Current release: `v20.2.1`.
+
+Version 20.2.1 links directly to the [Italian Coach web app](https://agenticspiros.com/italian-coach/)
+from the project index in all seven languages, alongside the source link.
 
 Version 20.2.0 gives Folio, Fleetlight and Plex Open permanent pages at
 `/folio/`, `/fleetlight/` and `/plex-open/` in each of the seven languages.
