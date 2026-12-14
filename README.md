@@ -3,7 +3,13 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.6.1`.
+Current release: `v20.6.2`.
+
+Version 20.6.2 adds document prefetch hints to the packaged pages. On
+hover or touch, supporting browsers can start fetching a translation of
+the current homepage or case study before navigation. Only links to other
+languages in the language menu qualify. The hints do not change the first
+connection to the site. Other browsers follow the same links normally.
 
 Version 20.6.1 lets mobile browsers skip layout of the sections after
 the project highlights until they approach the viewport. The full text

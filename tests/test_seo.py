@@ -119,6 +119,24 @@ class SearchTests(unittest.TestCase):
                         if anchor:
                             self.assertIn(anchor, self.pages[target].ids, target)
 
+    def test_prefetch_only_on_intent_for_other_translations(self):
+        for filename, (_, route) in PUBLIC_PAGES.items():
+            with self.subTest(filename=filename):
+                html = self.files[filename].decode()
+                blocks = re.findall(r'<script type="speculationrules">(.*?)</script>', html, re.S)
+                self.assertEqual(len(blocks), 1)
+                rules = json.loads(blocks[0])
+                self.assertEqual(list(rules), ["prefetch"])
+                rule, = rules["prefetch"]
+                self.assertEqual(rule["eagerness"], "moderate")
+                self.assertEqual(rule["where"], {"selector_matches": ".language-menu a[hreflang]:not([aria-current])"})
+                url = SITE + route
+                page = self.pages[url]
+                targets = [urljoin(url, a["href"]) for a in page.anchors if "hreflang" in a and "aria-current" not in a]
+                alternates = {a["href"] for a in page.links if a["rel"] == "alternate"}
+                self.assertCountEqual(targets, alternates - {url})
+                self.assertTrue(set(targets) <= self.pages.keys())
+
     def test_explicit_index_redirect_is_scoped_to_public_routes(self):
         rules = self.files[".htaccess"].decode()
         pattern, replacement = re.search(r"RewriteRule (\S+) (\S+) \[R=301,L\]", rules).groups()

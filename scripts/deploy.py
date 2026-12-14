@@ -76,8 +76,20 @@ def collect(root=ROOT):
         files[filename] = inline_script(inline_styles(page, files, prefix), files)
         for slug, study in projects.items():
             files[f"{route}{slug}/index.html"] = inline_styles(study, files, "../" + prefix)
+    for filename in PUBLIC_PAGES:
+        files[filename] = add_language_hints(files[filename])
     validate(files)
     return files
+
+
+def add_language_hints(page):
+    """Keep project URLs out: preview clicks open a dialog, not a document."""
+    rules = {"prefetch": [{
+        "where": {"selector_matches": ".language-menu a[hreflang]:not([aria-current])"},
+        "eagerness": "moderate",
+    }]}
+    payload = json.dumps(rules, separators=(",", ":")).encode()
+    return page.replace(b"</body>", b'<script type="speculationrules">' + payload + b"</script>\n</body>")
 
 
 def inline_current_flag(source, files):
