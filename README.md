@@ -3,7 +3,14 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.6.2`.
+Current release: `v20.6.3`.
+
+Version 20.6.3 reserves space for the Athens clock and initializes its
+time zone formatter during browser idle time. Desktop and tablet browsers
+can now skip layout of distant homepage sections as on mobile. Estimated
+section sizes follow the grid breakpoints. Anchor links and print still
+use the full layout. On Korean mobile pages, native fonts now handle the
+Latin labels and numbers alongside Hangul, avoiding two font downloads.
 
 Version 20.6.2 adds document prefetch hints to the packaged pages. On
 hover or touch, supporting browsers can start fetching a translation of

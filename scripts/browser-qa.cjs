@@ -49,10 +49,26 @@ async function checkSite(playwrightModule) {
     let checked = 0
     for (const [route, { language, project }] of Object.entries(files.pages)) {
       const page = await context.newPage()
+      if (language === 'ko') await page.setViewportSize({ width: 390, height: 844 })
       page.setDefaultTimeout(8000)
       page.on('pageerror', error => errors.push(language + ' ' + error.message))
       await page.goto(origin + route)
       assert.equal(await page.locator('html').getAttribute('lang'), language)
+      if (language === 'ko') {
+        const fonts = await page.evaluate(async () => {
+          await document.fonts.ready
+          return performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('.woff2')).map(entry => entry.name)
+        })
+        assert.deepEqual(fonts, [], route + ' downloaded web fonts on mobile')
+      }
+      if (!project) {
+        const clock = page.locator('.local-time time[datetime]')
+        await clock.waitFor({ state: 'visible' })
+        const [stamp, time] = await clock.evaluate(el => [el.dateTime, el.textContent])
+        assert.equal(time, new Date(stamp).toLocaleTimeString('en-GB', {
+          timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit'
+        }), route + ' shows the wrong local time')
+      }
       for (const width of widths) {
         await page.setViewportSize({ width, height: width < 768 ? 844 : 900 })
         const images = project ? '.case-study img' : '.hero img'
@@ -79,19 +95,18 @@ async function checkSite(playwrightModule) {
             assert.equal(await page.locator('.project-dialog .project-links a').first().getAttribute('href'), slug + '/')
             await page.keyboard.press('Escape')
             await page.locator('.project-dialog[open]').waitFor({ state: 'detached' })
-            if (width === 390) {
-              const updates = page.locator('#updates')
-              assert.equal(await updates.evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
-              await page.locator('.nav-toggle').click()
-              await page.locator('.nav-links a[href="#updates"]').click()
-              const atUpdates = await updates.evaluate(el => {
-                const top = el.getBoundingClientRect().top
-                const header = document.querySelector('.site-header').getBoundingClientRect()
-                return el.matches(':target') && getComputedStyle(el).contentVisibility === 'visible' &&
-                  top >= header.bottom && top < header.bottom + 40
-              })
-              assert.ok(atUpdates, route + ' missed the mobile updates anchor')
-            }
+            const updates = page.locator('#updates')
+            assert.equal(await updates.evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
+            if (width === 390) await page.locator('.nav-toggle').click()
+            await page.locator('.nav-links a[href="#updates"]').click()
+            const atUpdates = await updates.evaluate(el => {
+              const top = el.getBoundingClientRect().top
+              const header = document.querySelector('.site-header').getBoundingClientRect()
+              return el.matches(':target') && getComputedStyle(el).contentVisibility === 'visible' &&
+                top >= header.bottom && top < header.bottom + 40
+            })
+            assert.ok(atUpdates, route + ' missed the updates anchor at ' + width + 'px')
+            await page.goto(origin + route)
           }
         }
         checked++
