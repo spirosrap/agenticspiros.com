@@ -18,6 +18,31 @@ async function launchBrowser(playwrightModule = 'playwright') {
   return chromium.launch({ headless: true, chromiumSandbox: true, timeout: 15000 })
 }
 
+async function checkAnchor(page, id, route, width) {
+  const reached = await page.locator('#' + id).evaluate(el => {
+    const top = el.getBoundingClientRect().top
+    const header = document.querySelector('.site-header').getBoundingClientRect()
+    return el.matches(':target') && getComputedStyle(el).contentVisibility === 'visible' &&
+      top >= header.bottom && top < header.bottom + 40
+  })
+  assert.ok(reached, route + ' missed the ' + id + ' anchor at ' + width + 'px')
+}
+
+async function checkServicesRow(page, route, width) {
+  const toggle = page.locator('.nav-toggle')
+  for (const edge of ['left', 'right']) {
+    // Return to the top without clearing the fragment to test repeat navigation.
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await toggle.click()
+    const menu = await page.locator('.nav-links').boundingBox()
+    const link = await page.locator('.nav-links a[href="#services"]').boundingBox()
+    const x = edge === 'left' ? menu.x + 4 : menu.x + menu.width - 4
+    await page.mouse.click(x, link.y + link.height / 2)
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false')
+    await checkAnchor(page, 'services', route, width)
+  }
+}
+
 async function checkSite(playwrightModule) {
   const browser = await launchBrowser(playwrightModule)
   try {
@@ -99,14 +124,9 @@ async function checkSite(playwrightModule) {
             assert.equal(await updates.evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
             if (width === 390) await page.locator('.nav-toggle').click()
             await page.locator('.nav-links a[href="#updates"]').click()
-            const atUpdates = await updates.evaluate(el => {
-              const top = el.getBoundingClientRect().top
-              const header = document.querySelector('.site-header').getBoundingClientRect()
-              return el.matches(':target') && getComputedStyle(el).contentVisibility === 'visible' &&
-                top >= header.bottom && top < header.bottom + 40
-            })
-            assert.ok(atUpdates, route + ' missed the updates anchor at ' + width + 'px')
+            await checkAnchor(page, 'updates', route, width)
             await page.goto(origin + route)
+            if (width === 390) await checkServicesRow(page, route, width)
           }
         }
         checked++

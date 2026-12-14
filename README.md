@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.0`.
+Current release: `v20.7.1`.
+
+Version 20.7.1 makes each mobile menu link fill its entire row and
+enlarges small labels, captions and controls across all nine languages.
+Browser checks now verify that both edges of the Services row reach
+the section below the sticky header, including on repeat visits.
 
 Version 20.7.0 introduces Python automation and API integration across
 all nine homepages. A sample booking rate comparison walks through
