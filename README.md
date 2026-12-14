@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.3.0`.
+Current release: `v20.4.0`.
+
+Version 20.4.0 adds Spanish at `/es/` and Simplified Chinese at `/zh/`,
+including project pages, release notes, accessibility labels and search metadata.
+All nine languages share the same menu order and link to the equivalent page.
 
 Version 20.3.0 adds seven notes across all seven languages covering the
 CHIMERA and Italian Coach downloads, the move to a new VPS, scheduled
@@ -18,7 +22,7 @@ Version 20.2.0 gives Folio, Fleetlight and Plex Open permanent pages at
 The homepage still has quick views. The full pages add engineering notes
 and group release history by project. Each has its own search title,
 description, preview image, canonical URL, language alternatives and
-breadcrumb data. The sitemap covers all 28 pages and their project images.
+breadcrumb data. The sitemap covers all 36 pages and their project images.
 
 The packager builds each project from its translated case study and
 matching timeline entries. Keep the project articles, notes and language
@@ -211,15 +215,16 @@ and review data.
 
 ## Local preview
 
-Run a local HTTP server to preview all seven languages:
+Run a local HTTP server to preview all nine languages:
 
 ```bash
 python3 -m http.server 4173
 ```
 
 Open `http://127.0.0.1:4173/` for English, `/el/` for Greek, `/it/` for Italian,
-`/de/` for German, `/fr/` for French, `/ja/` for Japanese, or `/ko/` for Korean.
-Update all seven pages when changing portfolio content or contact details.
+`/de/` for German, `/fr/` for French, `/es/` for Spanish, `/ja/` for Japanese,
+`/ko/` for Korean, or `/zh/` for Simplified Chinese.
+Update all nine homepages when changing portfolio content or contact details.
 
 ## Source anchors
 
@@ -240,13 +245,13 @@ and `PUBLISH_SSH_KEY`. Never commit their values. The workflow pins the SSH host
 The server restricts the key to publishing portfolio files. It stages the entire
 release and verifies the uploaded bytes against SHA-256 checksums before publishing
 the English homepage last. Apache routing stays in server configuration. The
-workflow then checks all 28 pages, release metadata, robots.txt and the sitemap
+workflow then checks all 36 pages, release metadata, robots.txt and the sitemap
 over HTTPS. Concurrent deployments are serialized.
 
 `release.json` records the deployed commit and version. A failed verification
 fails the workflow; check the Actions result rather than assuming a push is live.
 
-Only allowlisted tracked files and the 21 generated project pages are uploaded.
+Only allowlisted tracked files and the 27 generated project pages are uploaded.
 Remote files are never recursively deleted, preserving unrelated hosted apps.
 For rollback, revert the relevant site commit and push to `main`.
 Keep `VERSION`, the HTML build versions and footers, and this release note consistent
@@ -266,7 +271,7 @@ npm install --prefix "$qa_dir" playwright@1.62.1
 NODE_PATH="$qa_dir/node_modules" node scripts/browser-qa.cjs
 ```
 
-The check renders all 28 packaged pages at seven widths and tests the project
+The check renders all 36 packaged pages at seven widths and tests the project
 dialog, screenshots and language navigation. It serves files locally
 and blocks external requests. Exit code 77 means the Codex macOS sandbox
 blocked browser access. Run the check from a terminal with browser access.

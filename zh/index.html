@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="build-version" content="20.4.0" />
+  <meta name="description" content="斯皮罗斯·拉普蒂斯（Spiros Raptis）是常驻希腊塞萨洛尼基的独立软件工程师，提供 Web、桌面与移动应用定制开发、业务流程自动化和团队 AI 工具开发服务。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta name="theme-color" content="#042626" />
+  <link rel="canonical" href="https://agenticspiros.com/zh/" />
+  <link rel="alternate" hreflang="en" href="https://agenticspiros.com/" />
+  <link rel="alternate" hreflang="el" href="https://agenticspiros.com/el/" />
+  <link rel="alternate" hreflang="it" href="https://agenticspiros.com/it/" />
+  <link rel="alternate" hreflang="de" href="https://agenticspiros.com/de/" />
+  <link rel="alternate" hreflang="fr" href="https://agenticspiros.com/fr/" />
+  <link rel="alternate" hreflang="es" href="https://agenticspiros.com/es/" />
+  <link rel="alternate" hreflang="ja" href="https://agenticspiros.com/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://agenticspiros.com/ko/" />
+  <link rel="alternate" hreflang="zh" href="https://agenticspiros.com/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://agenticspiros.com/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="el_GR" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="斯皮罗斯·拉普蒂斯（Spiros Raptis）｜独立软件工程师" />
+  <meta property="og:description" content="从第一个原型到支撑应用日常运行的系统，直接与斯皮罗斯·拉普蒂斯合作开发你的下一款应用。" />
+  <meta property="og:url" content="https://agenticspiros.com/zh/" />
+  <meta property="og:image" content="https://agenticspiros.com/assets/site-v19-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="斯皮罗斯·拉普蒂斯 · 塞萨洛尼基白塔插画" />
+  <meta property="og:site_name" content="斯皮罗斯·拉普蒂斯" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>斯皮罗斯·拉普蒂斯（Spiros Raptis）｜独立软件工程师</title>
+  <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
+  <template id="dusk">
+    <picture aria-hidden="true">
+      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
+      <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
+      <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
+    </picture>
+  </template>
+  <template id="day">
+    <picture aria-hidden="true">
+      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-mobile-v2011-480.avif 480w, ../assets/thessaloniki-mobile-v2011-768.avif 768w" sizes="100vw" />
+      <source media="(max-width: 760px)" srcset="../assets/thessaloniki-v18-mobile.webp" />
+      <source type="image/avif" srcset="../assets/thessaloniki-v2011-1120.avif 1120w, ../assets/thessaloniki-v2011-1560.avif 1560w, ../assets/thessaloniki-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <img src="../assets/thessaloniki-v18-2061.webp" width="2061" height="763" alt="" fetchpriority="high" />
+    </picture>
+  </template>
+  <script>
+    document.documentElement.classList.add("enhancing");
+    document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("enhancing"));
+    let theme = "dusk";
+    try { if (localStorage.getItem("portfolio-theme") === "day") theme = "day"; } catch {}
+    document.documentElement.dataset.theme = theme;
+
+    // Preload just the chosen illustration, using the same candidates as the picture.
+    const scene = document.getElementById(theme).content;
+    const mobile = matchMedia("(max-width: 760px)").matches;
+    const art = scene.querySelector(mobile ? "source[type][media]" : "source[type]:not([media])");
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "image";
+    preload.type = art.type;
+    preload.fetchPriority = "high";
+    preload.imageSrcset = art.srcset;
+    preload.imageSizes = art.sizes;
+    document.head.append(preload);
+  </script>
+  <link rel="stylesheet" href="../assets/site-v204.css" />
+  <script src="../assets/site-v201.js" defer fetchpriority="high"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://agenticspiros.com/zh/#profile",
+  "url": "https://agenticspiros.com/zh/",
+  "name": "斯皮罗斯·拉普蒂斯（Spiros Raptis）｜独立软件工程师",
+  "inLanguage": "zh",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://agenticspiros.com/#website",
+    "url": "https://agenticspiros.com/",
+    "name": "Spiros Raptis"
+  },
+  "mainEntity": {
+    "@type": "Person",
+    "name": "斯皮罗斯·拉普蒂斯",
+    "url": "https://agenticspiros.com/",
+    "jobTitle": "独立软件与系统工程师",
+    "telephone": "+19898637973",
+    "email": "hello@agenticspiros.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "塞萨洛尼基",
+      "addressCountry": "GR"
+    },
+    "sameAs": [
+      "https://github.com/spirosrap",
+      "https://x.com/srdevb"
+    ],
+    "knowsAbout": [
+      "软件工程",
+      "Web 应用",
+      "macOS",
+      "iOS",
+      "Android",
+      "Linux",
+      "工作流程自动化",
+      "AI 辅助工作流程"
+    ],
+    "@id": "https://agenticspiros.com/#spiros-raptis",
+    "description": "斯皮罗斯·拉普蒂斯（Spiros Raptis）是常驻希腊塞萨洛尼基的独立软件工程师，提供 Web、桌面与移动应用定制开发、业务流程自动化和团队 AI 工具开发服务。",
+    "makesOffer": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Web 应用"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "桌面与移动应用"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "系统与自动化"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "团队 AI 工具"}}
+    ]
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="斯皮罗斯·拉普蒂斯首页"><svg class="harbor-mark" width="37" height="37" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#ff955b" d="M3 20a17 17 0 0 1 34 0H3Z"/><path fill="none" stroke="#ff955b" stroke-width="3.2" stroke-linecap="round" d="M2 25h36M7 30.5h26M14 36h12"/></svg><span class="wordmark-name">斯皮罗斯·拉普蒂斯</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <button class="nav-toggle" type="button" aria-label="主导航" aria-controls="navigation" aria-expanded="false" hidden><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+        <div class="nav-links" id="navigation">
+          <a href="#work">项目</a>
+          <a href="#services">服务</a>
+          <a href="#process">合作流程</a>
+          <a href="#updates">动态</a>
+          <a href="#about">关于我</a>
+          <a href="#contact" class="mobile-contact">联系我</a>
+        </div>
+        <button class="theme-toggle" hidden type="button" data-day="切换到白天模式" data-dusk="切换到黄昏模式" aria-label="切换到白天模式">
+          <svg class="lucide lucide-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg><svg class="lucide lucide-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+        </button>
+        <details class="language-menu">
+          <summary aria-label="语言（简体中文）"><img class="language-flag" src="../assets/flag-cn-v1.png" width="18" height="12" alt="" /><span class="language-code">ZH</span></summary>
+          <ul>
+            <li><a href="../" hreflang="en" lang="en"><img loading="lazy" class="language-flag" src="../assets/flag-gb-v1.png" width="18" height="12" alt="" />English</a></li>
+            <li><a href="../el/" hreflang="el" lang="el"><img loading="lazy" class="language-flag" src="../assets/flag-gr-v1.png" width="18" height="12" alt="" />Ελληνικά</a></li>
+            <li><a href="../it/" hreflang="it" lang="it"><img loading="lazy" class="language-flag" src="../assets/flag-it-v1.png" width="18" height="12" alt="" />Italiano</a></li>
+            <li><a href="../de/" hreflang="de" lang="de"><img loading="lazy" class="language-flag" src="../assets/flag-de-v1.png" width="18" height="12" alt="" />Deutsch</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr"><img loading="lazy" class="language-flag" src="../assets/flag-fr-v1.png" width="18" height="12" alt="" />Français</a></li>
+            <li><a href="../es/" hreflang="es" lang="es"><img loading="lazy" class="language-flag" src="../assets/flag-es-v1.png" width="18" height="12" alt="" />Español</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja"><img loading="lazy" class="language-flag" src="../assets/flag-jp-v1.png" width="18" height="12" alt="" />日本語</a></li>
+            <li><a href="../ko/" hreflang="ko" lang="ko"><img loading="lazy" class="language-flag" src="../assets/flag-kr-v1.png" width="18" height="12" alt="" />한국어</a></li>
+            <li><a href="./" hreflang="zh" lang="zh" aria-current="page"><img loading="lazy" class="language-flag" src="../assets/flag-cn-v1.png" width="18" height="12" alt="" />中文</a></li>
+          </ul>
+        </details>
+        <a class="nav-contact" href="#contact">联系我 <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-scene">
+        <script>document.currentScript.before(scene.cloneNode(true));</script>
+        <noscript>
+          <picture aria-hidden="true">
+            <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
+            <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
+            <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
+            <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
+          </picture>
+        </noscript>
+        <div class="wrap">
+          <div class="hero-copy">
+            <div class="hero-meta">
+              <p class="status"><i aria-hidden="true"></i>可承接新项目</p>
+            </div>
+            <h1 id="hero-title">斯皮罗斯·拉普蒂斯<span aria-hidden="true">.</span></h1>
+            <p class="hero-role">软件与系统工程师</p>
+            <p class="hero-description">我开发定制应用，把重复的工作交给程序。无论是打磨第一版原型，还是上线后的维护，你都直接和我沟通。</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#work">查看项目 <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+              <a class="button button-outline" href="https://github.com/spirosrap"><svg aria-hidden="true" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a>
+            </div>
+            <a class="hero-note" href="https://chatgpt.com/b/spiros-raptis"><svg aria-hidden="true" class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg> 在 ChatGPT 中咨询我的服务 <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+          </div>
+          <span class="local-time"><svg aria-hidden="true" class="lucide lucide-map-pin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>塞萨洛尼基<time></time></span>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="work-heading">
+        <h2 id="work-title">精选项目</h2>
+        <a class="text-link" href="#systems">全部项目 <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+      </div>
+      <div class="projects">
+        <article class="project project-folio" id="folio" aria-labelledby="folio-title">
+          <a class="preview" href="#folio" aria-label="Folio · 项目详情">
+            <span class="preview-label">
+              <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#12161c"/><path d="M22 86 46 62l18 14 42-42" fill="none" stroke="#3987e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="34" r="9" fill="#f0efec"/></svg>
+              <span><strong>Folio</strong><span class="preview-type">投资组合看板</span></span>
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </span>
+            <picture class="preview-image">
+              <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <img src="../assets/folio-mac-v170-800.webp" width="800" height="545" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+            </picture>
+          </a>
+          <div class="case-study">
+            <div class="project-top"><div><p class="eyebrow">自托管财务看板</p><h3 id="folio-title">Folio</h3></div><div class="versions"><span>v17.0</span><span>Web</span><span>macOS</span><span>MIT</span></div></div>
+            <div class="project-grid">
+              <figure class="project-media">
+                <a class="frame frame-dark" href="https://github.com/spirosrap/folio-macos" aria-label="GitHub 上的 Mac 版 Folio 源代码">
+                  <picture>
+                    <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w, ../assets/folio-mac-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/folio-mac-v170-1440.webp" srcset="../assets/folio-mac-v170-800.webp 800w, ../assets/folio-mac-v170-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="981" loading="lazy" decoding="async" alt="Mac 版 Folio 在独立窗口中显示投资组合总值和当日涨跌、用阴影标出盘前时段的实时分时图，以及各只持股对当天涨跌的贡献" />
+                  </picture>
+                </a>
+                <figcaption><span>Mac 版 Folio / 虚拟投资组合概览</span><span>macOS</span></figcaption>
+              </figure>
+              <div class="project-copy">
+                <p class="project-tagline">看看今天的盈亏来自哪些持仓。</p>
+                <p class="project-description">这是一个可以自己部署的股票投资看板。你记录买卖，Folio 显示实时行情，分析各项持仓对涨跌的影响，并用你的数据讲解投资原理。Claude 可以帮你分析下一笔买入，也会说明还缺哪些信息。你可以通过浏览器访问小型服务器上的看板，也可以在 Mac 上用独立应用打开它。</p>
+                <dl class="facts"><div><dt>13 个页面</dt><dd>从实时概览到股价隐含的盈利预期</dd></div><div><dt>40 节课</dt><dd>以你的实际持仓为例</dd></div><div><dt>2 个文件</dt><dd>一个 Python 文件和一个 HTML 页面，无外部依赖</dd></div></dl>
+                <ul class="stack" aria-label="技术"><li>Python</li><li>JavaScript</li><li>SVG</li><li>Swift</li><li>Claude Code</li><li>systemd</li></ul>
+                <div class="project-links"><a href="https://github.com/spirosrap/folio">源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio#readme">功能介绍 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio-macos">Mac 应用 <span aria-hidden="true">↗</span></a></div>
+                <details class="release"><summary>新功能：Mac 版 Folio 独立应用</summary><div class="release-body"><p>Mac 版 Folio 把同一个看板放进了独立窗口。服务器内置，不用手动启动，也不用一直开着浏览器标签页。价格提醒通过 Mac 通知送达，菜单由 Folio 页面自动生成。还可以连接另一台电脑上的 Folio，在两台设备上查看同一份投资组合。为保证两个版本一致，只要打包的文件与原件不同，构建就会停止。</p><p>第 17 版新增了 Worth 页面。设定你期望的年回报率，就能看到按当前股价买入，每家公司到时需要实现多少利润。交易记录以 JSON 文件保存在本机。Folio 不连接券商，只有你登记交易时才会改变持仓。</p></div></details>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="project project-fleet" id="fleetlight" aria-labelledby="fleetlight-title">
+          <a class="preview" href="#fleetlight" aria-label="Fleetlight · 项目详情">
+            <span class="preview-label">
+              <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="15 15 78 78"><defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22344A"/><stop offset="1" stop-color="#121B27"/></linearGradient></defs><rect x="0" y="0" width="108" height="108" fill="url(#deep)"/><g fill="none" stroke-width="8" stroke-linecap="round"><path d="M58.74,28.44A26,26 0 0 1 73.77,37.11" stroke="#6CD5B0"/><path d="M78.51,45.32A26,26 0 0 1 78.51,62.68" stroke="#6CD5B0"/><path d="M73.77,70.89A26,26 0 0 1 58.74,79.56" stroke="#F6C76E"/><path d="M49.26,79.56A26,26 0 0 1 34.23,70.89" stroke="#6CD5B0"/><path d="M29.49,62.68A26,26 0 0 1 29.49,45.32" stroke="#8CA9E8"/><path d="M34.23,37.11A26,26 0 0 1 49.26,28.44" stroke="#6CD5B0"/></g><circle cx="54" cy="54" r="13" fill="#6CD5B0" fill-opacity="0.22"/><circle cx="54" cy="54" r="7.5" fill="#EAFFF6"/></svg>
+              <span><strong>Fleetlight</strong><span class="preview-type">设备监控</span></span>
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </span>
+            <picture class="preview-image">
+              <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <img src="../assets/fleetlight-linux-jobs-v0150-800.webp" width="800" height="711" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+            </picture>
+          </a>
+          <div class="case-study">
+            <div class="project-top"><div><p class="eyebrow">原生运维应用</p><h3 id="fleetlight-title">Fleetlight</h3></div><div class="versions"><span>macOS</span><span>Linux 0.16.6</span><span>Android</span><span>iPhone</span></div></div>
+            <div class="project-grid">
+              <figure class="project-media">
+                <a class="frame frame-dark" href="https://github.com/spirosrap/fleetlight-linux" aria-label="GitHub 上的 Linux 版 Fleetlight 源代码">
+                  <picture>
+                    <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w, ../assets/fleetlight-linux-jobs-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/fleetlight-linux-jobs-v0150-1440.webp" srcset="../assets/fleetlight-linux-jobs-v0150-800.webp 800w, ../assets/fleetlight-linux-jobs-v0150-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="1280" loading="lazy" decoding="async" alt="Linux 版 Fleetlight 的定时任务页面：四台电脑上有 18 项任务，其中一项失败，列出了上次运行情况和说明原因的输出行。另有两项正在运行。每台电脑的任务都列出了执行计划、下次运行时间和上次结果" />
+                  </picture>
+                </a>
+                <figcaption><span>Linux 版 Fleetlight / 计划任务，使用虚拟演示数据</span><span>GTK4</span></figcaption>
+              </figure>
+              <div class="project-copy">
+                <p class="project-tagline">找出失败的任务，直接定位提示原因的那行日志。</p>
+                <p class="project-description">一组用于监控和维护 Mac 与 Linux 电脑的原生应用，包括 macOS 菜单栏应用、Linux 的 GTK4 桌面应用，以及 Android 和 iPhone 上的只读客户端。设备状态、事件记录、软件版本、计划任务和更新验证结果都集中在一处。</p>
+                <dl class="facts"><div><dt>4 个版本</dt><dd>分别为 macOS、Linux、Android 和 iPhone 原生开发</dd></div><div><dt>仅需 SSH</dt><dd>沿用已有的访问权限</dd></div><div><dt>更新验证</dt><dd>每次更新后都会检查结果</dd></div></dl>
+                <ul class="stack" aria-label="技术"><li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Python</li><li>GTK4 / libadwaita</li><li>SSH</li></ul>
+                <div class="project-links"><a href="https://github.com/spirosrap/fleetlight-macos">macOS 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-linux">Linux 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-android">Android 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-ios">iPhone 源代码 <span aria-hidden="true">↗</span></a></div>
+                <details class="release"><summary>Linux 0.16.6：减少手机上的误报</summary><div class="release-body"><p>昨天 Mac 上的应用崩溃，今天仍可能触发手机警报。Linux 版 Fleetlight 0.16.6 在“稳定性”和“事件”中保留报告，但不会仅凭这条记录就把设备标为需要处理。</p><p>iPhone 版 Fleetlight 1.0 用 SwiftUI 原生开发。你可以查看设备总览、单机详情、计划任务、更新和事件，在出现新问题时收到提醒，也可以添加主屏幕小组件。它与 Android 版读取相同的数据，没有修改权限。</p><p>Linux 版 0.16 在 Codex、Claude 和 Cursor 旁增加了 Google AI 配额卡片。由于 npm 标签有时会滞后几天，Claude Code 更新改为直接跟踪官方发布渠道。图中的计划任务页从 0.15.0 版开始提供，列出每台设备的定时器和定时运行的代理，并在任务失败时报警。</p></div></details>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="project project-plex" id="plex" aria-labelledby="plex-title">
+          <a class="preview" href="#plex" aria-label="Plex Open · 项目详情">
+            <span class="preview-label">
+              <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><rect width="108" height="108" fill="#151515"/><g fill="none" stroke="#F4F0E8" stroke-linecap="round" stroke-width="7"><path d="M33 28a31 31 0 1 0 .1 0"/><path d="M27 54h20"/></g><path fill="#E5A00D" d="M48 22h16l25 32-25 32H48l25-32z"/><path fill="#F4F0E8" d="M25 78h26c2 0 4 2 4 4s-2 4-4 4H25c-2 0-4-2-4-4s2-4 4-4z"/></svg>
+              <span><strong>Plex Open</strong><span class="preview-type">离线播放器</span></span>
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </span>
+            <picture class="preview-image">
+              <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <img src="../assets/plex-open-web-library-v2010-800.webp" width="800" height="441" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+            </picture>
+          </a>
+          <div class="case-study">
+            <div class="project-top"><div><p class="eyebrow">自托管媒体库</p><h3 id="plex-title">Plex Open</h3></div><div class="versions"><span>Android 0.23.0</span><span>Web 0.26.2</span></div></div>
+            <div class="project-grid">
+              <figure class="project-media">
+                <a class="frame" href="../assets/plex-open-web-library-v2010-1440.webp" target="_blank" rel="noopener">
+                  <picture>
+                    <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w, ../assets/plex-open-web-library-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/plex-open-web-library-v2010-1440.webp" srcset="../assets/plex-open-web-library-v2010-800.webp 800w, ../assets/plex-open-web-library-v2010-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="794" loading="lazy" decoding="async" alt="Plex Open 网页版上方有四部可继续观看的影片，下方是虚构电影的海报网格" />
+                  </picture>
+                </a>
+                <div class="plex-mobile">
+                  <a class="frame" href="../assets/plex-open-web-signin-v2010-780.webp" target="_blank" rel="noopener">
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-web-signin-v2011-360.avif" />
+                      <img src="../assets/plex-open-web-signin-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Plex Open 网页版登录页面，背景是黄昏时的露天电影院" />
+                    </picture>
+                  </a>
+                  <a class="frame" href="../assets/plex-open-web-phone-v2010-780.webp" target="_blank" rel="noopener">
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-web-phone-v2011-360.avif" />
+                      <img src="../assets/plex-open-web-phone-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="手机网页版媒体库，含“继续观看”一栏和海报上的播放按钮" />
+                    </picture>
+                  </a>
+                  <a class="frame" href="../assets/plex-open-android-episodes-v2010-1080.webp" target="_blank" rel="noopener">
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-android-episodes-v2011-360.avif" />
+                      <img src="../assets/plex-open-android-episodes-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Android 版 Plex Open 展示《Civilisation》第一季，每集都有宽幅剧照和播放按钮" />
+                    </picture>
+                  </a>
+                </div>
+                <figcaption>网页版：演示媒体库、登录页和手机视图。右侧为 Android 版的分集列表。</figcaption>
+              </figure>
+              <div class="project-copy">
+                <p class="project-tagline">即使离线，也能从上次停下的地方继续看。</p>
+                <p class="project-description">这是一个可自行部署的媒体库，支持网页和 Android。你可以点海报选片，在另一块屏幕上继续看剧，或把视频、封面和字幕一起保存，离线观看。</p>
+                <dl class="facts"><div><dt>离线保存</dt><dd>视频、封面和字幕一次下载</dd></div><div><dt>继续观看</dt><dd>在设备间同步播放进度</dd></div><div><dt>后台播放</dt><dd>支持画中画和锁屏播放</dd></div></dl>
+                <ul class="stack" aria-label="技术"><li>Java</li><li>Media3</li><li>Python</li><li>JavaScript</li><li>HLS</li></ul>
+                <div class="project-links"><a href="https://github.com/spirosrap/plex-open-android">Android 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-web">网页版源代码 <span aria-hidden="true">↗</span></a></div>
+                <details class="release"><summary>在网页和 Android 上更方便地选片</summary><div class="release-body"><p>可选的“继续观看”栏会显示剩余时长。点海报可查看详情，点播放按钮则直接开始观看。</p><p>Android 版把搜索和下载固定在顶栏，用剧照帮助识别每一集。网页版缩小了播放器控件，减少对画面的遮挡。</p></div></details>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <dialog class="project-dialog">
+        <form method="dialog">
+          <span class="dialog-label">精选项目</span>
+          <button type="button" data-step="-1" title="上一个项目" aria-label="上一个项目"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button>
+          <span class="dialog-position" aria-live="polite"></span>
+          <button type="button" data-step="1" title="下一个项目" aria-label="下一个项目"><svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+          <button autofocus aria-label="关闭" title="关闭" type="submit"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+        </form>
+      </dialog>
+    </section>
+    <div class="proof">
+      <dl class="wrap proof-grid">
+        <div><dt>自 2012 年起</dt><dd>在 GitHub 发布开源软件</dd></div>
+        <div><dt>100+</dt><dd>个公开代码仓库，涵盖小工具和完整应用</dd></div>
+        <div><dt>5 个平台</dt><dd>网页、macOS、iOS、Android 和 Linux</dd></div>
+        <div><dt>自 2015 年起</dt><dd>在 Udacity 审查代码并指导开发者</dd></div>
+      </dl>
+    </div>
+    <section class="section wrap" id="services" aria-labelledby="services-title">
+      <div class="section-heading" data-reveal><div><p class="eyebrow">02 / 服务</p><h2 id="services-title">我能为你开发什么</h2></div><p>有的项目始于一个应用创意，有的则源于团队每天都要手动重复的工作。</p></div>
+      <div class="services">
+        <details class="service" name="services" open>
+          <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg><h3>Web 应用</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <p>我开发的数据看板和 Web 应用会清楚标明数据来源和最后更新时间。</p>
+          <ul><li>用 React 和 JavaScript 构建界面</li><li>定时更新数据，检查结果是否缺失或过期</li><li>发布前自动测试性能</li></ul>
+          <a class="text-link" href="#folio">查看 Folio <span aria-hidden="true">→</span></a>
+        </details>
+        <details class="service" name="services">
+          <summary><svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></svg><h3>桌面与移动应用</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <p>我根据每种设备的使用习惯设计原生应用，也会考虑哪些工作需要离线完成。</p>
+          <ul><li>用 Swift 开发 Mac 和 iPhone 应用</li><li>用 Kotlin 和 Java 开发 Android 应用</li><li>用 GTK4 和 libadwaita 构建 Linux 桌面应用</li></ul>
+          <a class="text-link" href="#fleetlight">查看 Fleetlight <span aria-hidden="true">→</span></a>
+        </details>
+        <details class="service" name="services">
+          <summary><svg aria-hidden="true" class="lucide lucide-server-cog" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m10.852 14.772-.383.923" /><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" /><path d="m13.148 9.228.383-.923" /><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" /><path d="m14.772 10.852.923-.383" /><path d="m14.772 13.148.923.383" /><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /><path d="M6 18h.01" /><path d="M6 6h.01" /><path d="m9.228 10.852-.923-.383" /><path d="m9.228 13.148-.923.383" /></svg><h3>系统与自动化</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <p>我把日常检查和更新做成自动任务，让团队看清哪些任务已执行、哪些失败了，以及该从哪里排查。</p>
+          <ul><li>通过 SSH 监控设备并验证更新结果</li><li>用浏览器扩展减少重复操作</li><li>自动构建和部署，配套恢复方案</li></ul>
+          <a class="text-link" href="#systems">查看项目索引 <span aria-hidden="true">→</span></a>
+        </details>
+        <details class="service" name="services">
+          <summary><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg><h3>团队 AI 工具</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <p>我为具体任务开发 AI 工具。我们一起确定哪些操作可以自动完成，哪些需要你批准。</p>
+          <ul><li>集成编程助手</li><li>用实际工作中的案例测试</li><li>重要操作执行前由人工审核</li></ul>
+          <a class="text-link" href="#folio-claude">了解 Folio 如何使用 Claude <span aria-hidden="true">→</span></a>
+        </details>
+      </div>
+    </section>
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / 合作流程</p><h2 id="process-title">我们如何合作</h2></div><p>一开始我们就约定具体的交付目标。在开发过程中，你可以试用软件，查看每个版本的变化。</p></div>
+        <ol class="steps">
+          <li class="step" data-reveal><h3>明确问题</h3><p>请让我看看你现在的工作方式。我们一起找出瓶颈，并约定如何判断问题是否已经解决。</p></li>
+          <li class="step" data-reveal><h3>开发初版</h3><p>我先做出一个你能试用的实用功能，再根据你的反馈确定下一步。</p></li>
+          <li class="step" data-reveal><h3>测试与发布</h3><p>我在你实际使用的设备和系统上测试，发布后再核对线上版本，记录改动。</p></li>
+          <li class="step" data-reveal><h3>持续维护</h3><p>我会配置监控并准备好回滚方案。我们一起商定上线后所需的更新和支持。</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section section-alt" id="updates" aria-labelledby="updates-title">
+      <div class="wrap notes-layout">
+        <div class="notes-intro" data-reveal><p class="eyebrow">04 / 近期工作</p><h2 id="updates-title">最近更新</h2><p>看看最近发布了哪些版本，遇到了什么问题，以及我如何通过修改代码解决它们。</p></div>
+        <div class="notes-list">
+          <article class="note"><time datetime="2026-12-13">2026年12月13日</time><div><span class="note-tag">CHIMERA</span><h3>下载音乐前就能调好混音。</h3><p>以前，按下播放键之前就会下载第一首歌的七个声部。现在可以先调节混音，等播放或导出时再加载录音。首次下载量从 27 MB 降到了 904 KB。</p><a class="text-link" href="https://agenticspiros.com/chimera-song-mouth/">打开应用 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-13">2026年12月13日</time><div><span class="note-tag">Italian Coach</span><h3>同一张插图，体积缩小了 90%。</h3><p>原先光是插图就有 2.33 MB。现在练习和登录页面共用一张 242 KB 的 WebP 图片，分辨率不变。我在手机和桌面布局下分别验证了两个页面的离线使用效果。</p><a class="text-link" href="https://agenticspiros.com/italian-coach/">打开应用 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-13">2026年12月13日</time><div><span class="note-tag">本站</span><h3>稍停片刻后，打开下一页也更快了。</h3><p>我将网站迁到新的 VPS，启用了 HTTP/2 和 Brotli，并延长了连接保持时间。间隔六秒再打开下一页时，收到首字节的等待时间中位数从 234 毫秒降到了 63 毫秒。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/b2a054648669e79769af38a070c5b66ee6d329c4">查看部署代码 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-13">2026年12月13日</time><div><span class="note-tag">Fleetlight Android</span><h3>昨晚的备份成功了吗？</h3><p>Android 版 Fleetlight 1.19.0 优先显示失败的任务。点开任务即可查看上次成功和下次计划执行的时间，如有记录，还能看到失败原因。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-android/commit/8d05b9a2847f5f2dd5d786ad1d62abb03a249ba6">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+          <details class="earlier">
+            <summary>更早的工作</summary>
+            <article class="note"><time datetime="2026-12-13">2026年12月13日</time><div><span class="note-tag">Plex Open iOS</span><h3>在 iPhone 或 iPad 上离线观看电影。</h3><p>iOS 版 Plex Open 1.2.0 可以离线搜索已下载的影片并接着播放。更新字幕时无需重新下载视频。</p><a class="text-link" href="https://github.com/spirosrap/plex-open-ios/commit/346c25bcf45999151827adadb76016dc5b418851">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-13">2026年12月13日</time><div><span class="note-tag">Italian Coach</span><h3>先用访客身份练习，再换设备继续。</h3><p>访客的练习进度只保存在浏览器里。创建账号时可以导入这些记录，之后在其他设备上登录就能继续练习。</p><a class="text-link" href="https://github.com/spirosrap/italian-coach/commit/3deba0fc6e11559708bcc5b16e59b75afddca5a9">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-12">2026年12月12日</time><div><span class="note-tag">本站</span><h3>每个项目都有了可分享的专页。</h3><p>Folio、Fleetlight 和 Plex Open 各自有了七种语言的独立页面，集中展示截图、技术决策和版本历史。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/29e2baef782ce3f1d9237fe44c6e352fcf56ea7d">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-12">2026年12月12日</time><div><span class="note-tag">Plex Open Android</span><h3>轻点海报上的播放键，直接看片。</h3><p>在 Android 版 Plex Open 0.23.0 中，点海报查看详情，点播放按钮直接看片。每集都有横版剧照，“继续观看”栏会显示集数和剩余时长。</p><a class="text-link" href="https://github.com/spirosrap/plex-open-android/commit/c073d319bf98d87818c6f1ccb23ded6577f9d7e6">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-12">2026年12月12日</time><div><span class="note-tag">Fleetlight</span><h3>昨天的崩溃只保留在历史记录里。</h3><p>昨天 Mac 上的应用崩溃，今天仍可能触发手机警报。Linux 版 Fleetlight 0.16.6 在“稳定性”和“事件”中保留报告，但不会仅凭这条记录就把设备标为需要处理。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/7a1830c0e364d45b4741460da6efa1e5e50aac0a">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-12">2026年12月12日</time><div><span class="note-tag">Plex Open Web</span><h3>无需打开详情页就能续播。</h3><p>Plex Open 网页版将没看完的电影和剧集放在媒体库上方，显示剩余时长，一键即可续播。手机上的控件也更紧凑了。</p><a class="text-link" href="https://github.com/spirosrap/plex-open-web/commit/2043149a0c8a8554a40557fda3c66b01a4061a92">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-12">2026年12月12日</time><div><span class="note-tag">本站</span><h3>七种语言的首页首次加载更轻量。</h3><p>海滨插图先于字体加载，屏幕外的预览图等滚动到附近时才加载。每种语言都有独立的搜索摘要，站点地图列出全部七个页面。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/a153a2556baf003378654d2a39043b8b16d93205">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-11">2026年12月11日</time><div><span class="note-tag">Fleetlight</span><h3>更新期间保持锁屏。</h3><p>Qt 警告有时会混入 Fleetlight 判断 Omarchy 桌面是否锁定所需的响应。改用 UTF-8 区域设置运行更新后，程序可以正确读取响应，屏幕也能保持锁定。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/59502bda2bbc5482d0ece4fc1ae972b4ce1371b9">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-10">2026年12月10日</time><div><span class="note-tag">本站</span><h3>在 ChatGPT 中咨询项目。</h3><p>首页增加了我的公开 ChatGPT 助手链接，可以用它咨询服务，也可以发邮件或给我留语音消息。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/20f607c14ca927de00158d46b7cd293a8d8289da">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-10">2026年12月10日</time><div><span class="note-tag">Fleetlight</span><h3>暂时读不到用量，仍能看到订阅方案。</h3><p>Linux 版 Fleetlight 0.16.5 单独查询 Claude 订阅信息。即使用量查询受到频率限制，仍有机会显示订阅方案和续订日期。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/17be701f2278d051e573b3841ce9bf20b335f4d7">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-10">2026年12月10日</time><div><span class="note-tag">本站</span><h3>七种语言，部署后自动核验。</h3><p>当时网站已支持英语、希腊语、意大利语、德语、法语、日语和韩语。每次推送都会运行测试，用临时文件名上传并逐字节比对，最后替换首页，再通过 HTTPS 读取七个页面，确认内容与提交一致。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/main/scripts/deploy.py">查看部署脚本 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">Folio</span><h3>Folio 推出 Mac 独立应用。</h3><p>Mac 版 Folio 在独立窗口中显示同一看板，内置服务器，通过系统通知发送价格提醒，还能连接另一台电脑上的 Folio 来查看同一份投资组合。打包文件与原件不一致时，构建就会停止。</p><a class="text-link" href="https://github.com/spirosrap/folio-macos">了解 Mac 版 Folio <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">智能体技能</span><h3>发布前先审核编程智能体技能。</h3><p>这套公开的 Codex 和 OpenClaw 技能共九项，从搜索 Hacker News 到将希腊语字幕与对白同步。每项都写明操作流程和使用条件。旧备份中有两项涉及恶意软件传播活动，我没有收录。</p><a class="text-link" href="https://github.com/spirosrap/agent-skills">浏览技能 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-08">2026年12月8日</time><div><span class="note-tag">Fleetlight</span><h3>Google AI 配额与 Codex、Claude 和 Cursor 并列显示。</h3><p>Linux 版 Fleetlight 0.16 新增第四张卡片，显示 Antigravity 命令行工具报告的 Google AI 五小时和每周配额。此前 npm 标签滞后导致所有电脑落后一个版本，Claude Code 现已改用官方发布渠道更新。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/5f0b3a0">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-07">2026年12月7日</time><div><span class="note-tag">Folio</span><h3>股价隐含了怎样的预期？</h3><p>Folio 17 新增 Worth 页面。选定年回报率和年限，就能根据持仓价格推算各公司届时需要实现的利润。第 16 版还会综合检查你设置的规则，找出相互冲突的条件。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/f82ce24">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-07">2026年12月7日</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>价格目录已下线。</h3><p>Καλάθι Τιμών 已停止自动更新，撤下来自 PosoKanei 的零售价格、历史记录和下载文件。PosoKanei 团队书面说明，主管部门无法批准通过第三方应用再次分发超市数据。代码仍然公开。</p><a class="text-link" href="https://kalathitimon.com/">阅读公告 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-06">2026年12月6日</time><div><span class="note-tag">Fleetlight</span><h3>Fleetlight 登陆 iPhone。</h3><p>iPhone 版 Fleetlight 1.0 用 SwiftUI 原生开发。你可以查看设备总览、单机详情、计划任务、更新和事件，在出现新问题时收到提醒，也可以添加主屏幕小组件。它与 Android 版读取相同的数据，没有修改权限。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-ios/commit/cf98658">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-06">2026年12月6日</time><div><span class="note-tag">Fleetlight</span><h3>集中查看各台电脑的计划任务，失败时收到提醒。</h3><p>Linux 版 Fleetlight 0.15.0 用日常语言说明每台电脑的任务计划，并列出下次运行时间和上次结果。任务失败时只发一次通知，附上最能说明原因的日志。0.14.0 版增加了全部设备近两周的时间线。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/cd0a626">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-03">2026年12月3日</time><div><span class="note-tag">Fleetlight</span><h3>一张表看清所有电脑上安装的软件。</h3><p>Linux 版 Fleetlight 0.12.0 新增软件页面，列出每台电脑上各个程序的版本，并标明更新正在进行、等待发布方提供新版本，还是无法更新。无法更新的程序会单独触发提醒。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/cf0e86e">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-03">2026年12月3日</time><div><span class="note-tag">Folio</span><h3>期权价格反映了怎样的预期？</h3><p>Folio 15 从期权价格中推算出每只持股在未来一周至两年内不同期限的价格区间，再汇总为整个投资组合的预期区间。每项估算旁都列出该股票过去在相同时长内的实际表现。15.1 版在开盘后仍会实时更新这些数据。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/58812db">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-11-28">2026年11月28日</time><div><span class="note-tag">Fleetlight</span><h3>更多编程智能体支持自动更新，手机也不再依赖 Mac。</h3><p>Linux 版 Fleetlight 0.10 和 0.11 除了更新 Codex 和 Claude，还能更新 Antigravity CLI、OpenCode 和 Grok CLI，并在缺少这些工具的电脑上安装它们。从 0.9.0 版起，Linux 端就能向 Android 配套应用提供设备状态，手机不再需要一台始终开机的 Mac。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/b8cb319">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note" id="folio-claude"><time datetime="2026-11-22">2026年11月22日</time><div><span class="note-tag">Folio</span><h3>Folio 负责计算，Claude 负责分析。</h3><p>Next 页面根据你以往的买入记录，计算下一步可以买什么、买多少。只需一点，就能让 Claude 根据这些数据给出分配方案，解释理由、哪些情况会让它改变判断，以及它还缺少哪些信息。即使没有安装 Claude Code，页面的其他功能也照常可用。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/f6a3657">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-11-12">2026年11月12日</time><div><span class="note-tag">Fable Piano</span><h3>用物理模型打造的钢琴，附带音乐会曲库。</h3><p>浏览器逐个采样点模拟琴弦、琴槌和音板，无需真实钢琴的录音。这个版本收录了 1,276 段音乐会现场演奏，支持搜索、按作曲家浏览和连续播放。我借助 AI 智能体在 kishida 的 Fable Piano 基础上开发了这个版本，演奏数据来自 MAESTRO 数据集。</p><a class="text-link" href="https://agenticspiros.com/fable-piano/">打开钢琴 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-11-10">2026年11月10日</time><div><span class="note-tag">CHIMERA</span><h3>一支完全由模拟人嘴组成的乐队。</h3><p>十一首歌和三段电影场景，歌声和对白都来自人声物理模型。本周新增了 HAL 9000 关机的片段，我按照剧本手动调整了台词节奏。另一首新作是为十二张嘴创作的电子乐曲 Small Hours。我借助 AI 智能体，基于 Jameson Hodge 的开源引擎 CHIMERA 开发了这个项目。</p><a class="text-link" href="https://agenticspiros.com/chimera-song-mouth/">观看和收听 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-11-06">2026年11月6日</time><div><span class="note-tag">Fleetlight</span><h3>版本信息滞后时，更新也能继续。</h3><p>如果版本服务器尚未同步，Linux 版 Fleetlight 0.8.6 会直接从 GitHub 重试更新由 mise 管理的命令行工具。最近几个版本还能处理网络故障和重启卡住的问题，避免更新一直处于未完成状态。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/a51c612">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-10-15">2026年10月15日</time><div><span class="note-tag">WatchBridge</span><h3>用 Apple Watch 接收 Android 通知。</h3><p>原生 Android 应用通过 APNs 将你选定的通知发送给独立的 watchOS 应用。手表仍与 iPhone 配对，过程中无需中转服务器。</p><a class="text-link" href="https://github.com/spirosrap/watchbridge">了解 WatchBridge <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-10-03">2026年10月3日</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>新用户更容易上手规划购物篮。</h3><p>0.39.2 版为首次访问的用户增加了导航、简短指南和可选的引导步骤。只有在刷新商品目录需要干预时才会显示提示。</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo/commit/1a0e64f">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-30">2026年9月30日</time><div><span class="note-tag">Fleetlight</span><h3>Fleetlight 登陆 Linux 桌面。</h3><p>0.4.0 版使用 libadwaita 将 Linux 版重写为原生应用，提供设备总览、趋势小图和桌面通知。智能体用量卡片会在剩余额度旁显示订阅方案。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux">查看 Linux 版 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-29">2026年9月29日</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>Καλάθι Τιμών 换上了更温和的界面。</h3><p>购物应用采用了更柔和的配色和专为希腊文设计的字体，浅色和深色模式下的卡片都更加简洁。购物篮和购物方案的计算方式保持不变。</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo">查看源代码 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-28">2026年9月28日</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>一个数据源中断，不再拖累整个商品目录。</h3><p>在 0.38.2 版中，即使小型零售商的数据源中断，其他连锁超市的数据也能继续更新。已保存的购物篮仍保留该商家的商品，但会隐藏过期价格并显示提示，直到数据源恢复。</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo/commit/255e181">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-21">2026年9月21日</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>发现不易察觉的故障。</h3><p>0.38.1 版恢复了商品目录的可靠同步。现在，即使服务器响应正常，健康检查也能发现刷新失败、超过三小时未更新的价格和停滞的任务调度器。</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo/commit/6309fe1">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-19">2026年9月19日</time><div><span class="note-tag">Fleetlight</span><h3>剩余额度一目了然，更新自动安装。</h3><p>Linux 版 Fleetlight 从已登录的会话中读取 Codex 和 Cursor 的剩余额度，几天后又加入了对 Claude 的支持。应用可以在发现工具和软件包有新版本时立即安装更新。重启始终由用户手动操作。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux">查看源代码 <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-11">2026年9月11日</time><div><span class="note-tag">Fleetlight</span><h3>用 Omarchy 自带的工具检查更新。</h3><p>macOS 版 Fleetlight 现在能运行 Omarchy 自带的更新检查和无人值守任务，还会定时刷新 Linux 桌面应用的状态，无需等待手动检查。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-macos/commit/14b8296">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-09-05">2026年9月5日</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>购物篮支持撤销，查找商品也更快。</h3><p>0.38.0 版支持撤销和重做最近 20 次购物篮编辑，可以按名称、品牌或条形码搜索篮中的商品，还能筛选出不在所选方案内的商品。</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo/commit/d64ef13">查看版本 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-09-04">2026年9月4日</time><div><span class="note-tag">Fleetlight</span><h3>Fleetlight 支持更多 Linux 环境。</h3><p>新增对 pacman 软件包的识别和 mise 原生更新支持。控制端会核实安装结果，并据此重新检查此前的更新提醒。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-macos/commit/e9b31b0">查看版本改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-09-04">2026年9月4日</time><div><span class="note-tag">桌面集成</span><h3>让 Mac 和 Wayland 桌面协同工作。</h3><p>最近的工作涵盖了 macOS 与 Hyprland 桌面之间的远程查看、键鼠共享和剪贴板传输。我还在改进重启后的连接恢复流程。</p></div></article>
+            <article class="note"><time datetime="2026-09-01">2026年9月1日</time><div><span class="note-tag">工作流程自动化</span><h3>让评审在中断后更容易恢复。</h3><p>当浏览器加载页面超时或需要恢复评审标签页时，现在能更可靠地接续工作，确保收集的证据、评审进度和最终交付内容一致。</p></div></article>
+            <article class="note"><time datetime="2026-08-31">2026年8月31日</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>小小的标签，让价格更易比较。</h3><p>Kalathi Timon 现在将整包价格与按统一计量单位折算的单价分开显示。多次确认零售商的变动并非临时现象后，目录检查也会随之调整。</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo/commit/9edf9fb">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-08-30">2026年8月30日</time><div><span class="note-tag">Plex Open</span><h3>更顺畅地回到媒体库。</h3><p>Android 版 Plex Open 会明确提示会话已过期，并在搜索结束后自动收起键盘。八月初，我还改进了离线字幕功能。</p><a class="text-link" href="https://github.com/spirosrap/plex-open-android">查看 Android 版本 <span aria-hidden="true">↗</span></a></div></article>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="systems" aria-labelledby="systems-title">
+      <div class="section-heading" data-reveal><div><p class="eyebrow">05 / 项目索引</p><h2 id="systems-title">更多项目</h2></div><p>这里还有一些用于学习语言、演奏音乐和监控系统的工具。</p></div>
+      <div class="project-index">
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-workflow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg></span><div class="index-title"><h3>智能体技能</h3><span>Codex · OpenClaw</span></div><p>九项可供编程智能体共用的技能，每项都附有工作流程和使用条件。</p><a class="text-link" href="https://github.com/spirosrap/agent-skills" aria-label="智能体技能源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-piano" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 13v4" /><path d="M14 13v4" /><path d="M18 13v4" /><path d="M2 13h20" /><path d="M22 11.5A3.5 3.5 0 0 0 18.5 8a3.52 3.52 0 0 1-3.173-2A7 7 0 0 0 2 9v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z" /><path d="M6 13v4" /></svg></span><div class="index-title"><h3>Fable Piano 曲库</h3><span>JavaScript · Web Audio</span></div><p>基于 kishida 的 Fable Piano 开发的物理建模钢琴，可重现 1,276 段音乐会现场演奏。<a href="https://agenticspiros.com/fable-piano/">打开应用</a>。</p><a class="text-link" href="https://github.com/spirosrap/fable-piano" aria-label="Fable Piano 曲库源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-audio-lines" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></svg></span><div class="index-title"><h3>CHIMERA 人声乐队</h3><span>Rust · WebAssembly · React</span></div><p>利用 Jameson Hodge 的开源语音引擎，用模拟的嘴演唱歌曲、演绎电影场景。<a href="https://agenticspiros.com/chimera-song-mouth/">打开应用</a>。</p><a class="text-link" href="https://github.com/spirosrap/chimera-song-mouth" aria-label="CHIMERA 人声乐队源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-watch" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 10v2.2l1.6 1" /><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05" /><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05" /><circle cx="12" cy="12" r="6" /></svg></span><div class="index-title"><h3>WatchBridge</h3><span>Kotlin · SwiftUI</span></div><p>通过 APNs 将 Android 通知发送到 Apple Watch，无需中转服务器。</p><a class="text-link" href="https://github.com/spirosrap/watchbridge" aria-label="WatchBridge 源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-chart-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="m19 9-5 5-4-4-3 3" /></svg></span><div class="index-title"><h3>Scale Journal</h3><span>Kotlin · Android</span></div><p>在 Android 手机上查看 Apple 健康和 Withings 体重秤的数据，由 Mac 上的轻量桥接程序在后台同步。</p><a class="text-link" href="https://github.com/spirosrap/withings-scale-tracker-android" aria-label="Scale Journal 源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-camera" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg></span><div class="index-title"><h3>Camera Sentinel</h3><span>Python · Raspberry Pi</span></div><p>摄像头监控工具，限制后台处理负载，并在供电记录中区分当前故障和历史事件。</p><a class="text-link" href="https://github.com/spirosrap/pi-camera-sentinel" aria-label="Camera Sentinel 源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" id="italian-coach" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-languages" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg></span><div class="index-title"><h3>Italian Coach</h3><span>Web · macOS · Android</span></div><p>以本地存储为主的语言练习工具，支持错题复习，也可通过自己的服务器同步。<a href="https://agenticspiros.com/italian-coach/">打开应用</a>。</p><a class="text-link" href="https://github.com/spirosrap/italian-coach" aria-label="Italian Coach 源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-clipboard-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span><div class="index-title"><h3>评审工具</h3><span>浏览器扩展</span></div><p>浏览器工具和配套应用，方便跟踪评审进度、核查细节并恢复中断的工作。</p><a class="text-link" href="https://github.com/spirosrap/udacity-mentor-dashboard-extension" aria-label="公开评审工具源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-scan-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 12h10" /></svg></span><div class="index-title"><h3>Screenshot Bridge</h3><span>Swift · macOS</span></div><p>一款菜单栏工具，只需几步就能将截图用于编程工作。</p><a class="text-link" href="https://github.com/spirosrap/CodexScreenshotBridge" aria-label="Screenshot Bridge 源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" id="kalathi" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-shopping-basket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m15 11-1 9" /><path d="m19 11-4-7" /><path d="M2 11h20" /><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /><path d="M4.5 15.5h15" /><path d="m5 11 4-7" /><path d="m9 11 1 9" /></svg></span><div class="index-title"><h3>Καλάθι Τιμών</h3><span>React · Vite · PHP · 已下线</span></div><p>一款比较同一张购物清单在希腊各家超市总价的工具。PosoKanei 表示其数据不得通过第三方应用再次分发，因此我于 2026 年 12 月撤下了价格目录。<a href="https://kalathitimon.com/">阅读公告</a>。</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo" aria-label="Καλάθι Τιμών 源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-chart-candlestick" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5v4" /><rect width="4" height="6" x="7" y="9" rx="1" /><path d="M9 15v2" /><path d="M17 3v2" /><rect width="4" height="8" x="15" y="5" rx="1" /><path d="M17 13v3" /><path d="M3 3v16a2 2 0 0 0 2 2h16" /></svg></span><div class="index-title"><h3>Markets Lab</h3><span>Rust · 早期项目</span></div><p>早期专注金融交易时开发的研究和交易执行工具，作为工程实践记录保留至今。</p><a class="text-link" href="https://github.com/spirosrap/coinbase-perps-lab" aria-label="早期项目 Markets Lab 源代码">源代码 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-square-terminal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m7 11 2-2-2-2" /><path d="M11 13h4" /><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></svg></span><div class="index-title"><h3>其他项目</h3><span>100 多个代码仓库</span></div><p>从 2012 年起开发的命令行工具、脚本、仪表板和实验项目，都在 GitHub 上。</p><a class="text-link" href="https://github.com/spirosrap?tab=repositories" aria-label="GitHub 上的所有代码仓库">浏览 GitHub <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+    <section class="section section-alt about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div data-reveal>
+          <p class="eyebrow">06 / 关于我</p><h2 id="about-title">我为什么开发软件</h2>
+          <dl class="profile">
+            <div><dt>所在地</dt><dd>希腊塞萨洛尼基</dd></div>
+            <div><dt>职业</dt><dd>独立软件与系统工程师</dd></div>
+            <div><dt>其他工作</dt><dd>自 2015 年起担任 Udacity 技术评审员和导师</dd></div>
+            <div><dt>教育背景</dt><dd>塞萨洛尼基亚里士多德大学</dd></div>
+            <div><dt>开源项目</dt><dd><a class="text-link" href="https://github.com/spirosrap">github.com/spirosrap</a>，始于 2012 年</dd></div>
+          </dl>
+        </div>
+        <div class="about-copy" data-reveal>
+          <p class="about-lede">有两个项目源于我常问自己的问题：今天是什么让我的投资组合涨了或跌了？哪台电脑需要我处理一下？</p>
+          <p>Folio 让我看清每只持股对当天盈亏的贡献。定时任务失败时，Fleetlight 会标出最有助于排查问题的那一行日志。从 2015 年开始，我一直在 Udacity 评审代码、指导开发者。这段经历让我懂得，有用的解释要回答两个问题：发生了什么？接下来我能做什么？</p>
+          <div class="principles">
+            <div><h3>让变化清晰可见</h3><p>说明哪里变了、何时发生变化，以及是否需要处理。</p></div>
+            <div><h3>为故障做好准备</h3><p>解释哪里出了问题，并提供恢复办法。</p></div>
+            <div><h3>让维护更简单</h3><p>在能解决问题的方案中，选择最简单、也便于其他开发者维护的那一个。</p></div>
+            <div><h3>让 AI 的判断经得起复核</h3><p>说明模型使用了哪些信息，哪些地方还需要人工核查。</p></div>
+          </div>
+          <div class="toolbox">
+            <div><h3>编程语言</h3><ul class="stack"><li>Python</li><li>JavaScript</li><li>Swift</li><li>Kotlin</li><li>Java</li><li>Rust</li><li>PHP</li><li>Shell</li></ul></div>
+            <div><h3>平台</h3><ul class="stack"><li>Web</li><li>macOS</li><li>iOS</li><li>Android</li><li>Linux</li><li>Raspberry Pi</li></ul></div>
+            <div><h3>工具</h3><ul class="stack"><li>React</li><li>Vite</li><li>GTK4</li><li>SwiftUI</li><li>Docker</li><li>SQLite</li><li>GitHub Actions</li><li>SSH</li><li>systemd</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card" data-reveal>
+          <div class="contact-grid">
+            <div>
+              <p class="eyebrow">联系我</p>
+              <h2 id="contact-title">聊聊你的项目</h2>
+              <p class="contact-intro">你想开发或改进什么？简单说说谁会用它、目前遇到的困难，以及你希望达到的效果就好。</p>
+              <div class="direct-contact">
+                <div>
+                  <a href="tel:+19898637973" aria-describedby="contact-phone-note"><svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>电话：+1 989 863 7973</a>
+                  <p class="contact-note" id="contact-phone-note">我的 AI 助手会接听电话，记下你的留言并立即转给我。</p>
+                </div>
+                <a href="mailto:hello@agenticspiros.com"><svg aria-hidden="true" class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>邮箱：hello@agenticspiros.com</a>
+              </div>
+            </div>
+            <div class="contact-links"><a class="button button-primary" href="https://x.com/srdevb">在 X 上联系我 <span class="arrow" aria-hidden="true">↗</span></a><a class="button button-outline" href="https://github.com/spirosrap">GitHub <span class="arrow" aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 斯皮罗斯·拉普蒂斯</span>
+      <span>更新于 2026 年 12 月 14 日 · v20.4.0</span>
+      <div class="direct-contact">
+        <div>
+          <a href="tel:+19898637973" aria-describedby="footer-phone-note">电话：+1 989 863 7973</a>
+          <p class="contact-note" id="footer-phone-note">我的 AI 助手会接听电话，记下你的留言并立即转给我。</p>
+        </div>
+        <a href="mailto:hello@agenticspiros.com">邮箱：hello@agenticspiros.com</a>
+      </div>
+      <a href="https://github.com/spirosrap/agenticspiros.com">网站源代码 <span aria-hidden="true">↗</span></a>
+      <a class="back-top" href="#top" aria-label="返回顶部" title="返回顶部"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

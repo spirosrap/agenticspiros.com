@@ -22,10 +22,12 @@ PORTFOLIO_PAGES = {
     "index.html": ("en", ""),
     "el/index.html": ("el", "el/"),
     "it/index.html": ("it", "it/"),
-    "ja/index.html": ("ja", "ja/"),
-    "ko/index.html": ("ko", "ko/"),
     "de/index.html": ("de", "de/"),
     "fr/index.html": ("fr", "fr/"),
+    "es/index.html": ("es", "es/"),
+    "ja/index.html": ("ja", "ja/"),
+    "ko/index.html": ("ko", "ko/"),
+    "zh/index.html": ("zh", "zh/"),
 }
 PROJECT_PAGES = {
     f"{route}{slug}/index.html": (language, f"{route}{slug}/")

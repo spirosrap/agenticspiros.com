@@ -68,7 +68,7 @@ class SearchTests(unittest.TestCase):
         root = ElementTree.fromstring(self.files["sitemap.xml"])
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         self.assertEqual(root.tag, ns + "urlset")
-        self.assertEqual(len(self.pages), 28)
+        self.assertEqual(len(self.pages), 36)
         self.assertCountEqual([entry.findtext(ns + "loc") for entry in root], self.pages)
         image = "{http://www.google.com/schemas/sitemap-image/1.1}"
         for entry in root:

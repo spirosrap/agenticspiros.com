@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="build-version" content="20.4.0" />
+  <meta name="description" content="Trabaja con Spiros Raptis, ingeniero de software en Salónica, para crear aplicaciones web, de escritorio y móviles, automatizar procesos e integrar IA." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta name="theme-color" content="#042626" />
+  <link rel="canonical" href="https://agenticspiros.com/es/" />
+  <link rel="alternate" hreflang="en" href="https://agenticspiros.com/" />
+  <link rel="alternate" hreflang="el" href="https://agenticspiros.com/el/" />
+  <link rel="alternate" hreflang="it" href="https://agenticspiros.com/it/" />
+  <link rel="alternate" hreflang="de" href="https://agenticspiros.com/de/" />
+  <link rel="alternate" hreflang="fr" href="https://agenticspiros.com/fr/" />
+  <link rel="alternate" hreflang="es" href="https://agenticspiros.com/es/" />
+  <link rel="alternate" hreflang="ja" href="https://agenticspiros.com/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://agenticspiros.com/ko/" />
+  <link rel="alternate" hreflang="zh" href="https://agenticspiros.com/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://agenticspiros.com/" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="el_GR" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Spiros Raptis · Ingeniero de software freelance en Salónica" />
+  <meta property="og:description" content="Trabaja directamente con Spiros Raptis en tu próxima aplicación, desde el primer prototipo hasta los sistemas que la mantienen en marcha." />
+  <meta property="og:url" content="https://agenticspiros.com/es/" />
+  <meta property="og:image" content="https://agenticspiros.com/assets/site-v19-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Spiros Raptis · Ilustración de la Torre Blanca de Salónica" />
+  <meta property="og:site_name" content="Spiros Raptis" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Spiros Raptis · Ingeniero de software freelance en Salónica</title>
+  <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
+  <template id="dusk">
+    <picture aria-hidden="true">
+      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
+      <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
+      <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
+    </picture>
+  </template>
+  <template id="day">
+    <picture aria-hidden="true">
+      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-mobile-v2011-480.avif 480w, ../assets/thessaloniki-mobile-v2011-768.avif 768w" sizes="100vw" />
+      <source media="(max-width: 760px)" srcset="../assets/thessaloniki-v18-mobile.webp" />
+      <source type="image/avif" srcset="../assets/thessaloniki-v2011-1120.avif 1120w, ../assets/thessaloniki-v2011-1560.avif 1560w, ../assets/thessaloniki-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
+      <img src="../assets/thessaloniki-v18-2061.webp" width="2061" height="763" alt="" fetchpriority="high" />
+    </picture>
+  </template>
+  <script>
+    document.documentElement.classList.add("enhancing");
+    document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("enhancing"));
+    let theme = "dusk";
+    try { if (localStorage.getItem("portfolio-theme") === "day") theme = "day"; } catch {}
+    document.documentElement.dataset.theme = theme;
+
+    // Preload just the chosen illustration, using the same candidates as the picture.
+    const scene = document.getElementById(theme).content;
+    const mobile = matchMedia("(max-width: 760px)").matches;
+    const art = scene.querySelector(mobile ? "source[type][media]" : "source[type]:not([media])");
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "image";
+    preload.type = art.type;
+    preload.fetchPriority = "high";
+    preload.imageSrcset = art.srcset;
+    preload.imageSizes = art.sizes;
+    document.head.append(preload);
+  </script>
+  <link rel="stylesheet" href="../assets/site-v204.css" />
+  <script src="../assets/site-v201.js" defer fetchpriority="high"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://agenticspiros.com/es/#profile",
+  "url": "https://agenticspiros.com/es/",
+  "name": "Spiros Raptis · Ingeniero de software freelance en Salónica",
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://agenticspiros.com/#website",
+    "url": "https://agenticspiros.com/",
+    "name": "Spiros Raptis"
+  },
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Spiros Raptis",
+    "url": "https://agenticspiros.com/",
+    "jobTitle": "Ingeniero de software y sistemas independiente",
+    "telephone": "+19898637973",
+    "email": "hello@agenticspiros.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Salónica",
+      "addressCountry": "GR"
+    },
+    "sameAs": [
+      "https://github.com/spirosrap",
+      "https://x.com/srdevb"
+    ],
+    "knowsAbout": [
+      "Ingeniería de software",
+      "Aplicaciones web",
+      "macOS",
+      "iOS",
+      "Android",
+      "Linux",
+      "Automatización de procesos",
+      "Flujos de trabajo asistidos por IA"
+    ],
+    "@id": "https://agenticspiros.com/#spiros-raptis",
+    "description": "Trabaja con Spiros Raptis, ingeniero de software en Salónica, para crear aplicaciones web, de escritorio y móviles, automatizar procesos e integrar IA.",
+    "makesOffer": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Aplicaciones web"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Aplicaciones de escritorio y móviles"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sistemas y automatización"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Herramientas de IA para equipos"}}
+    ]
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Spiros Raptis, inicio"><svg class="harbor-mark" width="37" height="37" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#ff955b" d="M3 20a17 17 0 0 1 34 0H3Z"/><path fill="none" stroke="#ff955b" stroke-width="3.2" stroke-linecap="round" d="M2 25h36M7 30.5h26M14 36h12"/></svg><span class="wordmark-name">Spiros Raptis</span></a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <button class="nav-toggle" type="button" aria-label="Navegación principal" aria-controls="navigation" aria-expanded="false" hidden><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+        <div class="nav-links" id="navigation">
+          <a href="#work">Proyectos</a>
+          <a href="#services">Servicios</a>
+          <a href="#process">Proceso</a>
+          <a href="#updates">Novedades</a>
+          <a href="#about">Sobre mí</a>
+          <a href="#contact" class="mobile-contact">Hablemos</a>
+        </div>
+        <button class="theme-toggle" hidden type="button" data-day="Cambiar al modo día" data-dusk="Cambiar al modo atardecer" aria-label="Cambiar al modo día">
+          <svg class="lucide lucide-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg><svg class="lucide lucide-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+        </button>
+        <details class="language-menu">
+          <summary aria-label="Idioma (español)"><img class="language-flag" src="../assets/flag-es-v1.png" width="18" height="12" alt="" /><span class="language-code">ES</span></summary>
+          <ul>
+            <li><a href="../" hreflang="en" lang="en"><img loading="lazy" class="language-flag" src="../assets/flag-gb-v1.png" width="18" height="12" alt="" />English</a></li>
+            <li><a href="../el/" hreflang="el" lang="el"><img loading="lazy" class="language-flag" src="../assets/flag-gr-v1.png" width="18" height="12" alt="" />Ελληνικά</a></li>
+            <li><a href="../it/" hreflang="it" lang="it"><img loading="lazy" class="language-flag" src="../assets/flag-it-v1.png" width="18" height="12" alt="" />Italiano</a></li>
+            <li><a href="../de/" hreflang="de" lang="de"><img loading="lazy" class="language-flag" src="../assets/flag-de-v1.png" width="18" height="12" alt="" />Deutsch</a></li>
+            <li><a href="../fr/" hreflang="fr" lang="fr"><img loading="lazy" class="language-flag" src="../assets/flag-fr-v1.png" width="18" height="12" alt="" />Français</a></li>
+            <li><a href="./" hreflang="es" lang="es" aria-current="page"><img loading="lazy" class="language-flag" src="../assets/flag-es-v1.png" width="18" height="12" alt="" />Español</a></li>
+            <li><a href="../ja/" hreflang="ja" lang="ja"><img loading="lazy" class="language-flag" src="../assets/flag-jp-v1.png" width="18" height="12" alt="" />日本語</a></li>
+            <li><a href="../ko/" hreflang="ko" lang="ko"><img loading="lazy" class="language-flag" src="../assets/flag-kr-v1.png" width="18" height="12" alt="" />한국어</a></li>
+            <li><a href="../zh/" hreflang="zh" lang="zh"><img loading="lazy" class="language-flag" src="../assets/flag-cn-v1.png" width="18" height="12" alt="" />中文</a></li>
+          </ul>
+        </details>
+        <a class="nav-contact" href="#contact">Hablemos <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-scene">
+        <script>document.currentScript.before(scene.cloneNode(true));</script>
+        <noscript>
+          <picture aria-hidden="true">
+            <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
+            <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
+            <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
+            <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
+          </picture>
+        </noscript>
+        <div class="wrap">
+          <div class="hero-copy">
+            <div class="hero-meta">
+              <p class="status"><i aria-hidden="true"></i>Disponible para nuevos proyectos</p>
+            </div>
+            <h1 id="hero-title">Spiros Raptis<span aria-hidden="true">.</span></h1>
+            <p class="hero-role">Ingeniero de software y sistemas</p>
+            <p class="hero-description">Desarrollo aplicaciones a medida y automatizo tareas repetitivas. Trabajarás directamente conmigo desde el primer prototipo hasta el soporte tras el lanzamiento.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#work">Ver mis proyectos <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+              <a class="button button-outline" href="https://github.com/spirosrap"><svg aria-hidden="true" fill="currentColor" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a>
+            </div>
+            <a class="hero-note" href="https://chatgpt.com/b/spiros-raptis"><svg aria-hidden="true" class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg> Pregunta por mis servicios en ChatGPT <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+          </div>
+          <span class="local-time"><svg aria-hidden="true" class="lucide lucide-map-pin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Salónica<time></time></span>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="work-heading">
+        <h2 id="work-title">Proyectos destacados</h2>
+        <a class="text-link" href="#systems">Todos los proyectos <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+      </div>
+      <div class="projects">
+        <article class="project project-folio" id="folio" aria-labelledby="folio-title">
+          <a class="preview" href="#folio" aria-label="Folio · Detalles del proyecto">
+            <span class="preview-label">
+              <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#12161c"/><path d="M22 86 46 62l18 14 42-42" fill="none" stroke="#3987e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="34" r="9" fill="#f0efec"/></svg>
+              <span><strong>Folio</strong><span class="preview-type">Panel de inversiones</span></span>
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </span>
+            <picture class="preview-image">
+              <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <img src="../assets/folio-mac-v170-800.webp" width="800" height="545" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+            </picture>
+          </a>
+          <div class="case-study">
+            <div class="project-top"><div><p class="eyebrow">Panel financiero en tu propio servidor</p><h3 id="folio-title">Folio</h3></div><div class="versions"><span>v17.0</span><span>Web</span><span>macOS</span><span>MIT</span></div></div>
+            <div class="project-grid">
+              <figure class="project-media">
+                <a class="frame frame-dark" href="https://github.com/spirosrap/folio-macos" aria-label="Código de Folio para Mac en GitHub">
+                  <picture>
+                    <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w, ../assets/folio-mac-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/folio-mac-v170-1440.webp" srcset="../assets/folio-mac-v170-800.webp 800w, ../assets/folio-mac-v170-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="981" loading="lazy" decoding="async" alt="Folio para Mac en su propia ventana, con el valor de la cartera y su variación diaria, un gráfico intradía en tiempo real con el periodo previo a la apertura sombreado y el desglose de la variación por posición" />
+                  </picture>
+                </a>
+                <figcaption><span>Folio para Mac / Resumen de una cartera ficticia</span><span>macOS</span></figcaption>
+              </figure>
+              <div class="project-copy">
+                <p class="project-tagline">Descubre qué acciones explican las ganancias y pérdidas de hoy.</p>
+                <p class="project-description">Un panel para gestionar tu cartera de acciones en tu propio servidor. Registras las compras y ventas, y Folio muestra las cotizaciones en directo, desglosa las variaciones y te enseña a invertir con tus propias cifras. Claude puede analizar tu próxima compra e indicar qué datos le faltan. Funciona en el navegador con un pequeño servidor o como app independiente en el Mac.</p>
+                <dl class="facts"><div><dt>13 páginas</dt><dd>del resumen en directo a las expectativas que refleja cada precio</dd></div><div><dt>40 lecciones</dt><dd>con ejemplos basados en tus propias inversiones</dd></div><div><dt>2 archivos</dt><dd>uno de Python y una página HTML, sin dependencias externas</dd></div></dl>
+                <ul class="stack" aria-label="Tecnología"><li>Python</li><li>JavaScript</li><li>SVG</li><li>Swift</li><li>Claude Code</li><li>systemd</li></ul>
+                <div class="project-links"><a href="https://github.com/spirosrap/folio">Código <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio#readme">Cómo funciona <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio-macos">App para Mac <span aria-hidden="true">↗</span></a></div>
+                <details class="release"><summary>Novedad: Folio como aplicación para Mac</summary><div class="release-body"><p>Folio para Mac abre el mismo panel en su propia ventana. Lleva el servidor integrado, así que no hay que iniciarlo a mano ni dejar abierta una pestaña. Las alertas de precios llegan como notificaciones del Mac y los menús se generan a partir de las páginas de Folio. También puedes conectarlo a otro equipo y consultar la misma cartera en ambos. La compilación se detiene si algún archivo de la app no coincide con el original.</p><p>La versión 17 añadió la página Worth. Elige la rentabilidad anual que buscas y verás cuánto tendría que ganar cada empresa para justificar el precio de sus acciones. El registro de operaciones se guarda en un archivo JSON en tu equipo. Folio no se conecta a ningún bróker: las posiciones solo cambian cuando registras una operación.</p></div></details>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="project project-fleet" id="fleetlight" aria-labelledby="fleetlight-title">
+          <a class="preview" href="#fleetlight" aria-label="Fleetlight · Detalles del proyecto">
+            <span class="preview-label">
+              <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="15 15 78 78"><defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22344A"/><stop offset="1" stop-color="#121B27"/></linearGradient></defs><rect x="0" y="0" width="108" height="108" fill="url(#deep)"/><g fill="none" stroke-width="8" stroke-linecap="round"><path d="M58.74,28.44A26,26 0 0 1 73.77,37.11" stroke="#6CD5B0"/><path d="M78.51,45.32A26,26 0 0 1 78.51,62.68" stroke="#6CD5B0"/><path d="M73.77,70.89A26,26 0 0 1 58.74,79.56" stroke="#F6C76E"/><path d="M49.26,79.56A26,26 0 0 1 34.23,70.89" stroke="#6CD5B0"/><path d="M29.49,62.68A26,26 0 0 1 29.49,45.32" stroke="#8CA9E8"/><path d="M34.23,37.11A26,26 0 0 1 49.26,28.44" stroke="#6CD5B0"/></g><circle cx="54" cy="54" r="13" fill="#6CD5B0" fill-opacity="0.22"/><circle cx="54" cy="54" r="7.5" fill="#EAFFF6"/></svg>
+              <span><strong>Fleetlight</strong><span class="preview-type">Supervisión de equipos</span></span>
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </span>
+            <picture class="preview-image">
+              <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <img src="../assets/fleetlight-linux-jobs-v0150-800.webp" width="800" height="711" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+            </picture>
+          </a>
+          <div class="case-study">
+            <div class="project-top"><div><p class="eyebrow">Aplicaciones nativas de administración de sistemas</p><h3 id="fleetlight-title">Fleetlight</h3></div><div class="versions"><span>macOS</span><span>Linux 0.16.6</span><span>Android</span><span>iPhone</span></div></div>
+            <div class="project-grid">
+              <figure class="project-media">
+                <a class="frame frame-dark" href="https://github.com/spirosrap/fleetlight-linux" aria-label="Código de Fleetlight para Linux en GitHub">
+                  <picture>
+                    <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w, ../assets/fleetlight-linux-jobs-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/fleetlight-linux-jobs-v0150-1440.webp" srcset="../assets/fleetlight-linux-jobs-v0150-800.webp 800w, ../assets/fleetlight-linux-jobs-v0150-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="1280" loading="lazy" decoding="async" alt="Tareas programadas en Fleetlight para Linux: 18 tareas en cuatro equipos. Se ven la última ejecución de la tarea fallida y la línea que explica el fallo, dos tareas en curso y, por equipo, el horario, la próxima ejecución y el último resultado de cada tarea" />
+                  </picture>
+                </a>
+                <figcaption><span>Fleetlight para Linux / Tareas programadas con datos ficticios</span><span>GTK4</span></figcaption>
+              </figure>
+              <div class="project-copy">
+                <p class="project-tagline">Identifica la tarea que falló y la línea del registro que explica la causa.</p>
+                <p class="project-description">Aplicaciones nativas para supervisar y mantener equipos Mac y Linux: una app en la barra de menús de macOS, otra de escritorio en GTK4 para Linux y dos de consulta para Android y iPhone. Reúnen el estado de los equipos, el historial de incidencias, las versiones instaladas, las tareas programadas y las actualizaciones verificadas.</p>
+                <dl class="facts"><div><dt>4 versiones</dt><dd>nativas para macOS, Linux, Android y iPhone</dd></div><div><dt>Solo SSH</dt><dd>aprovecha los accesos que ya tienes</dd></div><div><dt>Verificación</dt><dd>se comprueba el resultado de cada actualización</dd></div></dl>
+                <ul class="stack" aria-label="Tecnología"><li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Python</li><li>GTK4 / libadwaita</li><li>SSH</li></ul>
+                <div class="project-links"><a href="https://github.com/spirosrap/fleetlight-macos">Código para macOS <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-linux">Código para Linux <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-android">Código para Android <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-ios">Código para iPhone <span aria-hidden="true">↗</span></a></div>
+                <details class="release"><summary>Linux 0.16.6: menos falsas alarmas en el móvil</summary><div class="release-body"><p>El cierre inesperado de una aplicación de Mac ayer podía generar una alerta en el móvil hoy. Fleetlight para Linux 0.16.6 conserva el informe en Estabilidad y Eventos sin marcar el equipo como pendiente de revisión.</p><p>Fleetlight para iPhone 1.0 es una app nativa en SwiftUI. Incluye una vista general, una ficha por equipo, tareas programadas, actualizaciones, eventos, avisos de nuevos problemas y un widget para la pantalla de inicio. Consulta los mismos datos que la app de Android, sin permisos para modificarlos.</p><p>La versión 0.16 para Linux muestra la cuota de Google AI junto a las de Codex, Claude y Cursor. Para actualizar Claude Code consulta su canal oficial de versiones, ya que la etiqueta de npm puede tardar días en actualizarse. La versión 0.15.0 incorporó la página de tareas programadas que se ve aquí, con los temporizadores y agentes de cada equipo y un aviso si falla una tarea.</p></div></details>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="project project-plex" id="plex" aria-labelledby="plex-title">
+          <a class="preview" href="#plex" aria-label="Plex Open · Detalles del proyecto">
+            <span class="preview-label">
+              <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><rect width="108" height="108" fill="#151515"/><g fill="none" stroke="#F4F0E8" stroke-linecap="round" stroke-width="7"><path d="M33 28a31 31 0 1 0 .1 0"/><path d="M27 54h20"/></g><path fill="#E5A00D" d="M48 22h16l25 32-25 32H48l25-32z"/><path fill="#F4F0E8" d="M25 78h26c2 0 4 2 4 4s-2 4-4 4H25c-2 0-4-2-4-4s2-4 4-4z"/></svg>
+              <span><strong>Plex Open</strong><span class="preview-type">Reproductor sin conexión</span></span>
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+            </span>
+            <picture class="preview-image">
+              <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
+              <img src="../assets/plex-open-web-library-v2010-800.webp" width="800" height="441" loading="lazy" fetchpriority="low" decoding="async" alt="" />
+            </picture>
+          </a>
+          <div class="case-study">
+            <div class="project-top"><div><p class="eyebrow">Biblioteca multimedia autoalojada</p><h3 id="plex-title">Plex Open</h3></div><div class="versions"><span>Android 0.23.0</span><span>Web 0.26.2</span></div></div>
+            <div class="project-grid">
+              <figure class="project-media">
+                <a class="frame" href="../assets/plex-open-web-library-v2010-1440.webp" target="_blank" rel="noopener">
+                  <picture>
+                    <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w, ../assets/plex-open-web-library-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
+                    <img src="../assets/plex-open-web-library-v2010-1440.webp" srcset="../assets/plex-open-web-library-v2010-800.webp 800w, ../assets/plex-open-web-library-v2010-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="794" loading="lazy" decoding="async" alt="Plex Open Web con cuatro películas para seguir viendo sobre una cuadrícula de carteles de películas ficticias" />
+                  </picture>
+                </a>
+                <div class="plex-mobile">
+                  <a class="frame" href="../assets/plex-open-web-signin-v2010-780.webp" target="_blank" rel="noopener">
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-web-signin-v2011-360.avif" />
+                      <img src="../assets/plex-open-web-signin-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Pantalla de inicio de sesión de Plex Open Web con un cine al aire libre al atardecer" />
+                    </picture>
+                  </a>
+                  <a class="frame" href="../assets/plex-open-web-phone-v2010-780.webp" target="_blank" rel="noopener">
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-web-phone-v2011-360.avif" />
+                      <img src="../assets/plex-open-web-phone-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Biblioteca web en el móvil con una fila para seguir viendo y botones de reproducción en los carteles" />
+                    </picture>
+                  </a>
+                  <a class="frame" href="../assets/plex-open-android-episodes-v2010-1080.webp" target="_blank" rel="noopener">
+                    <picture>
+                      <source type="image/avif" srcset="../assets/plex-open-android-episodes-v2011-360.avif" />
+                      <img src="../assets/plex-open-android-episodes-v2010-360.webp" width="360" height="808" loading="lazy" decoding="async" alt="Plex Open para Android con la primera temporada de Civilisation, imágenes panorámicas de los episodios y botones de reproducción" />
+                    </picture>
+                  </a>
+                </div>
+                <figcaption>Web: biblioteca de ejemplo, inicio de sesión y vista móvil. A la derecha, la guía de episodios de Android.</figcaption>
+              </figure>
+              <div class="project-copy">
+                <p class="project-tagline">Retoma la película donde la dejaste, incluso sin conexión.</p>
+                <p class="project-description">Una biblioteca multimedia para la web y Android que alojas en tu servidor. Elige una película por su cartel, sigue viendo un episodio en otra pantalla o guarda un vídeo con su portada y subtítulos para verlo sin conexión.</p>
+                <dl class="facts"><div><dt>Sin conexión</dt><dd>vídeo, portada y subtítulos en una sola descarga</dd></div><div><dt>Continuar</dt><dd>la posición se sincroniza entre dispositivos</dd></div><div><dt>Segundo plano</dt><dd>imagen en imagen y reproducción con la pantalla bloqueada</dd></div></dl>
+                <ul class="stack" aria-label="Tecnología"><li>Java</li><li>Media3</li><li>Python</li><li>JavaScript</li><li>HLS</li></ul>
+                <div class="project-links"><a href="https://github.com/spirosrap/plex-open-android">Código para Android <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-web">Código web <span aria-hidden="true">↗</span></a></div>
+                <details class="release"><summary>Una nueva forma de explorar la biblioteca en la web y Android</summary><div class="release-body"><p>La fila opcional «Seguir viendo» indica cuánto tiempo queda. Toca el cartel para ver los detalles o el botón de reproducción para ir directamente a la película.</p><p>En Android, Buscar y Descargas están siempre en la barra superior. Las imágenes de los episodios te ayudan a reconocer cada escena. En la web, los controles del reproductor dejan más espacio al vídeo.</p></div></details>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <dialog class="project-dialog">
+        <form method="dialog">
+          <span class="dialog-label">Proyectos destacados</span>
+          <button type="button" data-step="-1" title="Proyecto anterior" aria-label="Proyecto anterior"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button>
+          <span class="dialog-position" aria-live="polite"></span>
+          <button type="button" data-step="1" title="Proyecto siguiente" aria-label="Proyecto siguiente"><svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+          <button autofocus aria-label="Cerrar" title="Cerrar" type="submit"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+        </form>
+      </dialog>
+    </section>
+    <div class="proof">
+      <dl class="wrap proof-grid">
+        <div><dt>Desde 2012</dt><dd>Publico software de código abierto en GitHub</dd></div>
+        <div><dt>100+</dt><dd>Repositorios públicos, desde pequeñas herramientas hasta aplicaciones completas</dd></div>
+        <div><dt>5 plataformas</dt><dd>Web, macOS, iOS, Android y Linux</dd></div>
+        <div><dt>Desde 2015</dt><dd>Reviso código y oriento a desarrolladores en Udacity</dd></div>
+      </dl>
+    </div>
+    <section class="section wrap" id="services" aria-labelledby="services-title">
+      <div class="section-heading" data-reveal><div><p class="eyebrow">02 / Servicios</p><h2 id="services-title">Qué puedo desarrollar para ti</h2></div><p>Algunos proyectos nacen de una idea para una aplicación. Otros, de una tarea que tu equipo está cansado de hacer a mano.</p></div>
+      <div class="services">
+        <details class="service" name="services" open>
+          <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg><h3>Aplicaciones web</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <p>Desarrollo paneles y aplicaciones web que muestran de dónde vienen los datos y cuándo se actualizaron por última vez.</p>
+          <ul><li>Interfaces con React y JavaScript</li><li>Actualización programada de datos con detección de resultados incompletos o desfasados</li><li>Pruebas automáticas de rendimiento antes de cada lanzamiento</li></ul>
+          <a class="text-link" href="#folio">Ver Folio <span aria-hidden="true">→</span></a>
+        </details>
+        <details class="service" name="services">
+          <summary><svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></svg><h3>Aplicaciones de escritorio y móviles</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <p>Diseño aplicaciones nativas que se adaptan al uso de cada dispositivo, también para las tareas que necesitas completar sin conexión.</p>
+          <ul><li>Aplicaciones para Mac y iPhone en Swift</li><li>Aplicaciones para Android en Kotlin y Java</li><li>Aplicaciones de escritorio para Linux con GTK4 y libadwaita</li></ul>
+          <a class="text-link" href="#fleetlight">Ver Fleetlight <span aria-hidden="true">→</span></a>
+        </details>
+        <details class="service" name="services">
+          <summary><svg aria-hidden="true" class="lucide lucide-server-cog" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m10.852 14.772-.383.923" /><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" /><path d="m13.148 9.228.383-.923" /><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" /><path d="m14.772 10.852.923-.383" /><path d="m14.772 13.148.923.383" /><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /><path d="M6 18h.01" /><path d="M6 6h.01" /><path d="m9.228 10.852-.923-.383" /><path d="m9.228 13.148-.923.383" /></svg><h3>Sistemas y automatización</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <p>Automatizo las comprobaciones y actualizaciones habituales para que tu equipo sepa qué se ejecutó, qué falló y dónde investigar.</p>
+          <ul><li>Supervisión y actualizaciones verificadas por SSH</li><li>Extensiones de navegador para reducir los pasos repetitivos</li><li>Compilación y despliegue automáticos con un plan de recuperación</li></ul>
+          <a class="text-link" href="#systems">Ver todos los proyectos <span aria-hidden="true">→</span></a>
+        </details>
+        <details class="service" name="services">
+          <summary><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg><h3>Herramientas de IA para equipos</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <p>Creo herramientas de IA para tareas concretas. Acordamos qué puede hacer el programa por su cuenta y qué requiere tu aprobación.</p>
+          <ul><li>Integraciones con asistentes de programación</li><li>Pruebas con ejemplos reales de tu trabajo</li><li>Revisión humana antes de las acciones de mayor impacto</li></ul>
+          <a class="text-link" href="#folio-claude">Cómo usa Folio a Claude <span aria-hidden="true">→</span></a>
+        </details>
+      </div>
+    </section>
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / Proceso</p><h2 id="process-title">Cómo trabajaremos juntos</h2></div><p>Antes de empezar acordamos un resultado concreto. Podrás probar el software durante el desarrollo y ver qué cambia en cada versión.</p></div>
+        <ol class="steps">
+          <li class="step" data-reveal><h3>Definir el problema</h3><p>Enséñame cómo trabajas ahora. Identificaremos el cuello de botella y decidiremos cómo comprobar si lo hemos resuelto.</p></li>
+          <li class="step" data-reveal><h3>Crear una primera versión</h3><p>Empiezo por una función útil que puedas probar. Tus comentarios guían el siguiente paso.</p></li>
+          <li class="step" data-reveal><h3>Probar y publicar</h3><p>Hago pruebas en los dispositivos y sistemas que utilizas. Después compruebo la versión publicada y documento los cambios.</p></li>
+          <li class="step" data-reveal><h3>Mantenerlo en marcha</h3><p>Configuro la supervisión y una forma de revertir los cambios. Acordamos qué actualizaciones y soporte necesitarás tras el lanzamiento.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section section-alt" id="updates" aria-labelledby="updates-title">
+      <div class="wrap notes-layout">
+        <div class="notes-intro" data-reveal><p class="eyebrow">04 / Trabajo reciente</p><h2 id="updates-title">Novedades</h2><p>Las últimas versiones, los problemas que encontré y cómo los resolví en el código.</p></div>
+        <div class="notes-list">
+          <article class="note"><time datetime="2026-12-13">13 dic 2026</time><div><span class="note-tag">CHIMERA</span><h3>Ajusta la mezcla antes de descargar la música.</h3><p>Antes se descargaban las siete voces del primer tema sin que pulsaras nada. Ahora puedes ajustar la mezcla primero. Las grabaciones se cargan al reproducir o exportar la canción, y la descarga inicial pasa de 27 MB a 904 KB.</p><a class="text-link" href="https://agenticspiros.com/chimera-song-mouth/">Abrir la aplicación <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-13">13 dic 2026</time><div><span class="note-tag">Italian Coach</span><h3>La misma ilustración con un 90 % menos de datos.</h3><p>La ilustración por sí sola ocupaba 2,33 MB. Ahora las pantallas de práctica e inicio de sesión comparten un archivo WebP de 242 KB con la resolución original. Probé ambas sin conexión en los diseños para móvil y escritorio.</p><a class="text-link" href="https://agenticspiros.com/italian-coach/">Abrir la aplicación <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-13">13 dic 2026</time><div><span class="note-tag">Este sitio</span><h3>La página siguiente carga antes, incluso tras una pausa.</h3><p>Trasladé el sitio a un nuevo VPS y activé HTTP/2 y Brotli. Al mantener abierta la conexión más tiempo, la espera mediana hasta el primer byte de la página siguiente bajó de 234 a 63 ms en pruebas con una pausa de seis segundos.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/b2a054648669e79769af38a070c5b66ee6d329c4">Ver el código de despliegue <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-13">13 dic 2026</time><div><span class="note-tag">Fleetlight Android</span><h3>¿Se hizo la copia de seguridad de anoche?</h3><p>Fleetlight para Android 1.19.0 muestra primero las tareas fallidas. Toca una para ver cuándo se completó por última vez, cuándo se volverá a ejecutar y, si consta, por qué falló.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-android/commit/8d05b9a2847f5f2dd5d786ad1d62abb03a249ba6">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+          <details class="earlier">
+            <summary>Trabajos anteriores</summary>
+            <article class="note"><time datetime="2026-12-13">13 dic 2026</time><div><span class="note-tag">Plex Open iOS</span><h3>Llévate una película sin conexión en el iPhone o el iPad.</h3><p>Plex Open para iOS 1.2.0 permite buscar en tus descargas y reanudar la reproducción sin conexión. Puedes actualizar los subtítulos sin volver a descargar el vídeo.</p><a class="text-link" href="https://github.com/spirosrap/plex-open-ios/commit/346c25bcf45999151827adadb76016dc5b418851">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-13">13 dic 2026</time><div><span class="note-tag">Italian Coach</span><h3>Empieza como invitado y continúa en otro dispositivo.</h3><p>Si practicas como invitado, tus avances se guardan en el navegador. Crea una cuenta para transferirlos y luego inicia sesión en otro dispositivo para seguir donde lo dejaste.</p><a class="text-link" href="https://github.com/spirosrap/italian-coach/commit/3deba0fc6e11559708bcc5b16e59b75afddca5a9">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-12">12 dic 2026</time><div><span class="note-tag">Este sitio</span><h3>Un enlace para compartir cada proyecto.</h3><p>Folio, Fleetlight y Plex Open ya tienen cada uno una página permanente en siete idiomas, con capturas, decisiones técnicas e historial de versiones.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/29e2baef782ce3f1d9237fe44c6e352fcf56ea7d">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-12">12 dic 2026</time><div><span class="note-tag">Plex Open Android</span><h3>Del cartel a la película con un toque.</h3><p>En Plex Open para Android 0.23.0, tocar el cartel abre los detalles y tocar el botón de reproducción inicia la película. Los episodios tienen imágenes panorámicas y «Seguir viendo» muestra el número de episodio y el tiempo restante.</p><a class="text-link" href="https://github.com/spirosrap/plex-open-android/commit/c073d319bf98d87818c6f1ccb23ded6577f9d7e6">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-12">12 dic 2026</time><div><span class="note-tag">Fleetlight</span><h3>Los fallos de ayer se quedan en el historial.</h3><p>El cierre inesperado de una aplicación de Mac ayer podía generar una alerta en el móvil hoy. Fleetlight para Linux 0.16.6 conserva el informe en Estabilidad y Eventos sin marcar el equipo como pendiente de revisión.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/7a1830c0e364d45b4741460da6efa1e5e50aac0a">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-12">12 dic 2026</time><div><span class="note-tag">Plex Open Web</span><h3>Retoma una película sin abrir la ficha.</h3><p>Plex Open Web coloca las películas y episodios a medias encima de la biblioteca. Puedes ver cuánto queda y continuar con un clic. En el móvil los controles ocupan menos espacio.</p><a class="text-link" href="https://github.com/spirosrap/plex-open-web/commit/2043149a0c8a8554a40557fda3c66b01a4061a92">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-12">12 dic 2026</time><div><span class="note-tag">Este sitio</span><h3>Una carga inicial más ligera en siete idiomas.</h3><p>El paseo marítimo se carga antes que las fuentes y las vistas previas fuera de pantalla esperan a que te desplaces. Cada traducción tiene su propia descripción para buscadores y el mapa del sitio recoge las siete páginas.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/a153a2556baf003378654d2a39043b8b16d93205">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-11">11 dic 2026</time><div><span class="note-tag">Fleetlight</span><h3>Mantener la pantalla bloqueada durante las actualizaciones.</h3><p>Un aviso de Qt podía interferir con la respuesta que usa Fleetlight para saber si el escritorio de Omarchy está bloqueado. Con una configuración regional UTF-8, la respuesta vuelve a ser legible y la pantalla sigue bloqueada.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/59502bda2bbc5482d0ece4fc1ae972b4ce1371b9">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-10">10 dic 2026</time><div><span class="note-tag">Este sitio</span><h3>Consulta un proyecto en ChatGPT.</h3><p>La portada enlaza a mi asistente público de ChatGPT para que puedas preguntar por mis servicios. También puedes escribirme o dejar un mensaje de voz.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/20f607c14ca927de00158d46b7cd293a8d8289da">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-10">10 dic 2026</time><div><span class="note-tag">Fleetlight</span><h3>El plan sigue visible aunque falten los datos de uso.</h3><p>Fleetlight para Linux 0.16.5 consulta la suscripción de Claude por separado. Aunque se limiten las consultas de uso, aún puede mostrar el plan y la fecha de renovación.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/17be701f2278d051e573b3841ce9bf20b335f4d7">Ver cambios <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-10">10 dic 2026</time><div><span class="note-tag">Este sitio</span><h3>Siete idiomas y un despliegue que comprueba el resultado.</h3><p>El sitio se publica en inglés, griego, italiano, alemán, francés, japonés y coreano. Cada envío al repositorio ejecuta las pruebas, sube los archivos con nombres temporales y compara los datos byte a byte. La portada se sustituye al final y se verifican las siete páginas por HTTPS frente a la versión enviada.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/main/scripts/deploy.py">Ver el script de despliegue <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-09">9 dic 2026</time><div><span class="note-tag">Folio</span><h3>Folio se convierte en una aplicación para Mac.</h3><p>Folio para Mac abre el mismo panel en su propia ventana, con el servidor integrado. Muestra las alertas de precios como notificaciones y puede consultar otro equipo para que ambos muestren la misma cartera. La compilación se detiene si los archivos no coinciden con los originales.</p><a class="text-link" href="https://github.com/spirosrap/folio-macos">Explorar Folio para Mac <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-09">9 dic 2026</time><div><span class="note-tag">Habilidades para agentes</span><h3>Habilidades para agentes de programación, revisadas antes de publicarlas.</h3><p>Una colección pública de nueve habilidades para Codex y OpenClaw, desde buscar en Hacker News hasta sincronizar subtítulos griegos con los diálogos. Cada una detalla sus pasos y requisitos. Excluí dos entradas de una copia antigua que hacían referencia a una campaña de software malicioso.</p><a class="text-link" href="https://github.com/spirosrap/agent-skills">Explorar las habilidades <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-08">8 dic 2026</time><div><span class="note-tag">Fleetlight</span><h3>La cuota de Google AI junto a Codex, Claude y Cursor.</h3><p>Fleetlight para Linux 0.16 incorpora una cuarta tarjeta con las cuotas de cinco horas y semanal de Google AI según la CLI de Antigravity. Las actualizaciones de Claude Code siguen su canal oficial, porque la etiqueta de npm dejaba a todos los equipos una versión por detrás.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/5f0b3a0">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-07">7 dic 2026</time><div><span class="note-tag">Folio</span><h3>Qué expectativas hay detrás del precio.</h3><p>Folio 17 añade la página Worth. Elige la rentabilidad anual y el plazo para calcular qué beneficios debería alcanzar cada empresa según su cotización. La versión 16 analiza tus reglas en conjunto y detecta las incompatibles.</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/f82ce24">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-07">7 dic 2026</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>Retirada del catálogo de precios.</h3><p>Καλάθι Τιμών ha detenido las actualizaciones automáticas y retirado los precios, el historial y las descargas procedentes de PosoKanei. Su equipo comunicó por escrito que la autoridad no puede autorizar la redistribución de datos de supermercados en aplicaciones de terceros. El código sigue siendo público.</p><a class="text-link" href="https://kalathitimon.com/">Leer el aviso <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-06">6 dic 2026</time><div><span class="note-tag">Fleetlight</span><h3>Fleetlight llega al iPhone.</h3><p>Fleetlight para iPhone 1.0 es una app nativa en SwiftUI. Incluye una vista general, una ficha por equipo, tareas programadas, actualizaciones, eventos, avisos de nuevos problemas y un widget para la pantalla de inicio. Consulta los mismos datos que la app de Android, sin permisos para modificarlos.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-ios/commit/cf98658">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-06">6 dic 2026</time><div><span class="note-tag">Fleetlight</span><h3>Tareas programadas de todos los equipos y avisos si algo falla.</h3><p>Fleetlight para Linux 0.15.0 muestra el horario en lenguaje natural, la próxima ejecución y el último resultado de cada tarea. Si falla, envía un único aviso con la línea más útil del registro. La versión 0.14.0 añadió una cronología de dos semanas para todos los equipos.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/cd0a626">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-03">3 dic 2026</time><div><span class="note-tag">Fleetlight</span><h3>Todos los programas de todos los equipos, en una sola tabla.</h3><p>La nueva página Software de Fleetlight para Linux 0.12.0 muestra la versión instalada de cada programa en cada equipo e indica si la actualización está en curso, depende del proveedor o no se va a instalar. En este último caso, aparece un aviso específico.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/cf0e86e">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-03">3 dic 2026</time><div><span class="note-tag">Folio</span><h3>Qué anticipan los precios de las opciones.</h3><p>Folio 15 calcula a partir de los precios de las opciones el rango previsto para cada posición a plazos de una semana a dos años. Después los combina para toda la cartera. Junto a cada estimación muestra qué ocurrió con esa acción en periodos similares del pasado. La versión 15.1 sigue actualizando los datos tras la apertura del mercado.</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/58812db">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-11-28">28 nov 2026</time><div><span class="note-tag">Fleetlight</span><h3>Más agentes de programación al día y un móvil que ya no depende del Mac.</h3><p>Las versiones 0.10 y 0.11 de Fleetlight para Linux mantienen al día Antigravity CLI, OpenCode y Grok CLI, además de Codex y Claude, y los instalan donde faltan. Desde la versión 0.9.0, Fleetlight envía el estado de los equipos a la aplicación de Android sin necesidad de mantener un Mac encendido.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/b8cb319">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note" id="folio-claude"><time datetime="2026-11-22">22 nov 2026</time><div><span class="note-tag">Folio</span><h3>Folio hace las cuentas. Claude las analiza.</h3><p>La página Next calcula qué comprar y en qué cantidad a partir de tus compras anteriores. Con un clic puedes enviar los datos a Claude, que propone un reparto y explica sus motivos, qué le haría cambiar de opinión y qué información le falta. El resto de la página funciona igual aunque no tengas Claude Code instalado.</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/f6a3657">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-11-12">12 nov 2026</time><div><span class="note-tag">Fable Piano</span><h3>Un piano basado en la física, con una biblioteca de conciertos.</h3><p>El navegador simula las cuerdas, los macillos y la tabla armónica muestra a muestra, sin grabaciones de un piano real. Esta edición incluye 1.276 interpretaciones de concierto, con buscador, índice por compositor y reproducción continua. La desarrollé con agentes de IA a partir de Fable Piano, de kishida. Las interpretaciones proceden del conjunto de datos MAESTRO.</p><a class="text-link" href="https://agenticspiros.com/fable-piano/">Abrir el piano <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-11-10">10 nov 2026</time><div><span class="note-tag">CHIMERA</span><h3>Una banda formada solo por bocas simuladas.</h3><p>Once canciones y tres escenas de cine, todas cantadas o interpretadas por un modelo físico de la voz humana. Esta semana añadí la desconexión de HAL 9000, con los tiempos ajustados a mano a partir del guion, y Small Hours, un tema electrónico original para doce bocas. Desarrollé el proyecto con agentes de IA sobre CHIMERA, el motor de código abierto de Jameson Hodge.</p><a class="text-link" href="https://agenticspiros.com/chimera-song-mouth/">Ver y escuchar <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-11-06">6 nov 2026</time><div><span class="note-tag">Fleetlight</span><h3>Las actualizaciones se recuperan si la fuente de versiones se retrasa.</h3><p>Si el servidor de versiones aún no está al día, Fleetlight para Linux 0.8.6 reintenta las actualizaciones de las herramientas de línea de comandos gestionadas por mise directamente desde GitHub. Las últimas versiones también evitan que los fallos de red y los reinicios bloqueados dejen una actualización a medias.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/a51c612">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-10-15">15 oct 2026</time><div><span class="note-tag">WatchBridge</span><h3>Notificaciones de Android en un Apple Watch.</h3><p>Una aplicación nativa de Android envía las notificaciones que elijas a una aplicación independiente de watchOS a través de APNs. El reloj sigue enlazado a un iPhone, sin necesidad de un servidor intermediario.</p><a class="text-link" href="https://github.com/spirosrap/watchbridge">Conocer WatchBridge <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-10-03">3 oct 2026</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>Primeros pasos más sencillos para planificar la compra.</h3><p>La versión 0.39.2 añade un menú de navegación, una guía breve y pasos opcionales para quienes entran por primera vez. El aviso del catálogo solo aparece si hay algún problema con la actualización.</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo/commit/1a0e64f">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-30">30 sept 2026</time><div><span class="note-tag">Fleetlight</span><h3>Fleetlight llega al escritorio de Linux.</h3><p>En la versión 0.4.0 rehíce la edición para Linux como aplicación nativa con libadwaita. Incluye una vista general de los equipos, minigráficos de tendencias y notificaciones de escritorio. Las tarjetas de uso de los agentes muestran el plan contratado junto a la cuota restante.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux">Ver la versión para Linux <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-29">29 sept 2026</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>Una imagen más cálida para Καλάθι Τιμών.</h3><p>La aplicación de compras estrena una paleta más suave, tipografía pensada para el griego y tarjetas más claras en los modos claro y oscuro. Los cálculos de las cestas y los planes no cambian.</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo">Ver código fuente <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-28">28 sept 2026</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>Si falla una fuente de datos, el catálogo sigue al día.</h3><p>Con la versión 0.38.2, si un pequeño comercio deja de enviar datos, el resto de las cadenas sigue actualizándose. Los productos de ese comercio se mantienen en las cestas guardadas, con un aviso visible y sin precios obsoletos hasta que se recupere la fuente.</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo/commit/255e181">Ver el cambio <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-21">21 sept 2026</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>Comprobaciones que detectan fallos silenciosos.</h3><p>La versión 0.38.1 recuperó la sincronización fiable del catálogo. Ahora, aunque el servidor responda con normalidad, la comprobación de estado detecta actualizaciones fallidas, precios con más de tres horas de antigüedad y bloqueos del programador de tareas.</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo/commit/6309fe1">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-19">19 sept 2026</time><div><span class="note-tag">Fleetlight</span><h3>Cuotas a la vista y actualizaciones automáticas.</h3><p>Fleetlight para Linux muestra la cuota restante de Codex y Cursor a partir de las sesiones abiertas. Unos días después añadí Claude. La aplicación puede instalar actualizaciones de herramientas y paquetes en cuanto las detecta. Los reinicios siguen siendo siempre manuales.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux">Ver código fuente <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-09-11">11 sept 2026</time><div><span class="note-tag">Fleetlight</span><h3>Comprobaciones de actualización nativas para equipos con Omarchy.</h3><p>Fleetlight para macOS ahora ejecuta las comprobaciones y tareas desatendidas de Omarchy con las herramientas del propio sistema. Además, actualiza el estado de las aplicaciones de escritorio de Linux de forma periódica, sin esperar a una comprobación manual.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-macos/commit/14b8296">Ver el cambio <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-09-05">5 sept 2026</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>Deshacer cambios y buscar más rápido en la cesta.</h3><p>La versión 0.38.0 permite deshacer y rehacer hasta 20 cambios en la cesta, buscar por nombre, marca o código de barras y filtrar los productos que no entran en el plan elegido.</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo/commit/d64ef13">Ver la versión <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-09-04">4 sept 2026</time><div><span class="note-tag">Fleetlight</span><h3>Fleetlight se adapta a más entornos Linux.</h3><p>Añadí la detección de paquetes de pacman y las actualizaciones nativas de mise. El controlador comprueba qué versión se ha instalado y revisa los avisos de actualización anteriores.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-macos/commit/e9b31b0">Ver los cambios de la versión <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-09-04">4 sept 2026</time><div><span class="note-tag">Integración de escritorios</span><h3>Un puente entre los escritorios de Mac y Wayland.</h3><p>Las últimas mejoras permiten ver el escritorio a distancia, compartir teclado y ratón y transferir el contenido del portapapeles entre macOS y un escritorio Hyprland. Sigo trabajando en la recuperación de la conexión tras los reinicios.</p></div></article>
+            <article class="note"><time datetime="2026-09-01">1 sept 2026</time><div><span class="note-tag">Automatización de procesos</span><h3>Revisiones más fáciles de retomar tras una interrupción.</h3><p>Mejoré la recuperación cuando el navegador tarda demasiado en abrir una página o hay que restaurar una pestaña de revisión. Así, las pruebas recopiladas, el estado del proceso y la entrega final se mantienen sincronizados.</p></div></article>
+            <article class="note"><time datetime="2026-08-31">31 ago 2026</time><div><span class="note-tag">Καλάθι Τιμών</span><h3>Etiquetas pequeñas, precios más claros.</h3><p>Kalathi Timon distingue ahora entre el precio del envase y el precio por unidad de medida. Las comprobaciones del catálogo también se adaptan a los cambios de los comercios una vez confirmado que son persistentes.</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo/commit/9edf9fb">Ver el cambio <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-08-30">30 ago 2026</time><div><span class="note-tag">Plex Open</span><h3>Una vuelta más cómoda a la biblioteca multimedia.</h3><p>Plex Open para Android avisa cuando la sesión ha caducado y oculta el teclado al terminar una búsqueda. A principios de agosto también mejoré los subtítulos sin conexión.</p><a class="text-link" href="https://github.com/spirosrap/plex-open-android">Ver versiones para Android <span aria-hidden="true">↗</span></a></div></article>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="systems" aria-labelledby="systems-title">
+      <div class="section-heading" data-reveal><div><p class="eyebrow">05 / Índice de proyectos</p><h2 id="systems-title">Más proyectos</h2></div><p>Descubre herramientas para aprender idiomas, tocar música y supervisar tus sistemas.</p></div>
+      <div class="project-index">
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-workflow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg></span><div class="index-title"><h3>Habilidades para agentes</h3><span>Codex · OpenClaw</span></div><p>Nueve habilidades compartidas para agentes de programación, cada una con su flujo de trabajo y sus requisitos documentados.</p><a class="text-link" href="https://github.com/spirosrap/agent-skills" aria-label="Código de las habilidades para agentes">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-piano" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 13v4" /><path d="M14 13v4" /><path d="M18 13v4" /><path d="M2 13h20" /><path d="M22 11.5A3.5 3.5 0 0 0 18.5 8a3.52 3.52 0 0 1-3.173-2A7 7 0 0 0 2 9v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z" /><path d="M6 13v4" /></svg></span><div class="index-title"><h3>Biblioteca de Fable Piano</h3><span>JavaScript · Web Audio</span></div><p>Un piano de modelado físico basado en Fable Piano, de kishida, con 1.276 interpretaciones de concierto. <a href="https://agenticspiros.com/fable-piano/">Abrir la aplicación</a>.</p><a class="text-link" href="https://github.com/spirosrap/fable-piano" aria-label="Código de la biblioteca de Fable Piano">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-audio-lines" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></svg></span><div class="index-title"><h3>Grupo vocal CHIMERA</h3><span>Rust · WebAssembly · React</span></div><p>Bocas simuladas interpretan canciones y escenas de cine con el motor de voz de código abierto de Jameson Hodge. <a href="https://agenticspiros.com/chimera-song-mouth/">Abrir la aplicación</a>.</p><a class="text-link" href="https://github.com/spirosrap/chimera-song-mouth" aria-label="Código del grupo vocal CHIMERA">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-watch" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 10v2.2l1.6 1" /><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05" /><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05" /><circle cx="12" cy="12" r="6" /></svg></span><div class="index-title"><h3>WatchBridge</h3><span>Kotlin · SwiftUI</span></div><p>Notificaciones de Android en un Apple Watch a través de APNs, sin servidor intermediario.</p><a class="text-link" href="https://github.com/spirosrap/watchbridge" aria-label="Código de WatchBridge">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-chart-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="m19 9-5 5-4-4-3 3" /></svg></span><div class="index-title"><h3>Scale Journal</h3><span>Kotlin · Android</span></div><p>Datos de Salud de Apple y de las básculas Withings en un móvil Android, sincronizados en segundo plano mediante una pequeña aplicación en un Mac.</p><a class="text-link" href="https://github.com/spirosrap/withings-scale-tracker-android" aria-label="Código de Scale Journal">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-camera" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg></span><div class="index-title"><h3>Camera Sentinel</h3><span>Python · Raspberry Pi</span></div><p>Supervisión de cámaras con límites de procesamiento en segundo plano y un historial de alimentación que distingue los fallos actuales de los pasados.</p><a class="text-link" href="https://github.com/spirosrap/pi-camera-sentinel" aria-label="Código de Camera Sentinel">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" id="italian-coach" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-languages" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg></span><div class="index-title"><h3>Italian Coach</h3><span>Web · macOS · Android</span></div><p>Práctica de idiomas con datos guardados en el dispositivo, repaso de errores y sincronización opcional en tu propio servidor. <a href="https://agenticspiros.com/italian-coach/">Abrir la aplicación</a>.</p><a class="text-link" href="https://github.com/spirosrap/italian-coach" aria-label="Código de Italian Coach">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-clipboard-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span><div class="index-title"><h3>Herramientas de revisión</h3><span>Extensión de navegador</span></div><p>Herramientas de navegador y aplicaciones complementarias para seguir, comprobar y retomar las revisiones.</p><a class="text-link" href="https://github.com/spirosrap/udacity-mentor-dashboard-extension" aria-label="Código de las herramientas públicas de revisión">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-scan-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 12h10" /></svg></span><div class="index-title"><h3>Screenshot Bridge</h3><span>Swift · macOS</span></div><p>Una utilidad de la barra de menús que reduce los pasos necesarios para incorporar capturas de pantalla al trabajo de programación.</p><a class="text-link" href="https://github.com/spirosrap/CodexScreenshotBridge" aria-label="Código de Screenshot Bridge">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" id="kalathi" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-shopping-basket" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m15 11-1 9" /><path d="m19 11-4-7" /><path d="M2 11h20" /><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /><path d="M4.5 15.5h15" /><path d="m5 11 4-7" /><path d="m9 11 1 9" /></svg></span><div class="index-title"><h3>Καλάθι Τιμών</h3><span>React · Vite · PHP · Retirado</span></div><p>Planificador de compras que comparaba el coste de una misma lista en distintos supermercados griegos. Retiré el catálogo de precios en diciembre de 2026, cuando PosoKanei indicó que sus datos no se podían redistribuir a través de aplicaciones de terceros. <a href="https://kalathitimon.com/">Leer el aviso</a>.</p><a class="text-link" href="https://github.com/spirosrap/posokanei-basket-demo" aria-label="Código de Καλάθι Τιμών">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-chart-candlestick" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5v4" /><rect width="4" height="6" x="7" y="9" rx="1" /><path d="M9 15v2" /><path d="M17 3v2" /><rect width="4" height="8" x="15" y="5" rx="1" /><path d="M17 13v3" /><path d="M3 3v16a2 2 0 0 0 2 2h16" /></svg></span><div class="index-title"><h3>Markets Lab</h3><span>Rust · Proyecto anterior</span></div><p>Herramientas de investigación y ejecución de operaciones de mi etapa en los mercados financieros, que conservo como parte de mi trayectoria técnica.</p><a class="text-link" href="https://github.com/spirosrap/coinbase-perps-lab" aria-label="Código del antiguo proyecto Markets Lab">Código <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-square-terminal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m7 11 2-2-2-2" /><path d="M11 13h4" /><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></svg></span><div class="index-title"><h3>Otros proyectos</h3><span>Más de 100 repositorios</span></div><p>Herramientas de línea de comandos, scripts, paneles y experimentos desde 2012, todos en GitHub.</p><a class="text-link" href="https://github.com/spirosrap?tab=repositories" aria-label="Todos los repositorios en GitHub">Explorar GitHub <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+    <section class="section section-alt about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div data-reveal>
+          <p class="eyebrow">06 / Sobre mí</p><h2 id="about-title">Por qué desarrollo software</h2>
+          <dl class="profile">
+            <div><dt>Ubicación</dt><dd>Salónica, Grecia</dd></div>
+            <div><dt>Profesión</dt><dd>Ingeniero de software y sistemas independiente</dd></div>
+            <div><dt>También</dt><dd>Revisor técnico y mentor en Udacity desde 2015</dd></div>
+            <div><dt>Formación</dt><dd>Universidad Aristóteles de Salónica</dd></div>
+            <div><dt>Código abierto</dt><dd><a class="text-link" href="https://github.com/spirosrap">github.com/spirosrap</a>, desde 2012</dd></div>
+          </dl>
+        </div>
+        <div class="about-copy" data-reveal>
+          <p class="about-lede">Dos de mis proyectos nacieron de preguntas que me hacía a menudo: ¿qué ha hecho que mi cartera suba o baje hoy? ¿Cuál de mis equipos necesita atención?</p>
+          <p>Folio me muestra cuánto ha aportado cada posición a las ganancias o pérdidas del día. Si falla una tarea programada, Fleetlight destaca la línea del registro que me ayuda a averiguar por qué. Desde 2015 reviso código y acompaño a desarrolladores en Udacity. Allí aprendí que una explicación útil responde a dos preguntas: ¿qué ha pasado y qué puedo hacer ahora?</p>
+          <div class="principles">
+            <div><h3>Hacer visibles los cambios</h3><p>Mostrar qué ha cambiado, cuándo y si hace falta intervenir.</p></div>
+            <div><h3>Prever los fallos</h3><p>Explicar qué ha fallado y ofrecer una forma de solucionarlo.</p></div>
+            <div><h3>Facilitar el mantenimiento</h3><p>Elegir la solución más sencilla que funcione y que otro desarrollador pueda mantener.</p></div>
+            <div><h3>Permitir que se revisen las decisiones de la IA</h3><p>Mostrar qué información ha utilizado el modelo y qué partes requieren una revisión humana.</p></div>
+          </div>
+          <div class="toolbox">
+            <div><h3>Lenguajes</h3><ul class="stack"><li>Python</li><li>JavaScript</li><li>Swift</li><li>Kotlin</li><li>Java</li><li>Rust</li><li>PHP</li><li>Shell</li></ul></div>
+            <div><h3>Plataformas</h3><ul class="stack"><li>Web</li><li>macOS</li><li>iOS</li><li>Android</li><li>Linux</li><li>Raspberry Pi</li></ul></div>
+            <div><h3>Herramientas</h3><ul class="stack"><li>React</li><li>Vite</li><li>GTK4</li><li>SwiftUI</li><li>Docker</li><li>SQLite</li><li>GitHub Actions</li><li>SSH</li><li>systemd</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card" data-reveal>
+          <div class="contact-grid">
+            <div>
+              <p class="eyebrow">Hablemos</p>
+              <h2 id="contact-title">Cuéntame tu proyecto</h2>
+              <p class="contact-intro">¿Qué te gustaría crear o mejorar? Basta con unas líneas sobre a quién va dirigido, qué obstáculos tienes y qué resultado buscas.</p>
+              <div class="direct-contact">
+                <div>
+                  <a href="tel:+19898637973" aria-describedby="contact-phone-note"><svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>Teléfono: +1 989 863 7973</a>
+                  <p class="contact-note" id="contact-phone-note">Mi asistente de IA atiende las llamadas, toma nota de tu mensaje y me lo envía enseguida.</p>
+                </div>
+                <a href="mailto:hello@agenticspiros.com"><svg aria-hidden="true" class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>Correo: hello@agenticspiros.com</a>
+              </div>
+            </div>
+            <div class="contact-links"><a class="button button-primary" href="https://x.com/srdevb">Escríbeme en X <span class="arrow" aria-hidden="true">↗</span></a><a class="button button-outline" href="https://github.com/spirosrap">GitHub <span class="arrow" aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Spiros Raptis</span>
+      <span>Actualizado el 14 de diciembre de 2026 · v20.4.0</span>
+      <div class="direct-contact">
+        <div>
+          <a href="tel:+19898637973" aria-describedby="footer-phone-note">Teléfono: +1 989 863 7973</a>
+          <p class="contact-note" id="footer-phone-note">Mi asistente de IA atiende las llamadas, toma nota de tu mensaje y me lo envía enseguida.</p>
+        </div>
+        <a href="mailto:hello@agenticspiros.com">Correo: hello@agenticspiros.com</a>
+      </div>
+      <a href="https://github.com/spirosrap/agenticspiros.com">Código del sitio <span aria-hidden="true">↗</span></a>
+      <a class="back-top" href="#top" aria-label="Volver arriba" title="Volver arriba"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

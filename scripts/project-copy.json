@@ -104,6 +104,27 @@
       "decision": "Quand on choisit un film, on veut en lire le résumé. Quand on en a déjà vu la moitié, on souhaite reprendre la lecture sans attendre. J’ai donc séparé les deux gestes : toucher l’affiche ouvre la fiche, tandis que le bouton de lecture lance la vidéo directement."
     }
   },
+  "es": {
+    "link": "Proyecto y novedades",
+    "folio": {
+      "title": "Seguimiento de carteras de acciones para Mac y web",
+      "description": "Consulta tus posiciones, las ganancias del día y las alertas de precios con Folio. Se ejecuta en tu servidor o en tu Mac sin conectarse a tu bróker.",
+      "heading": "Un panel, dos formas de usarlo",
+      "decision": "Quería recibir alertas de precios nativas en el Mac sin mantener dos versiones de los cálculos de la cartera. La aplicación para Mac ejecuta el mismo servidor Python y el mismo panel que la versión web. Si los archivos incluidos difieren de los originales, la compilación se detiene."
+    },
+    "fleetlight": {
+      "title": "Supervisión de equipos Mac y Linux",
+      "description": "Supervisa equipos Mac y Linux por SSH con Fleetlight. Consulta los fallos y el historial de actualizaciones en el escritorio y recibe avisos en Android o iPhone.",
+      "heading": "No todos los incidentes requieren una alerta",
+      "decision": "Un informe de error puede seguir ahí mucho después de que se haya resuelto el problema. Separé el historial de incidentes de la comprobación del estado actual para que puedas investigar el fallo de ayer sin recibir hoy otra alerta en el móvil."
+    },
+    "plex-open": {
+      "title": "Biblioteca multimedia en tu servidor para web y Android",
+      "description": "Explora tu biblioteca multimedia con Plex Open, continúa una película en otra pantalla y guarda vídeos con subtítulos para verlos sin conexión en Android.",
+      "heading": "Dos motivos para tocar un cartel",
+      "decision": "Cuando eliges una película, quieres saber más sobre ella. Cuando ya vas por la mitad, quieres seguir viéndola. Asigné acciones distintas al cartel y al botón de reproducción para que puedas consultar los detalles sin iniciar el vídeo o retomarlo sin pasar por otra pantalla."
+    }
+  },
   "ja": {
     "link": "プロジェクトと更新履歴",
     "folio": {
@@ -144,6 +165,27 @@
       "description": "Plex Open에서 내 서버에 저장한 영화와 시리즈를 찾고 다른 기기에서 이어 보세요. Android에서는 동영상과 자막을 함께 저장해 오프라인으로 시청할 수 있습니다.",
       "heading": "작품을 고를 때와 이어 볼 때",
       "decision": "영화를 고를 때는 줄거리를 먼저 읽고 싶지만, 절반쯤 본 영화라면 바로 이어 보고 싶습니다. 그래서 포스터를 누르면 작품 정보가 열리고 재생 버튼을 누르면 중간 화면 없이 영상이 시작되도록 두 동작을 나눴습니다."
+    }
+  },
+  "zh": {
+    "link": "项目与更新",
+    "folio": {
+      "title": "适用于 Mac 和网页的股票投资组合跟踪工具",
+      "description": "用 Folio 查看持仓、每日盈亏和价格提醒。这款自托管的投资组合仪表板既可在浏览器中使用，也能作为 Mac 应用运行，无需连接券商账户。",
+      "heading": "同一个仪表板，两种使用方式",
+      "decision": "我希望在 Mac 上收到系统原生的价格提醒，又不想维护两套投资组合计算逻辑。于是我让 Mac 应用运行与网页版相同的 Python 服务器和仪表板。如果打包的文件与原始文件不一致，构建就会停止。"
+    },
+    "fleetlight": {
+      "title": "集中监控 Mac 和 Linux 电脑",
+      "description": "使用 Fleetlight 通过 SSH 监控 Mac 和 Linux 电脑，在桌面上排查失败的任务、查看更新记录，在 Android 手机或 iPhone 上接收提醒。",
+      "heading": "有故障记录，不一定要发出警报",
+      "decision": "故障排除后，崩溃报告可能还会保留很长时间。我把历史事件和当前状态检查分开，这样你仍然可以追查昨天的崩溃，今天却不会再为同一件事收到手机提醒。"
+    },
+    "plex-open": {
+      "title": "适用于网页和 Android 的自托管媒体库",
+      "description": "用 Plex Open 浏览自己托管的媒体库，换一块屏幕继续看电影，还能在 Android 设备上保存带字幕的视频，方便离线观看。",
+      "heading": "点海报，还是点播放？",
+      "decision": "选片时，你想先了解影片。看到一半再打开时，你想直接接着看。我把海报和播放按钮分成两个入口，这样查看详情时不会误播放，续看时也不用先打开另一个页面。"
     }
   }
 }

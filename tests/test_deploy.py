@@ -9,10 +9,12 @@ from scripts.deploy import (PROJECT_PAGES, PUBLIC_PAGES, allowed, collect, inlin
 LOCALIZED_PAGES = {
     "de/index.html": b"german",
     "el/index.html": b"greek",
+    "es/index.html": b"spanish",
     "fr/index.html": b"french",
     "it/index.html": b"italian",
     "ja/index.html": b"japanese",
     "ko/index.html": b"korean",
+    "zh/index.html": b"chinese",
 }
 
 
@@ -138,16 +140,20 @@ class DeploymentTests(unittest.TestCase):
     def test_language_menu_order_and_english_default(self):
         expected_options = [
             ("en", "English"), ("el", "Ελληνικά"), ("it", "Italiano"), ("de", "Deutsch"),
-            ("fr", "Français"), ("ja", "日本語"), ("ko", "한국어"),
+            ("fr", "Français"), ("es", "Español"), ("ja", "日本語"), ("ko", "한국어"),
+            ("zh", "中文"),
         ]
         files = collect()
-        for filename in ("index.html", *LOCALIZED_PAGES):
+        for filename, (language, route) in PUBLIC_PAGES.items():
             with self.subTest(filename=filename):
                 html = files[filename].decode()
                 menu = re.search(r'<details class="language-menu">(.*?)</details>', html, re.S)
                 self.assertIsNotNone(menu)
                 self.assertEqual(re.findall(r'hreflang="([a-z]+)"[^>]*><img[^>]*>([^<]+)</a>', menu[1]), expected_options)
-                self.assertIn('hreflang="x-default" href="https://agenticspiros.com/"', html)
+                current = re.findall(r'hreflang="([a-z]+)"[^>]*aria-current="page"', menu[1])
+                self.assertEqual(current, [language])
+                slug = route.removeprefix(language + "/")
+                self.assertIn(f'hreflang="x-default" href="https://agenticspiros.com/{slug}"', html)
 
     def test_mismatched_version_fails(self):
         files = collect()
