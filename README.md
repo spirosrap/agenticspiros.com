@@ -3,7 +3,13 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.6.4`.
+Current release: `v20.7.0`.
+
+Version 20.7.0 introduces Python automation and API integration across
+all nine homepages. A sample booking rate comparison walks through
+business rules, a read-only report, testing and handover. The primary
+action leads to a direct conversation in Greek or English. The service
+links, project gallery and contact methods remain available.
 
 Version 20.6.4 updates the 14 December timeline in all nine languages.
 Four new entries cover first-page rendering, translation switching,
