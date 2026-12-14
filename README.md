@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.6.3`.
+Current release: `v20.6.4`.
+
+Version 20.6.4 updates the 14 December timeline in all nine languages.
+Four new entries cover first-page rendering, translation switching,
+Cloudflare redirects and localized service examples. The previous
+entries remain under Earlier work.
 
 Version 20.6.3 reserves space for the Athens clock and initializes its
 time zone formatter during browser idle time. Desktop and tablet browsers
