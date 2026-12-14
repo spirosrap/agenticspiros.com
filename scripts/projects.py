@@ -20,11 +20,15 @@ def markup(element):
     return ET.tostring(element, encoding="unicode", method="html")
 
 
+def json_ld(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+
 def render_projects(source, language, homes, template, copy):
     """Return the linked homepage and its projects. Only known project IDs create routes."""
     home = homes[language]
-    profile = json.loads(fragment(source, r'<script type="application/ld\+json">.*?</script>')
-                         .split(">", 1)[1].removesuffix("</script>"))
+    profile_tag = fragment(source, r'<script type="application/ld\+json">.*?</script>')
+    profile = json.loads(profile_tag.split(">", 1)[1].removesuffix("</script>"))
     person = profile["mainEntity"]
     work = ET.fromstring(fragment(source, r'<h2 id="work-title">.*?</h2>')).text
     updates = ET.fromstring(fragment(source, r'<h2 id="updates-title">.*?</h2>')).text
@@ -49,22 +53,31 @@ def render_projects(source, language, homes, template, copy):
     # The source keeps these fragments XML-compatible. Parse them before modifying
     # the homepage so a project never inherits a link to its own detail page.
     projects = {}
+    names = {}
+    labels = {}
 
     def link_project(match):
         article = match[0]
         element = ET.fromstring(nested(article))
-        slug = PROJECTS[element.attrib["id"]]
+        project_id = element.attrib["id"]
+        slug = PROJECTS[project_id]
         projects[slug] = element.find('div[@class="case-study"]')
+        name = projects[slug].find(".//h3").text
+        names[slug] = name
+        category = element.find('.//span[@class="preview-type"]').text
+        labels[slug] = f"{name} · {category}"
+        # A normal click opens a quick view; the link itself goes to the full page.
+        preview = f'class="preview" href="#{project_id}"'
         links = '<div class="project-links">'
-        if article.count(links) != 1:
-            raise ValueError(f"Expected one project link group: {language}/{slug}")
-        link = f'<a href="{slug}/">{escape(copy["link"])} <span aria-hidden="true">→</span></a>'
+        if article.count(preview) != 1 or article.count(links) != 1:
+            raise ValueError(f"Expected one preview and one project link group: {language}/{slug}")
+        article = article.replace(preview, f'class="preview" href="{slug}/"')
+        link = f'<a href="{slug}/">{escape(name)} · {escape(copy["link"])} <span aria-hidden="true">→</span></a>'
         return article.replace(links, links + link)
 
     linked = re.sub(r'<article class="project .*?</article>', link_project, source, flags=re.S)
     if len(projects) != len(PROJECTS):
         raise ValueError(f"Incomplete featured project set: {language}")
-    names = {slug: study.find(".//h3").text for slug, study in projects.items()}
     history = {slug: [] for slug in projects}
 
     def link_note(match):
@@ -84,8 +97,10 @@ def render_projects(source, language, homes, template, copy):
     for project_id, slug in PROJECTS.items():
         # Keep hash-driven quick views and the offline source preview intact.
         linked = linked.replace(f'class="text-link" href="#{project_id}"', f'class="text-link" href="{slug}/"')
+    linked = linked.replace('class="text-link" href="#folio-claude"', 'class="text-link" href="folio/#workflow"')
 
     pages = {}
+    profile["hasPart"] = []
     for slug, study in projects.items():
         if not history[slug]:
             raise ValueError(f"No release notes for {language}/{slug}")
@@ -98,20 +113,32 @@ def render_projects(source, language, homes, template, copy):
         alternates = "\n  ".join(f'<link rel="alternate" hreflang="{lang}" href="{href}" />'
                                  for lang, href in urls.items())
         siblings = "\n      ".join(f'<a href="../{key}/">{escape(label)}</a>'
-                                    for key, label in names.items() if key != slug)
+                                    for key, label in labels.items() if key != slug)
 
         text = copy[slug]
-        study.find(".//h3").tag = "h1"
-        study.find('.//p[@class="eyebrow"]').text = text["title"]
+        intro = study.find('.//div[@class="project-top"]/div')
+        heading = intro.find("h3")
+        heading.tag = "h1"
+        subtitle = intro.find('p[@class="eyebrow"]')
+        intro.remove(subtitle)
+        subtitle.tag = "span"
+        subtitle.text = " " + text["title"]
+        heading.append(subtitle)
         img = study.find(".//img")
         img.attrib.pop("loading", None)
         img.set("fetchpriority", "high")
         image = urljoin(url, img.attrib["src"])
         title = f'{names[slug]}: {text["title"]} | {person["name"]}'
+        page = {"@type": "WebPage", "@id": url + "#page", "url": url,
+                "name": title, "inLanguage": language}
+        profile["hasPart"].append({**page, "author": {"@id": person["@id"]}})
         schema = {
-            "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#page",
-            "url": url, "name": title, "description": text["description"], "inLanguage": language,
+            "@context": "https://schema.org", **page, "description": text["description"],
             "isPartOf": profile["isPartOf"], "image": image,
+            "primaryImageOfPage": {
+                "@type": "ImageObject", "contentUrl": image, "caption": img.attrib["alt"],
+                "width": int(img.attrib["width"]), "height": int(img.attrib["height"]),
+            },
             "author": {key: person[key] for key in ("@type", "@id", "name", "url")},
             "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": work, "item": home},
@@ -122,8 +149,10 @@ def render_projects(source, language, homes, template, copy):
             **shared, url=url, alternates=alternates, menu=markup(menu), siblings=siblings,
             title=escape(title), name=escape(names[slug]), description=escape(text["description"]),
             heading=escape(text["heading"]), decision=escape(text["decision"]),
+            question=escape(text["question"]), answer=escape(text["answer"]),
             image=image, width=img.attrib["width"], height=img.attrib["height"], alt=escape(img.attrib["alt"]),
-            schema=json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c"),
+            schema=json_ld(schema),
             study=markup(study), notes="\n          ".join(history[slug]),
         ).encode()
+    linked = linked.replace(profile_tag, f'<script type="application/ld+json">{json_ld(profile)}</script>')
     return linked.encode(), pages

@@ -5,19 +5,25 @@
       "title": "Stock portfolio tracker for Mac and web",
       "description": "Track holdings, daily gains and price alerts in Folio. This self-hosted portfolio dashboard runs in a browser or as a Mac app, without a broker connection.",
       "heading": "One dashboard, two ways to run it",
-      "decision": "I wanted native price alerts on the Mac without maintaining two sets of portfolio calculations. The Mac app runs the same Python server and dashboard as the web version. If the bundled files differ from the originals, the build stops."
+      "decision": "I wanted native price alerts on the Mac without maintaining two sets of portfolio calculations. The Mac app runs the same Python server and dashboard as the web version. If the bundled files differ from the originals, the build stops.",
+      "question": "Does Folio need a brokerage connection or Claude?",
+      "answer": "Neither is required. You enter trades yourself, and Folio calculates the value of your holdings from the prices it retrieves. The ledger stays in a local JSON file. If you ask Claude to review a possible purchase, Folio sends the figures for that review. It can’t place a trade."
     },
     "fleetlight": {
       "title": "Mac and Linux fleet monitoring",
       "description": "Monitor Macs and Linux computers over SSH with Fleetlight. Check failed jobs and update history on the desktop or follow alerts on Android and iPhone.",
       "heading": "An incident isn’t always an alert",
-      "decision": "A crash report can outlive the problem that caused it. I separated the incident history from the current health check so you can still investigate yesterday’s crash without getting a new alert on your phone today."
+      "decision": "A crash report can outlive the problem that caused it. I separated the incident history from the current health check so you can still investigate yesterday’s crash without getting a new alert on your phone today.",
+      "question": "Did last night’s backup run?",
+      "answer": "On Android, Fleetlight puts failed jobs first. Open the backup job to see when it last succeeded, when it’s due to run again and, if available, why it failed. The phone is read-only. You can investigate the failure without giving the phone permission to change the server."
     },
     "plex-open": {
-      "title": "Self-hosted media library for web and Android",
-      "description": "Browse a self-hosted media library with Plex Open, resume a film on another screen and save videos with subtitles for offline viewing on Android.",
+      "title": "Self-hosted media for web, Android and iOS",
+      "description": "Browse your own media library on the web with Plex Open. Save films with subtitles on Android or search and resume downloads offline on iPhone and iPad.",
       "heading": "Two reasons to tap a poster",
-      "decision": "When you’re choosing a film, you want details. When you’re halfway through one, you want to get back to it. I gave the poster and its play button separate actions so you can browse without starting playback or resume without opening another screen."
+      "decision": "When you’re choosing a film, you want details. When you’re halfway through one, you want to get back to it. I gave the poster and its play button separate actions so you can browse without starting playback or resume without opening another screen.",
+      "question": "What can I watch offline in Plex Open?",
+      "answer": "Before you lose your connection, save a film or episode on Android with its artwork and subtitles. On iPhone and iPad, you can search your downloads and resume playback offline. If you need different subtitles, you can update them without downloading the video again."
     }
   },
   "el": {
@@ -26,19 +32,25 @@
       "title": "Παρακολούθηση μετοχών σε Mac και web",
       "description": "Δείτε την αξία του χαρτοφυλακίου σας, τις ημερήσιες μεταβολές και τις ειδοποιήσεις τιμών με το Folio, σε Mac ή στον browser, χωρίς σύνδεση με χρηματιστηριακή.",
       "heading": "Μία εφαρμογή, δύο τρόποι χρήσης",
-      "decision": "Ήθελα οι ειδοποιήσεις τιμών να εμφανίζονται απευθείας στο Mac, χωρίς να συντηρώ δύο εκδοχές των υπολογισμών. Η εφαρμογή για Mac χρησιμοποιεί τον ίδιο διακομιστή Python και τον ίδιο πίνακα με την έκδοση ιστού. Αν τα αρχεία διαφέρουν από τα πρωτότυπα, η δημιουργία της εφαρμογής σταματά."
+      "decision": "Ήθελα οι ειδοποιήσεις τιμών να εμφανίζονται απευθείας στο Mac, χωρίς να συντηρώ δύο εκδοχές των υπολογισμών. Η εφαρμογή για Mac χρησιμοποιεί τον ίδιο διακομιστή Python και τον ίδιο πίνακα με την έκδοση ιστού. Αν τα αρχεία διαφέρουν από τα πρωτότυπα, η δημιουργία της εφαρμογής σταματά.",
+      "question": "Χρειάζεται το Folio σύνδεση με χρηματιστηριακή εταιρεία ή με το Claude;",
+      "answer": "Όχι. Καταχωρίζετε εσείς τις συναλλαγές και το Folio υπολογίζει την αξία του χαρτοφυλακίου σας με τις τιμές που αντλεί. Το ιστορικό μένει σε τοπικό αρχείο JSON. Αν ζητήσετε από το Claude να αξιολογήσει μια πιθανή αγορά, το Folio τού στέλνει τα σχετικά στοιχεία. Δεν μπορεί να δώσει εντολή αγοράς ή πώλησης."
     },
     "fleetlight": {
       "title": "Παρακολούθηση υπολογιστών Mac και Linux",
       "description": "Με το Fleetlight ελέγχετε υπολογιστές Mac και Linux μέσω SSH, βλέπετε ποιες εργασίες απέτυχαν και λαμβάνετε ειδοποιήσεις σε Android και iPhone.",
       "heading": "Πότε χρειάζεται ειδοποίηση;",
-      "decision": "Μια αναφορά σφάλματος παραμένει στον υπολογιστή ακόμη κι όταν το πρόβλημα έχει λυθεί. Ξεχώρισα το ιστορικό συμβάντων από τον έλεγχο της τρέχουσας κατάστασης. Έτσι μπορείτε να διερευνήσετε ένα χθεσινό σφάλμα χωρίς να λάβετε σήμερα νέα ειδοποίηση στο κινητό."
+      "decision": "Μια αναφορά σφάλματος παραμένει στον υπολογιστή ακόμη κι όταν το πρόβλημα έχει λυθεί. Ξεχώρισα το ιστορικό συμβάντων από τον έλεγχο της τρέχουσας κατάστασης. Έτσι μπορείτε να διερευνήσετε ένα χθεσινό σφάλμα χωρίς να λάβετε σήμερα νέα ειδοποίηση στο κινητό.",
+      "question": "Έγινε το χθεσινό βραδινό αντίγραφο ασφαλείας;",
+      "answer": "Στο Android, το Fleetlight εμφανίζει πρώτες τις εργασίες που απέτυχαν. Ανοίξτε την εργασία για να δείτε πότε ολοκληρώθηκε τελευταία φορά με επιτυχία, πότε θα εκτελεστεί ξανά και, αν είναι γνωστή, την αιτία της αποτυχίας. Από το κινητό μπορείτε να ελέγξετε τι συνέβη χωρίς να έχετε δικαίωμα αλλαγών στον διακομιστή."
     },
     "plex-open": {
-      "title": "Ταινίες και σειρές σε web και Android",
-      "description": "Με το Plex Open βλέπετε τη δική σας συλλογή ταινιών και σειρών, συνεχίζετε σε άλλη οθόνη και αποθηκεύετε βίντεο με υπότιτλους για προβολή εκτός σύνδεσης.",
+      "title": "Ταινίες και σειρές σε web, Android και iOS",
+      "description": "Με το Plex Open βλέπετε τη συλλογή σας από τον ιστό, αποθηκεύετε ταινίες με υπότιτλους στο Android και συνεχίζετε την προβολή εκτός σύνδεσης σε iPhone και iPad.",
       "heading": "Άλλο η επιλογή, άλλο η προβολή",
-      "decision": "Όταν ψάχνετε ταινία, θέλετε να διαβάσετε την περιγραφή της. Όταν έχετε ήδη δει τη μισή, θέλετε να συνεχίσετε αμέσως. Γι’ αυτό το πάτημα στην αφίσα ανοίγει τις λεπτομέρειες, ενώ το κουμπί αναπαραγωγής ξεκινά το βίντεο χωρίς ενδιάμεση οθόνη."
+      "decision": "Όταν ψάχνετε ταινία, θέλετε να διαβάσετε την περιγραφή της. Όταν έχετε ήδη δει τη μισή, θέλετε να συνεχίσετε αμέσως. Γι’ αυτό το πάτημα στην αφίσα ανοίγει τις λεπτομέρειες, ενώ το κουμπί αναπαραγωγής ξεκινά το βίντεο χωρίς ενδιάμεση οθόνη.",
+      "question": "Τι μπορώ να δω εκτός σύνδεσης στο Plex Open;",
+      "answer": "Στο Android μπορείτε να αποθηκεύσετε μια ταινία ή ένα επεισόδιο μαζί με την αφίσα και τους υπότιτλους πριν μείνετε χωρίς σύνδεση. Στο iPhone και το iPad μπορείτε να αναζητήσετε τις λήψεις σας και να συνεχίσετε την προβολή εκτός σύνδεσης. Μπορείτε επίσης να αλλάξετε τους υπότιτλους χωρίς να κατεβάσετε ξανά το βίντεο."
     }
   },
   "it": {
@@ -47,19 +59,25 @@
       "title": "Portafoglio azionario su Mac e web",
       "description": "Con Folio segui il valore dei titoli, le variazioni giornaliere e gli avvisi di prezzo dal Mac o dal browser. I dati restano sul tuo server, senza accesso al broker.",
       "heading": "Un solo motore di calcolo",
-      "decision": "Volevo ricevere gli avvisi di prezzo nelle notifiche del Mac senza dover mantenere due versioni dei calcoli. L’app usa lo stesso server Python e la stessa interfaccia della versione web. Se i file inclusi non coincidono con gli originali, la compilazione si interrompe."
+      "decision": "Volevo ricevere gli avvisi di prezzo nelle notifiche del Mac senza dover mantenere due versioni dei calcoli. L’app usa lo stesso server Python e la stessa interfaccia della versione web. Se i file inclusi non coincidono con gli originali, la compilazione si interrompe.",
+      "question": "Per usare Folio servono Claude o un collegamento al broker?",
+      "answer": "No. Registri tu le operazioni e Folio calcola il valore del portafoglio in base alle quotazioni che recupera. Lo storico resta in un file JSON locale. Se chiedi a Claude di valutare un possibile acquisto, Folio gli invia i dati per l’analisi. Non può eseguire ordini."
     },
     "fleetlight": {
       "title": "Monitoraggio di Mac e sistemi Linux",
       "description": "Fleetlight monitora Mac e sistemi Linux via SSH. Controlla le attività non riuscite e gli aggiornamenti dal desktop e ricevi avvisi su Android e iPhone.",
       "heading": "Un evento passato non è un allarme",
-      "decision": "Il resoconto di un arresto anomalo può restare sul computer anche dopo la risoluzione del problema. Ho separato la cronologia degli eventi dal controllo dello stato attuale: puoi indagare sul guasto di ieri senza ricevere oggi un nuovo avviso sul telefono."
+      "decision": "Il resoconto di un arresto anomalo può restare sul computer anche dopo la risoluzione del problema. Ho separato la cronologia degli eventi dal controllo dello stato attuale: puoi indagare sul guasto di ieri senza ricevere oggi un nuovo avviso sul telefono.",
+      "question": "Il backup di stanotte è riuscito?",
+      "answer": "Su Android, Fleetlight mostra per prime le attività non riuscite. Apri il backup per vedere l’ultima esecuzione riuscita, la prossima prevista e, se disponibile, la causa dell’errore. L’app è di sola lettura: puoi capire cosa è successo senza autorizzare il telefono a modificare il server."
     },
     "plex-open": {
-      "title": "Libreria multimediale per web e Android",
-      "description": "Con Plex Open sfogli la tua raccolta di film e serie, riprendi la visione su un altro schermo e salvi video con sottotitoli per guardarli offline su Android.",
+      "title": "Libreria multimediale per web, Android e iOS",
+      "description": "Con Plex Open esplori la tua libreria sul web, salvi film con sottotitoli su Android e riprendi la visione offline su iPhone e iPad.",
       "heading": "Scegliere un film o riprenderlo?",
-      "decision": "Quando cerchi un film ti interessa la trama. Se sei già a metà, vuoi riprendere subito la visione. Ho separato le due azioni: un tocco sulla locandina apre la scheda, mentre il pulsante di riproduzione avvia il video senza passaggi intermedi."
+      "decision": "Quando cerchi un film ti interessa la trama. Se sei già a metà, vuoi riprendere subito la visione. Ho separato le due azioni: un tocco sulla locandina apre la scheda, mentre il pulsante di riproduzione avvia il video senza passaggi intermedi.",
+      "question": "Cosa posso guardare offline con Plex Open?",
+      "answer": "Su Android puoi salvare un film o un episodio con locandina e sottotitoli prima di perdere la connessione. Su iPhone e iPad puoi cercare tra i download e riprendere la visione offline. Puoi anche aggiornare i sottotitoli senza scaricare di nuovo il video."
     }
   },
   "de": {
@@ -68,19 +86,25 @@
       "title": "Depotübersicht für Mac und Web",
       "description": "Mit Folio behalten Sie Aktienkurse, Tagesgewinne und Verluste im Blick. Das Dashboard läuft auf Ihrem Mac oder im Browser, ohne Verbindung zum Broker.",
       "heading": "Eine gemeinsame Berechnungsgrundlage",
-      "decision": "Ich wollte Kursmeldungen direkt auf dem Mac anzeigen, ohne die Berechnungen doppelt zu pflegen. Die Mac-App verwendet denselben Python-Server und dasselbe Dashboard wie die Webversion. Weichen die eingebundenen Dateien vom Original ab, bricht der Build ab."
+      "decision": "Ich wollte Kursmeldungen direkt auf dem Mac anzeigen, ohne die Berechnungen doppelt zu pflegen. Die Mac-App verwendet denselben Python-Server und dasselbe Dashboard wie die Webversion. Weichen die eingebundenen Dateien vom Original ab, bricht der Build ab.",
+      "question": "Brauche ich für Folio einen Brokerzugang oder Claude?",
+      "answer": "Nein. Sie tragen Ihre Käufe und Verkäufe selbst ein. Folio ruft die Kurse ab und berechnet den Depotwert. Die Buchungen bleiben in einer lokalen JSON-Datei. Nur wenn Sie Claude um eine Einschätzung zu einem möglichen Kauf bitten, sendet Folio die Zahlen dafür an Claude. Folio kann keine Aufträge erteilen."
     },
     "fleetlight": {
       "title": "Monitoring für Mac und Linux",
       "description": "Fleetlight überwacht Macs und Linux-Rechner per SSH. Prüfen Sie fehlgeschlagene Aufgaben und Updates am Rechner und erhalten Sie Meldungen auf Android und iPhone.",
       "heading": "Wann ist eine Warnung noch aktuell?",
-      "decision": "Ein Absturzbericht bleibt oft auf dem Rechner, wenn das Problem längst behoben ist. Ich habe deshalb die Ereignishistorie von der aktuellen Zustandsprüfung getrennt. So lässt sich der Absturz von gestern untersuchen, ohne dass er heute erneut eine Warnung auf dem Smartphone auslöst."
+      "decision": "Ein Absturzbericht bleibt oft auf dem Rechner, wenn das Problem längst behoben ist. Ich habe deshalb die Ereignishistorie von der aktuellen Zustandsprüfung getrennt. So lässt sich der Absturz von gestern untersuchen, ohne dass er heute erneut eine Warnung auf dem Smartphone auslöst.",
+      "question": "Ist das Backup letzte Nacht gelaufen?",
+      "answer": "Auf Android zeigt Fleetlight fehlgeschlagene Aufgaben zuerst an. Öffnen Sie den Backup-Auftrag, um den letzten erfolgreichen Lauf, den nächsten Termin und, falls bekannt, die Fehlerursache zu sehen. Die App hat nur Lesezugriff. So können Sie den Fehler untersuchen, ohne dem Smartphone Schreibrechte auf dem Server zu geben."
     },
     "plex-open": {
-      "title": "Eigene Mediathek für Web und Android",
-      "description": "Mit Plex Open durchsuchen Sie Ihre Mediathek, setzen Filme auf einem anderen Gerät fort und speichern Videos mit Untertiteln für die Offline-Wiedergabe.",
+      "title": "Eigene Mediathek für Web, Android und iOS",
+      "description": "Mit Plex Open durchsuchen Sie Ihre Mediathek im Web, speichern Filme mit Untertiteln auf Android und schauen auf iPhone und iPad offline weiter.",
       "heading": "Film auswählen oder weiterschauen?",
-      "decision": "Wer einen Film sucht, möchte erst die Beschreibung lesen. Wer schon die Hälfte gesehen hat, möchte direkt weiterschauen. Deshalb habe ich die Aktionen getrennt: Das Filmplakat öffnet die Details, die Wiedergabetaste startet das Video ohne Umweg."
+      "decision": "Wer einen Film sucht, möchte erst die Beschreibung lesen. Wer schon die Hälfte gesehen hat, möchte direkt weiterschauen. Deshalb habe ich die Aktionen getrennt: Das Filmplakat öffnet die Details, die Wiedergabetaste startet das Video ohne Umweg.",
+      "question": "Was kann ich mit Plex Open offline ansehen?",
+      "answer": "Auf Android können Sie vor der Reise einen Film oder eine Folge mit Cover und Untertiteln speichern. Auf dem iPhone und iPad können Sie Ihre Downloads offline durchsuchen und die Wiedergabe fortsetzen. Die Untertitel lassen sich aktualisieren, ohne das Video erneut herunterzuladen."
     }
   },
   "fr": {
@@ -89,19 +113,25 @@
       "title": "Suivi de portefeuille boursier sur Mac et web",
       "description": "Suivez vos actions, leurs variations du jour et vos alertes de cours avec Folio, un tableau de bord sur Mac ou navigateur, sans connexion à votre courtier.",
       "heading": "Les mêmes calculs sur Mac et sur le web",
-      "decision": "Je voulais recevoir les alertes de cours dans les notifications du Mac sans maintenir deux versions des calculs. L’application Mac intègre le même serveur Python et la même interface que la version web. Si les fichiers intégrés diffèrent des originaux, la compilation s’arrête."
+      "decision": "Je voulais recevoir les alertes de cours dans les notifications du Mac sans maintenir deux versions des calculs. L’application Mac intègre le même serveur Python et la même interface que la version web. Si les fichiers intégrés diffèrent des originaux, la compilation s’arrête.",
+      "question": "Faut-il relier Folio à un courtier ou utiliser Claude ?",
+      "answer": "Non. Vous saisissez vos achats et vos ventes. Folio récupère les cours et calcule la valeur du portefeuille. L’historique reste dans un fichier JSON local. Si vous demandez à Claude d’examiner un achat éventuel, Folio lui transmet les chiffres pour cette analyse. Folio ne peut pas passer d’ordre."
     },
     "fleetlight": {
       "title": "Supervision de Mac et de postes Linux",
       "description": "Fleetlight surveille vos Mac et postes Linux via SSH. Repérez les tâches en échec, vérifiez les mises à jour et recevez les alertes sur Android et iPhone.",
       "heading": "Un incident passé n’est pas une alerte",
-      "decision": "Un rapport de plantage peut rester sur le disque longtemps après la résolution du problème. J’ai séparé l’historique des incidents du contrôle de l’état actuel. Vous pouvez ainsi analyser la panne d’hier sans recevoir une nouvelle alerte sur votre téléphone aujourd’hui."
+      "decision": "Un rapport de plantage peut rester sur le disque longtemps après la résolution du problème. J’ai séparé l’historique des incidents du contrôle de l’état actuel. Vous pouvez ainsi analyser la panne d’hier sans recevoir une nouvelle alerte sur votre téléphone aujourd’hui.",
+      "question": "La sauvegarde de cette nuit a-t-elle abouti ?",
+      "answer": "Sur Android, Fleetlight affiche d’abord les tâches qui ont échoué. Ouvrez la sauvegarde pour voir la dernière exécution réussie, la prochaine échéance et, si elle est connue, la cause de l’échec. L’application fonctionne en lecture seule : vous pouvez vérifier ce qui s’est passé sans autoriser le téléphone à modifier le serveur."
     },
     "plex-open": {
-      "title": "Médiathèque pour le web et Android",
-      "description": "Parcourez votre médiathèque avec Plex Open, reprenez un film sur un autre écran ou enregistrez une vidéo avec ses sous-titres pour la regarder hors ligne.",
+      "title": "Médiathèque pour le web, Android et iOS",
+      "description": "Avec Plex Open, parcourez votre médiathèque sur le web, enregistrez des films sous-titrés sur Android et reprenez la lecture hors ligne sur iPhone et iPad.",
       "heading": "Choisir un film ou reprendre la lecture ?",
-      "decision": "Quand on choisit un film, on veut en lire le résumé. Quand on en a déjà vu la moitié, on souhaite reprendre la lecture sans attendre. J’ai donc séparé les deux gestes : toucher l’affiche ouvre la fiche, tandis que le bouton de lecture lance la vidéo directement."
+      "decision": "Quand on choisit un film, on veut en lire le résumé. Quand on en a déjà vu la moitié, on souhaite reprendre la lecture sans attendre. J’ai donc séparé les deux gestes : toucher l’affiche ouvre la fiche, tandis que le bouton de lecture lance la vidéo directement.",
+      "question": "Que puis-je regarder hors connexion avec Plex Open ?",
+      "answer": "Avant de partir, vous pouvez enregistrer sur Android un film ou un épisode avec son affiche et ses sous-titres. Sur iPhone et iPad, vous pouvez chercher dans vos téléchargements et reprendre la lecture hors connexion. Vous pouvez aussi mettre à jour les sous-titres sans télécharger à nouveau la vidéo."
     }
   },
   "es": {
@@ -110,19 +140,25 @@
       "title": "Seguimiento de carteras de acciones para Mac y web",
       "description": "Consulta tus posiciones, las ganancias del día y las alertas de precios con Folio. Se ejecuta en tu servidor o en tu Mac sin conectarse a tu bróker.",
       "heading": "Un panel, dos formas de usarlo",
-      "decision": "Quería recibir alertas de precios nativas en el Mac sin mantener dos versiones de los cálculos de la cartera. La aplicación para Mac ejecuta el mismo servidor Python y el mismo panel que la versión web. Si los archivos incluidos difieren de los originales, la compilación se detiene."
+      "decision": "Quería recibir alertas de precios nativas en el Mac sin mantener dos versiones de los cálculos de la cartera. La aplicación para Mac ejecuta el mismo servidor Python y el mismo panel que la versión web. Si los archivos incluidos difieren de los originales, la compilación se detiene.",
+      "question": "¿Necesito conectar Folio a un bróker o usar Claude?",
+      "answer": "No. Tú registras las compras y ventas, y Folio consulta las cotizaciones para calcular el valor de tu cartera. El historial se guarda en un archivo JSON local. Si pides a Claude que analice una posible compra, Folio le envía las cifras para ese análisis. Folio no puede ejecutar órdenes."
     },
     "fleetlight": {
       "title": "Supervisión de equipos Mac y Linux",
       "description": "Supervisa equipos Mac y Linux por SSH con Fleetlight. Consulta los fallos y el historial de actualizaciones en el escritorio y recibe avisos en Android o iPhone.",
       "heading": "No todos los incidentes requieren una alerta",
-      "decision": "Un informe de error puede seguir ahí mucho después de que se haya resuelto el problema. Separé el historial de incidentes de la comprobación del estado actual para que puedas investigar el fallo de ayer sin recibir hoy otra alerta en el móvil."
+      "decision": "Un informe de error puede seguir ahí mucho después de que se haya resuelto el problema. Separé el historial de incidentes de la comprobación del estado actual para que puedas investigar el fallo de ayer sin recibir hoy otra alerta en el móvil.",
+      "question": "¿Se completó la copia de seguridad de anoche?",
+      "answer": "En Android, Fleetlight muestra primero las tareas fallidas. Abre la tarea para ver cuándo se completó por última vez, cuándo se volverá a ejecutar y, si se conoce, la causa del fallo. La aplicación es de solo lectura: puedes investigar el problema sin dar al móvil permiso para modificar el servidor."
     },
     "plex-open": {
-      "title": "Biblioteca multimedia en tu servidor para web y Android",
-      "description": "Explora tu biblioteca multimedia con Plex Open, continúa una película en otra pantalla y guarda vídeos con subtítulos para verlos sin conexión en Android.",
+      "title": "Biblioteca multimedia para web, Android e iOS",
+      "description": "Con Plex Open exploras tu biblioteca en la web, guardas películas con subtítulos en Android y sigues viendo tus descargas sin conexión en iPhone y iPad.",
       "heading": "Dos motivos para tocar un cartel",
-      "decision": "Cuando eliges una película, quieres saber más sobre ella. Cuando ya vas por la mitad, quieres seguir viéndola. Asigné acciones distintas al cartel y al botón de reproducción para que puedas consultar los detalles sin iniciar el vídeo o retomarlo sin pasar por otra pantalla."
+      "decision": "Cuando eliges una película, quieres saber más sobre ella. Cuando ya vas por la mitad, quieres seguir viéndola. Asigné acciones distintas al cartel y al botón de reproducción para que puedas consultar los detalles sin iniciar el vídeo o retomarlo sin pasar por otra pantalla.",
+      "question": "¿Qué puedo ver sin conexión en Plex Open?",
+      "answer": "Antes de salir de casa, puedes guardar una película o un episodio con su cartel y subtítulos en Android. En el iPhone y el iPad puedes buscar entre tus descargas y seguir viendo el vídeo sin conexión. También puedes actualizar los subtítulos sin volver a descargar el vídeo."
     }
   },
   "ja": {
@@ -131,19 +167,25 @@
       "title": "Macとブラウザで使える株式ポートフォリオ管理",
       "description": "Folioは保有株の評価額や当日の損益を確認できる、自分の環境で動かすダッシュボードです。証券口座に接続する必要はなく、Macでは株価の通知も受け取れます。",
       "heading": "Mac版とWeb版で計算処理を共有",
-      "decision": "計算処理を二重に管理せずに、株価のアラートをMacの通知として届けたいと考えました。そこでMac版にはWeb版と同じPythonサーバーと画面を組み込みました。同梱するファイルが元のファイルと異なる場合はビルドが止まります。"
+      "decision": "計算処理を二重に管理せずに、株価のアラートをMacの通知として届けたいと考えました。そこでMac版にはWeb版と同じPythonサーバーと画面を組み込みました。同梱するファイルが元のファイルと異なる場合はビルドが止まります。",
+      "question": "Folioには証券口座との連携やClaudeが必要ですか？",
+      "answer": "どちらも必要ありません。売買の記録は自分で入力し、Folioが取得した株価から保有株の評価額を計算します。取引履歴は手元のJSONファイルに保存されます。購入候補についてClaudeに意見を求めた場合は、分析に使う数値がClaudeに送られます。Folioから注文を出すことはできません。"
     },
     "fleetlight": {
       "title": "MacとLinuxの稼働監視ツール",
       "description": "FleetlightはSSHで複数のMacとLinuxマシンを監視します。失敗したジョブや更新履歴をデスクトップで確認し、AndroidやiPhoneで通知を受け取れます。",
       "heading": "過去の障害と現在の状態を区別する",
-      "decision": "問題が解消しても、クラッシュレポートは端末に残ります。そこで障害の履歴と現在の稼働状況の判定を分けました。昨日のクラッシュを後から調べられる一方で、同じ記録を理由に今日またスマートフォンに通知が届くことはありません。"
+      "decision": "問題が解消しても、クラッシュレポートは端末に残ります。そこで障害の履歴と現在の稼働状況の判定を分けました。昨日のクラッシュを後から調べられる一方で、同じ記録を理由に今日またスマートフォンに通知が届くことはありません。",
+      "question": "昨夜のバックアップは成功しましたか？",
+      "answer": "Android版のFleetlightでは、失敗したジョブが先頭に並びます。バックアップのジョブを開くと、最後に成功した日時と次回の実行予定がわかります。失敗の原因も、記録があれば表示されます。アプリは読み取り専用なので、スマートフォンにサーバーの変更権限を与えずに調べられます。"
     },
     "plex-open": {
-      "title": "WebとAndroidで使える動画ライブラリ",
-      "description": "Plex Openで自分のサーバーにある映画やドラマを探し、別の端末で続きから再生できます。Androidでは動画と字幕を一緒に保存してオフラインでも視聴できます。",
+      "title": "Web・Android・iOS向けの動画ライブラリ",
+      "description": "Plex Openで自分のサーバーにある動画をWebから探せます。Androidでは映画を字幕付きで保存でき、iPhoneやiPadではダウンロードした動画をオフラインで続きから再生できます。",
       "heading": "作品を選ぶ操作と再生する操作",
-      "decision": "映画を選ぶときはあらすじを読みたいものですが、途中まで見た映画ならすぐに続きを再生したいはずです。そこでポスターをタップすると詳細が開き、再生ボタンを押すと画面を切り替えずに動画が始まるようにしました。"
+      "decision": "映画を選ぶときはあらすじを読みたいものですが、途中まで見た映画ならすぐに続きを再生したいはずです。そこでポスターをタップすると詳細が開き、再生ボタンを押すと画面を切り替えずに動画が始まるようにしました。",
+      "question": "Plex Openでオフライン再生できるのはどんな動画ですか？",
+      "answer": "Androidでは、出かける前に映画やドラマの各話をポスターや字幕と一緒に保存できます。iPhoneやiPadでは、オフラインでもダウンロード済みの作品を検索して、前回の続きから再生できます。字幕の更新に動画の再ダウンロードは必要ありません。"
     }
   },
   "ko": {
@@ -152,19 +194,25 @@
       "title": "Mac과 웹에서 쓰는 주식 포트폴리오 관리 도구",
       "description": "Folio에서 보유 주식의 평가액과 당일 손익을 확인하고 Mac으로 주가 알림을 받아 보세요. 증권 계좌에 연결하지 않고 내 컴퓨터나 서버에서 실행할 수 있습니다.",
       "heading": "Mac 앱과 웹의 계산 방식은 하나로",
-      "decision": "계산 코드를 두 벌로 관리하지 않고도 Mac에서 주가 알림을 받을 수 있게 하고 싶었습니다. 그래서 Mac 앱에 웹 버전과 같은 Python 서버와 대시보드를 넣었습니다. 앱에 포함된 파일이 원본과 다르면 빌드가 중단됩니다."
+      "decision": "계산 코드를 두 벌로 관리하지 않고도 Mac에서 주가 알림을 받을 수 있게 하고 싶었습니다. 그래서 Mac 앱에 웹 버전과 같은 Python 서버와 대시보드를 넣었습니다. 앱에 포함된 파일이 원본과 다르면 빌드가 중단됩니다.",
+      "question": "Folio를 쓰려면 증권 계좌를 연결하거나 Claude를 사용해야 하나요?",
+      "answer": "둘 다 필요 없습니다. 매매 내역을 직접 입력하면 Folio가 시세를 조회해 보유 주식의 평가액을 계산합니다. 거래 내역은 기기의 JSON 파일에 저장됩니다. 매수를 고려 중인 종목에 대해 Claude에 의견을 요청하면 분석에 필요한 수치가 전송됩니다. Folio는 주식 주문을 낼 수 없습니다."
     },
     "fleetlight": {
       "title": "Mac과 Linux 시스템 모니터링",
       "description": "Fleetlight로 SSH를 통해 여러 Mac과 Linux 컴퓨터를 모니터링하세요. 데스크톱에서 실패한 작업과 업데이트 기록을 확인하고 Android와 iPhone에서 알림을 받을 수 있습니다.",
       "heading": "지난 장애 기록과 현재 상태 구분하기",
-      "decision": "문제가 해결된 뒤에도 컴퓨터에는 충돌 보고서가 남아 있을 수 있습니다. 그래서 장애 이력과 현재 상태를 판단하는 과정을 분리했습니다. 어제 발생한 충돌을 나중에 조사할 수 있지만 그 기록 때문에 오늘 휴대폰으로 다시 알림이 오지는 않습니다."
+      "decision": "문제가 해결된 뒤에도 컴퓨터에는 충돌 보고서가 남아 있을 수 있습니다. 그래서 장애 이력과 현재 상태를 판단하는 과정을 분리했습니다. 어제 발생한 충돌을 나중에 조사할 수 있지만 그 기록 때문에 오늘 휴대폰으로 다시 알림이 오지는 않습니다.",
+      "question": "어젯밤 백업은 성공했나요?",
+      "answer": "Android용 Fleetlight는 실패한 작업을 먼저 보여 줍니다. 백업 작업을 열면 마지막으로 성공한 시각과 다음 실행 예정 시각을 확인할 수 있습니다. 실패 원인이 기록돼 있다면 함께 표시됩니다. 앱은 읽기 전용이므로 휴대폰에 서버 변경 권한을 주지 않고도 문제를 파악할 수 있습니다."
     },
     "plex-open": {
-      "title": "웹과 Android용 미디어 라이브러리",
-      "description": "Plex Open에서 내 서버에 저장한 영화와 시리즈를 찾고 다른 기기에서 이어 보세요. Android에서는 동영상과 자막을 함께 저장해 오프라인으로 시청할 수 있습니다.",
+      "title": "웹, Android, iOS용 미디어 라이브러리",
+      "description": "Plex Open으로 내 서버의 영상을 웹에서 찾아보세요. Android에서는 영화를 자막과 함께 저장하고, iPhone과 iPad에서는 다운로드한 영상을 오프라인으로 이어 볼 수 있습니다.",
       "heading": "작품을 고를 때와 이어 볼 때",
-      "decision": "영화를 고를 때는 줄거리를 먼저 읽고 싶지만, 절반쯤 본 영화라면 바로 이어 보고 싶습니다. 그래서 포스터를 누르면 작품 정보가 열리고 재생 버튼을 누르면 중간 화면 없이 영상이 시작되도록 두 동작을 나눴습니다."
+      "decision": "영화를 고를 때는 줄거리를 먼저 읽고 싶지만, 절반쯤 본 영화라면 바로 이어 보고 싶습니다. 그래서 포스터를 누르면 작품 정보가 열리고 재생 버튼을 누르면 중간 화면 없이 영상이 시작되도록 두 동작을 나눴습니다.",
+      "question": "Plex Open에서는 어떤 영상을 오프라인으로 볼 수 있나요?",
+      "answer": "Android에서는 외출 전에 영화나 드라마 에피소드를 포스터, 자막과 함께 저장할 수 있습니다. iPhone과 iPad에서는 인터넷에 연결하지 않아도 다운로드한 작품을 검색하고 보던 곳부터 이어 볼 수 있습니다. 동영상을 다시 받지 않고 자막만 업데이트할 수도 있습니다."
     }
   },
   "zh": {
@@ -173,19 +221,25 @@
       "title": "适用于 Mac 和网页的股票投资组合跟踪工具",
       "description": "用 Folio 查看持仓、每日盈亏和价格提醒。这款自托管的投资组合仪表板既可在浏览器中使用，也能作为 Mac 应用运行，无需连接券商账户。",
       "heading": "同一个仪表板，两种使用方式",
-      "decision": "我希望在 Mac 上收到系统原生的价格提醒，又不想维护两套投资组合计算逻辑。于是我让 Mac 应用运行与网页版相同的 Python 服务器和仪表板。如果打包的文件与原始文件不一致，构建就会停止。"
+      "decision": "我希望在 Mac 上收到系统原生的价格提醒，又不想维护两套投资组合计算逻辑。于是我让 Mac 应用运行与网页版相同的 Python 服务器和仪表板。如果打包的文件与原始文件不一致，构建就会停止。",
+      "question": "使用 Folio 必须关联券商账户或使用 Claude 吗？",
+      "answer": "都不需要。你手动录入买卖记录，Folio 获取行情并计算持仓市值。交易记录保存在本机的 JSON 文件里。如果你请 Claude 分析一笔计划中的买入交易，Folio 会把分析所需的数据发给 Claude。Folio 无法替你下单。"
     },
     "fleetlight": {
       "title": "集中监控 Mac 和 Linux 电脑",
       "description": "使用 Fleetlight 通过 SSH 监控 Mac 和 Linux 电脑，在桌面上排查失败的任务、查看更新记录，在 Android 手机或 iPhone 上接收提醒。",
       "heading": "有故障记录，不一定要发出警报",
-      "decision": "故障排除后，崩溃报告可能还会保留很长时间。我把历史事件和当前状态检查分开，这样你仍然可以追查昨天的崩溃，今天却不会再为同一件事收到手机提醒。"
+      "decision": "故障排除后，崩溃报告可能还会保留很长时间。我把历史事件和当前状态检查分开，这样你仍然可以追查昨天的崩溃，今天却不会再为同一件事收到手机提醒。",
+      "question": "昨晚的备份成功了吗？",
+      "answer": "Android 版 Fleetlight 会把失败的任务排在最前面。打开备份任务，就能看到上次成功的时间和下次计划执行的时间。如果日志里有失败原因，也会一并显示。手机端只有读取权限，无需授予它修改服务器的权限就能排查问题。"
     },
     "plex-open": {
-      "title": "适用于网页和 Android 的自托管媒体库",
-      "description": "用 Plex Open 浏览自己托管的媒体库，换一块屏幕继续看电影，还能在 Android 设备上保存带字幕的视频，方便离线观看。",
+      "title": "适用于网页、Android 和 iOS 的自托管媒体库",
+      "description": "用 Plex Open 在网页上浏览自己托管的媒体库，在 Android 上保存带字幕的电影，或在 iPhone 和 iPad 上离线搜索和续播已下载的视频。",
       "heading": "点海报，还是点播放？",
-      "decision": "选片时，你想先了解影片。看到一半再打开时，你想直接接着看。我把海报和播放按钮分成两个入口，这样查看详情时不会误播放，续看时也不用先打开另一个页面。"
+      "decision": "选片时，你想先了解影片。看到一半再打开时，你想直接接着看。我把海报和播放按钮分成两个入口，这样查看详情时不会误播放，续看时也不用先打开另一个页面。",
+      "question": "Plex Open 支持哪些离线观看方式？",
+      "answer": "在 Android 上，你可以在出门前把电影或单集视频连同海报和字幕一起保存。在 iPhone 和 iPad 上，即使没有网络，也能搜索已下载的影片并从上次暂停的地方继续播放。更新字幕时，无需重新下载视频。"
     }
   }
 }

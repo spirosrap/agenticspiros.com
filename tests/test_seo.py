@@ -16,6 +16,9 @@ class PortfolioParser(HTMLParser):
         self.ids = set()
         self.images = []
         self.headings = []
+        self.subtitle = None
+        self.workflow = []
+        self.in_heading = self.in_workflow = False
         self.meta = {}
         self.services = []
         self.in_service = False
@@ -26,6 +29,10 @@ class PortfolioParser(HTMLParser):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.add(attrs["id"])
+        if tag == "h1":
+            self.in_heading = True
+        if tag == "section" and attrs.get("id") == "workflow":
+            self.in_workflow = True
         if tag == "a":
             self.anchors.append(attrs)
         if tag == "img" and "language-flag" not in attrs.get("class", ""):
@@ -39,6 +46,10 @@ class PortfolioParser(HTMLParser):
         self.is_schema = tag == "script" and attrs.get("type") == "application/ld+json"
 
     def handle_endtag(self, tag):
+        if tag == "h1":
+            self.in_heading = False
+        if tag == "section":
+            self.in_workflow = False
         if tag == "details":
             self.in_service = False
         self.is_schema = False
@@ -50,6 +61,10 @@ class PortfolioParser(HTMLParser):
             self.title = data
         elif self.lasttag == "h1":
             self.headings.append(data)
+        elif self.in_heading and self.lasttag == "span":
+            self.subtitle = data.strip()
+        elif self.in_workflow:
+            self.workflow.append(data.strip())
         elif self.is_schema:
             self.profile = json.loads(data)
         elif self.in_service and self.lasttag == "h3":
@@ -104,6 +119,41 @@ class SearchTests(unittest.TestCase):
         for path in ("demo/index.html", "fable-piano/", "el/other/index.html", "folio/draft.html"):
             self.assertIsNone(re.fullmatch(pattern, path))
 
+    def test_profile_and_previews_point_to_the_same_localized_case_studies(self):
+        for language, home in self.urls.items():
+            with self.subTest(language=language):
+                page = self.pages[home]
+                expected = [SITE + route for lang, route in PROJECT_PAGES.values() if lang == language]
+                previews = [urljoin(home, a["href"]) for a in page.anchors if a.get("class") == "preview"]
+                self.assertCountEqual(previews, expected)
+                self.assertIn("folio/#workflow", [a["href"] for a in page.anchors])
+                parts = page.profile["hasPart"]
+                self.assertCountEqual([part["url"] for part in parts], expected)
+                for part in parts:
+                    case = self.pages[part["url"]].profile
+                    for field in ("@type", "@id", "name", "inLanguage"):
+                        self.assertEqual(part[field], case[field])
+                    self.assertEqual(part["author"]["@id"], page.profile["mainEntity"]["@id"])
+
+    def test_each_project_has_a_distinct_question_and_answer_in_the_page(self):
+        questions, answers = set(), set()
+        for language, route in PROJECT_PAGES.values():
+            with self.subTest(language=language, route=route):
+                page = self.pages[SITE + route]
+                self.assertEqual(len(page.workflow), 2)
+                question, answer = page.workflow
+                self.assertNotIn(question, questions)
+                self.assertNotIn(answer, answers)
+                questions.add(question)
+                answers.add(answer)
+                if route.endswith("plex-open/"):
+                    self.assertIn("iOS", page.title)
+                    self.assertIn("iPad", page.meta["description"])
+                    self.assertIn("iPhone", answer)
+                    for target in (page, self.pages[self.urls[language]]):
+                        self.assertIn("https://github.com/spirosrap/plex-open-ios",
+                                      [a["href"] for a in target.anchors])
+
     def test_project_discovery_and_localization(self):
         self.assertEqual(len({p.title for p in self.pages.values()}), len(self.pages))
         self.assertEqual(len({p.meta["description"] for p in self.pages.values()}), len(self.pages))
@@ -129,7 +179,8 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(page.meta["og:title"], page.title)
                 self.assertEqual(page.meta["og:description"], page.meta["description"])
                 self.assertEqual(len(page.headings), 1)
-                self.assertTrue(page.title.startswith(page.headings[0]))
+                self.assertTrue(page.subtitle)
+                self.assertTrue(page.title.startswith(f"{page.headings[0]}: {page.subtitle} | "))
                 self.assertEqual(len(page.images), 4 if slug == "plex-open/" else 1)
                 self.assertTrue(all(img["alt"] for img in page.images))
                 self.assertEqual(page.images[0].get("fetchpriority"), "high")
@@ -141,6 +192,12 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(schema["name"], page.title)
                 self.assertEqual(schema["inLanguage"], language)
                 self.assertEqual(schema["image"], page.meta["og:image"])
+                primary = schema["primaryImageOfPage"]
+                self.assertEqual(primary["@type"], "ImageObject")
+                self.assertEqual(primary["contentUrl"], schema["image"])
+                self.assertEqual(primary["caption"], page.images[0]["alt"])
+                for attr in ("width", "height"):
+                    self.assertEqual(primary[attr], int(page.images[0][attr]))
                 self.assertEqual(schema["author"]["@id"], self.pages[home].profile["mainEntity"]["@id"])
                 crumbs = schema["breadcrumb"]["itemListElement"]
                 self.assertEqual([(c["position"], c["item"]) for c in crumbs], [(1, home), (2, url)])

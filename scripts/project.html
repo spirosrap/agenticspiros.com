@@ -31,8 +31,12 @@
     .path {display:flex;gap:12px;align-items:center;padding-block:24px;font-size:15px;color:var(--muted)}
     .path a,.related a {color:var(--green);font-weight:600}
     .path a:hover,.related a:hover {text-decoration:underline}
-    .case-study h1 {font:560 58px/1.1 var(--serif);margin:6px 0 0}
+    .case-study h1 {font:560 58px/1.1 var(--serif)}
+    .case-study h1 .eyebrow {display:block;margin-top:8px}
     .case-study {padding-bottom:48px}
+    .workflow {padding-block:32px 42px;border-top:1px solid var(--line)}
+    .workflow h2 {font-size:28px;line-height:1.22}
+    .workflow p {color:var(--muted)}
     .notes-layout {padding-block:52px}
     .notes-layout h2 {font-size:32px;line-height:1.22}
     .note:last-child {border-bottom:0;padding-bottom:0}
@@ -41,6 +45,8 @@
     @media (max-width:760px) {
       .path {padding-block:18px}
       .case-study h1 {font-size:42px}
+      .workflow {gap:14px}
+      .workflow h2 {font-size:24px}
       .notes-layout {padding-block:32px;gap:32px}
       .notes-layout h2 {font-size:27px}
       .related .button {margin-left:0}
@@ -64,6 +70,10 @@
     <div class="wrap">
       <nav class="path"><a href="../#work">$work</a><span aria-hidden="true">/</span><span aria-current="page">$name</span></nav>
       $study
+      <section id="workflow" class="project-grid workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">$question</h2>
+        <p>$answer</p>
+      </section>
     </div>
     <section class="section-alt">
       <div class="wrap notes-layout">

@@ -3,7 +3,14 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.4.4`.
+Current release: `v20.5.0`.
+
+Version 20.5.0 gives each project preview a link to the full case study
+in the current language. A regular click still opens the quick view.
+All nine profiles link to their three case studies in structured data.
+Project pages pair the name with a descriptive heading and answer a
+practical question about Folio, Fleetlight or Plex Open. The Plex Open
+pages now cover offline playback on iPhone and iPad as well as Android.
 
 Version 20.4.4 embeds the active language flag in each built page, saving
 one request on a cold visit. The other flags still load on demand.
@@ -216,9 +223,9 @@ expandable release notes, a four-step process, a dated activity timeline, the
 project index, and an about section with working principles and toolbox.
 
 Featured versions: Fleetlight for Linux 0.16.6, Folio 17.0, Plex Open Web
-0.26.2 and Android 0.23.0. The timeline covers work through 13 December 2026.
-Older entries sit behind
-a native disclosure. Markets tooling stays explicitly labeled as earlier work.
+0.26.2, Android 0.23.0 and iOS 1.2.0. The timeline covers work through
+13 December 2026. Older entries sit behind a native disclosure.
+Markets tooling stays explicitly labeled as earlier work.
 
 The site uses self-hosted Latin and Greek fonts, responsive local images, and
 shared CSS and JavaScript. Content, disclosures, and language links work

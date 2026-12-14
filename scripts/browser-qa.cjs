@@ -70,9 +70,13 @@ async function checkSite(playwrightModule) {
           if (project) {
             await page.locator('.theme-toggle').click()
           } else {
-            await page.locator('#folio .preview').click()
+            const [id, slug] = width === 390 ? ['plex', 'plex-open'] : ['folio', 'folio']
+            const preview = page.locator('#' + id + ' .preview')
+            assert.equal(await preview.getAttribute('href'), slug + '/')
+            await preview.click()
             await page.locator('.project-dialog[open]').waitFor()
-            assert.equal(await page.locator('.project-dialog .project-links a').first().getAttribute('href'), 'folio/')
+            assert.equal(new URL(page.url()).hash, '#' + id)
+            assert.equal(await page.locator('.project-dialog .project-links a').first().getAttribute('href'), slug + '/')
             await page.keyboard.press('Escape')
             await page.locator('.project-dialog[open]').waitFor({ state: 'detached' })
           }
