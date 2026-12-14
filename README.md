@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.1`.
+Current release: `v20.7.2`.
+
+Version 20.7.2 makes email the primary contact button in all nine
+languages. The address remains visible for copying, with X and GitHub
+available as secondary options.
 
 Version 20.7.1 makes each mobile menu link fill its entire row and
 enlarges small labels, captions and controls across all nine languages.
