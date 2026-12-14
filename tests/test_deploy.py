@@ -1,3 +1,4 @@
+import base64
 import re
 import unittest
 from unittest.mock import Mock, patch
@@ -34,6 +35,21 @@ class DeploymentTests(unittest.TestCase):
 
     def test_repository_validates(self):
         self.assertTrue({"index.html", *LOCALIZED_PAGES} <= collect().keys())
+
+    def test_only_the_current_flag_is_embedded(self):
+        files = collect()
+        countries = {"en": "gb", "el": "gr", "ja": "jp", "ko": "kr", "zh": "cn"}
+        for filename, (language, _) in PUBLIC_PAGES.items():
+            with self.subTest(filename=filename):
+                country = countries.get(language, language)
+                flag = files[f"assets/flag-{country}-v1.png"]
+                self.assertLess(len(flag), 1024)
+                src = "data:image/png;base64," + base64.b64encode(flag).decode("ascii")
+                html = files[filename].decode()
+                flags = re.findall(r'class="language-flag" src="([^"]+)"', html)
+                self.assertEqual(flags[0], src)
+                self.assertEqual(flags.count(src), 2)
+                self.assertEqual(sum("assets/flag-" in url for url in flags), 8)
 
     def test_packaged_pages_embed_styles_and_resolve_fonts(self):
         files = collect()

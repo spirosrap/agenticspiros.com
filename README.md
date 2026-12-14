@@ -3,7 +3,10 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.4.3`.
+Current release: `v20.4.4`.
+
+Version 20.4.4 embeds the active language flag in each built page, saving
+one request on a cold visit. The other flags still load on demand.
 
 Version 20.4.3 starts the selected waterfront image preload just after the
 viewport declaration on all nine homepages. The profile JSON-LD now

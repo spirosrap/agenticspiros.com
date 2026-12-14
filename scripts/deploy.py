@@ -1,6 +1,7 @@
 """Publish only tracked public site files using SSH with a pinned host key."""
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -39,6 +40,7 @@ ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".w
 SITE = "https://agenticspiros.com/"
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="(?:\.\./)?(assets/site-v[0-9]+\.css)" />')
 SCRIPT = re.compile(r'<script src="(?:\.\./)?(assets/site-v[0-9]+\.js)" defer fetchpriority="high"></script>')
+CURRENT_FLAG = re.compile(r'<summary [^>]+><img class="language-flag" src="((?:\.\./)?(assets/flag-[a-z]+-v[0-9]+\.png))"')
 
 
 def allowed(path):
@@ -68,13 +70,23 @@ def collect(root=ROOT):
     for filename, (lang, route) in PORTFOLIO_PAGES.items():
         if filename not in files:
             raise ValueError(f"Missing portfolio page: {filename}")
-        page, projects = render_projects(files[filename].decode(), lang, homes, template, copy[lang])
+        source = inline_current_flag(files[filename].decode(), files)
+        page, projects = render_projects(source, lang, homes, template, copy[lang])
         prefix = "../" if route else ""
         files[filename] = inline_script(inline_styles(page, files, prefix), files)
         for slug, study in projects.items():
             files[f"{route}{slug}/index.html"] = inline_styles(study, files, "../" + prefix)
     validate(files)
     return files
+
+
+def inline_current_flag(source, files):
+    """Share the header flag with its menu entry; leave the other flags lazy."""
+    flag = CURRENT_FLAG.search(source)
+    if not flag or flag[2] not in files:
+        raise ValueError("Expected a tracked current-language flag")
+    data = base64.b64encode(files[flag[2]]).decode("ascii")
+    return source.replace(f'src="{flag[1]}"', f'src="data:image/png;base64,{data}"')
 
 
 def inline_styles(page, files, prefix):
