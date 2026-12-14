@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.4.2`.
+Current release: `v20.4.3`.
+
+Version 20.4.3 starts the selected waterfront image preload just after the
+viewport declaration on all nine homepages. The profile JSON-LD now
+sits between the main content and the footer.
 
 Version 20.4.2 trims the shared Latin and Greek web fonts across all nine
 languages. The smaller files include the letters and symbols in use on the

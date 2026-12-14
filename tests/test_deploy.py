@@ -83,7 +83,9 @@ class DeploymentTests(unittest.TestCase):
             with self.subTest(filename=filename):
                 html = files[filename].decode()
                 self.assertNotIn("<script src=", html)
-                self.assertIn('<script type="application/ld+json">', html)
+                profile = html.index('<script type="application/ld+json">')
+                self.assertLess(html.index("</main>"), profile)
+                self.assertLess(profile, html.index("<footer"))
                 self.assertLess(html.index('classList.add("enhancing")'), html.index("<body>"))
                 self.assertEqual(html.count('projects.classList.add("interactive")'), 1)
                 self.assertLess(html.index("</footer>"), html.index('projects.classList.add("interactive")'))
@@ -94,6 +96,9 @@ class DeploymentTests(unittest.TestCase):
         for filename in ("index.html", *LOCALIZED_PAGES):
             with self.subTest(filename=filename):
                 html = files[filename].decode()
+                preload = html.index("document.head.append(preload)")
+                self.assertLess(html.index('<meta name="viewport"'), preload)
+                self.assertLess(preload, html.index('rel="alternate"'))
                 scenes = dict(re.findall(r'<template id="(day|dusk)">(.*?)</template>', html, re.S))
                 self.assertEqual(set(scenes), {"day", "dusk"})
                 self.assertNotEqual(scenes["day"], scenes["dusk"])
