@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.6.0`.
+Current release: `v20.6.1`.
+
+Version 20.6.1 lets mobile browsers skip layout of the sections after
+the project highlights until they approach the viewport. The full text
+stays in the original HTML. Anchor navigation and print use the complete
+layout, and browsers without support keep the previous rendering path.
 
 Version 20.6.0 links each service to a relevant example in the same
 language, with a direct route back from each case study. The build uses

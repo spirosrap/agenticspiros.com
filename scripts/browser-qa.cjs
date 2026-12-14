@@ -79,6 +79,19 @@ async function checkSite(playwrightModule) {
             assert.equal(await page.locator('.project-dialog .project-links a').first().getAttribute('href'), slug + '/')
             await page.keyboard.press('Escape')
             await page.locator('.project-dialog[open]').waitFor({ state: 'detached' })
+            if (width === 390) {
+              const updates = page.locator('#updates')
+              assert.equal(await updates.evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
+              await page.locator('.nav-toggle').click()
+              await page.locator('.nav-links a[href="#updates"]').click()
+              const atUpdates = await updates.evaluate(el => {
+                const top = el.getBoundingClientRect().top
+                const header = document.querySelector('.site-header').getBoundingClientRect()
+                return el.matches(':target') && getComputedStyle(el).contentVisibility === 'visible' &&
+                  top >= header.bottom && top < header.bottom + 40
+              })
+              assert.ok(atUpdates, route + ' missed the mobile updates anchor')
+            }
           }
         }
         checked++
