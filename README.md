@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.4.0`.
+Current release: `v20.4.1`.
+
+Version 20.4.1 includes Spanish accents in the shared Waterfront Sans,
+Mono and Serif subsets. Together they remain under 35 KiB. Opening the
+language menu no longer loads a full font just for the ñ in Español.
 
 Version 20.4.0 adds Spanish at `/es/` and Simplified Chinese at `/zh/`,
 including project pages, release notes, accessibility labels and search metadata.

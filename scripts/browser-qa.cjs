@@ -79,9 +79,17 @@ async function checkSite(playwrightModule) {
         }
         checked++
       }
+      await page.locator('.language-menu summary').click()
+      // Include the menu's accented names in the check for unnecessary fallback downloads.
+      const fallbacks = await page.evaluate(async () => {
+        await document.fonts.ready
+        return performance.getEntriesByType('resource')
+          .map(entry => entry.name)
+          .filter(url => /waterfront-(sans|mono|serif)-v1\.woff2$/.test(url))
+      })
+      assert.deepEqual(fallbacks, [], route + ' loaded full Latin fonts: ' + fallbacks.join(', '))
       if (project) {
         const slug = route.split('/').at(-2)
-        await page.locator('.language-menu summary').click()
         await page.locator('.language-menu a:not([aria-current])').first().click()
         assert.ok(page.url().endsWith('/' + slug + '/'))
         assert.notEqual(await page.locator('html').getAttribute('lang'), language)
