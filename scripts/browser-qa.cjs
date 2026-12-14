@@ -85,9 +85,9 @@ async function checkSite(playwrightModule) {
         await document.fonts.ready
         return performance.getEntriesByType('resource')
           .map(entry => entry.name)
-          .filter(url => /waterfront-(sans|mono|serif)-v1\.woff2$/.test(url))
+          .filter(url => /(?:waterfront-(?:sans|mono|serif|greek)|source-serif-4-greek-560)-v1\.woff2$/.test(url))
       })
-      assert.deepEqual(fallbacks, [], route + ' loaded full Latin fonts: ' + fallbacks.join(', '))
+      assert.deepEqual(fallbacks, [], route + ' loaded fallback fonts: ' + fallbacks.join(', '))
       if (project) {
         const slug = route.split('/').at(-2)
         await page.locator('.language-menu a:not([aria-current])').first().click()

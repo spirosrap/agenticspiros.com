@@ -50,21 +50,25 @@ class DeploymentTests(unittest.TestCase):
                     self.assertIn(font.removeprefix(prefix), files)
 
     def test_first_view_font_budget(self):
+        def covers(face, char):
+            ranges = re.findall(r"U\+([0-9A-F]+)(?:-([0-9A-F]+))?", face)
+            return any(int(lo, 16) <= ord(char) <= int(hi or lo, 16) for lo, hi in ranges)
+
         files = collect()
         for filename in ("index.html", *LOCALIZED_PAGES):
             with self.subTest(filename=filename):
                 html = files[filename].decode()
                 self.assertNotRegex(html, r'<link [^>]*as="font"')
-                # Count only the faces that cover basic Latin, not the rare-character fallback.
+                # Count the main faces, not the smaller Unicode ranges reserved for fallback.
                 faces = re.findall(r"@font-face\s*\{([^}]+)\}", html)
                 latin = [re.search(r"url\((?:\.\./)?([^)]+)\)", face)[1]
-                         for face in faces if "U+0000-00FF" in face]
+                         for face in faces if covers(face, "A")]
                 self.assertEqual(len(latin), 3)
-                self.assertLess(sum(len(files[path]) for path in latin), 35 * 1024)
+                self.assertLess(sum(len(files[path]) for path in latin), 29 * 1024)
                 greek = [re.search(r"url\((?:\.\./)?([^)]+)\)", face)[1]
-                         for face in faces if "U+0370" in face]
+                         for face in faces if covers(face, "Ω")]
                 self.assertEqual(len(greek), 2)
-                self.assertLess(sum(len(files[path]) for path in greek), 20 * 1024)
+                self.assertLess(sum(len(files[path]) for path in greek), 18 * 1024)
 
     def test_inline_styles_requires_a_single_tracked_stylesheet(self):
         link = b'<link rel="stylesheet" href="assets/site-v1.css" />'

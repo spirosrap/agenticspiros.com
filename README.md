@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.4.1`.
+Current release: `v20.4.2`.
+
+Version 20.4.2 trims the shared Latin and Greek web fonts across all nine
+languages. The smaller files include the letters and symbols in use on the
+site. Each font has a separate, non-overlapping range for less common
+characters, served on demand from the original files.
 
 Version 20.4.1 includes Spanish accents in the shared Waterfront Sans,
 Mono and Serif subsets. Together they remain under 35 KiB. Opening the
