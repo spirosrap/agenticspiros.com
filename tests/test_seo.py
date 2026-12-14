@@ -22,6 +22,7 @@ class PortfolioParser(HTMLParser):
         self.meta = {}
         self.services = []
         self.in_service = False
+        self.snippet_exclusions = []
         self.feed(content.decode())
         self.close()
 
@@ -29,6 +30,8 @@ class PortfolioParser(HTMLParser):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.add(attrs["id"])
+        if "data-nosnippet" in attrs:
+            self.snippet_exclusions.append((tag, attrs.get("class")))
         if tag == "h1":
             self.in_heading = True
         if tag == "section" and attrs.get("id") == "workflow":
@@ -43,6 +46,12 @@ class PortfolioParser(HTMLParser):
             self.meta[attrs.get("name") or attrs.get("property")] = attrs["content"]
         elif tag == "details":
             self.in_service = "service" in attrs.get("class", "").split()
+            if self.in_service:
+                self.services.append({})
+        if self.in_service and tag == "p":
+            self.services[-1]["anchor"] = attrs["id"]
+        if self.in_service and tag == "a":
+            self.services[-1]["example"] = attrs["href"]
         self.is_schema = tag == "script" and attrs.get("type") == "application/ld+json"
 
     def handle_endtag(self, tag):
@@ -68,7 +77,9 @@ class PortfolioParser(HTMLParser):
         elif self.is_schema:
             self.profile = json.loads(data)
         elif self.in_service and self.lasttag == "h3":
-            self.services.append(data)
+            self.services[-1]["name"] = data
+        elif self.in_service and self.lasttag == "p":
+            self.services[-1]["description"] = data
 
 
 class SearchTests(unittest.TestCase):
@@ -134,6 +145,42 @@ class SearchTests(unittest.TestCase):
                     for field in ("@type", "@id", "name", "inLanguage"):
                         self.assertEqual(part[field], case[field])
                     self.assertEqual(part["author"]["@id"], page.profile["mainEntity"]["@id"])
+
+    def test_localized_offers_match_visible_services_and_link_both_ways(self):
+        examples = {"web-apps": "folio/", "native-apps": "plex-open/#workflow",
+                    "systems-automation": "fleetlight/#workflow", "ai-tools": "folio/#workflow"}
+        for home in self.urls.values():
+            with self.subTest(home=home):
+                page = self.pages[home]
+                person = page.profile["mainEntity"]
+                offers = person["makesOffer"]
+                self.assertCountEqual([row["anchor"] for row in page.services], examples.keys())
+                self.assertEqual(len(offers), len(page.services))
+                for row, offer in zip(page.services, offers):
+                    anchor = row["anchor"]
+                    self.assertEqual(row["example"], examples[anchor])
+                    service = offer["itemOffered"]
+                    self.assertEqual(offer["@type"], "Offer")
+                    self.assertEqual(service["@type"], "Service")
+                    self.assertEqual(service["provider"]["@id"], person["@id"])
+                    self.assertEqual(service["name"], row["name"])
+                    self.assertEqual(service["description"], row["description"])
+                    self.assertEqual(service["url"], home + "#" + anchor)
+                    project = urljoin(home, row["example"]).split("#")[0]
+                    self.assertIn(service["url"], [urljoin(project, a["href"])
+                                                   for a in self.pages[project].anchors])
+
+    def test_snippets_skip_archived_homepage_notes_but_not_project_history(self):
+        for filename, (_, route) in PUBLIC_PAGES.items():
+            with self.subTest(route=route):
+                expected = [("div", "wrap header-inner"), ("div", "wrap footer-inner")]
+                if filename in PORTFOLIO_PAGES:
+                    expected.extend([("span", "local-time"), ("div", None)])
+                    html = self.files[filename].decode()
+                    archive = html.split('<details class="earlier">', 1)[1].split("</details>", 1)[0].strip()
+                    self.assertRegex(archive, r'^<summary>[^<]+</summary>\s*<div data-nosnippet>\s*<article')
+                    self.assertRegex(archive, r'</article>\s*</div>$')
+                self.assertCountEqual(self.pages[SITE + route].snippet_exclusions, expected)
 
     def test_each_project_has_a_distinct_question_and_answer_in_the_page(self):
         questions, answers = set(), set()
@@ -229,7 +276,5 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(person["@type"], "Person")
                 self.assertEqual(person["@id"], SITE + "#spiros-raptis")
                 self.assertEqual(person["description"], page.meta["description"])
-                self.assertEqual(len(page.services), 4)
-                self.assertEqual([offer["itemOffered"]["name"] for offer in person["makesOffer"]], page.services)
         self.assertEqual(len(titles), len(self.urls))
         self.assertEqual(len(descriptions), len(self.urls))

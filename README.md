@@ -3,7 +3,17 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.5.0`.
+Current release: `v20.6.0`.
+
+Version 20.6.0 links each service to a relevant example in the same
+language, with a direct route back from each case study. The build uses
+the four visible service headings and descriptions for the profile's
+structured data. Keep each service anchor on the paragraph inside the
+disclosure so a direct link opens it without JavaScript.
+
+The header, clock, footer and archived homepage notes use
+[`data-nosnippet`](https://developers.google.com/search/docs/appearance/snippet).
+The latest updates and full project histories remain eligible for snippets.
 
 Version 20.5.0 gives each project preview a link to the full case study
 in the current language. A regular click still opens the quick view.

@@ -7,6 +7,12 @@ from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 PROJECTS = {"folio": "folio", "fleetlight": "fleetlight", "plex": "plex-open"}
+SERVICE_EXAMPLES = {
+    "#folio": "folio/",
+    "#plex": "plex-open/#workflow",
+    "#fleetlight": "fleetlight/#workflow",
+    "#folio-claude": "folio/#workflow",
+}
 
 
 def fragment(html, pattern):
@@ -32,6 +38,7 @@ def render_projects(source, language, homes, template, copy):
     person = profile["mainEntity"]
     work = ET.fromstring(fragment(source, r'<h2 id="work-title">.*?</h2>')).text
     updates = ET.fromstring(fragment(source, r'<h2 id="updates-title">.*?</h2>')).text
+    services = ET.fromstring(fragment(source, r'<a href="#services">.*?</a>')).text
     assets = "../assets" if home == homes["en"] else "../../assets"
 
     def nested(html):
@@ -40,6 +47,7 @@ def render_projects(source, language, homes, template, copy):
     contact = fragment(source, r'<a class="nav-contact".*?</a>').replace('href="#contact"', 'href="../#contact"')
     shared = dict(
         language=language, author=escape(person["name"]), work=escape(work), updates=escape(updates),
+        services=escape(services),
         version=ET.fromstring(fragment(source, r'<meta name="build-version"[^>]+>')).get("content"),
         locales="\n  ".join(re.findall(r'<meta property="og:locale[^>]+>', source)),
         assets=assets, stylesheet=fragment(source, r'<link rel="stylesheet"[^>]+>'),
@@ -93,11 +101,35 @@ def render_projects(source, language, homes, template, copy):
         return note
 
     linked = re.sub(r'<article class="note"[^>]*>.*?</article>', link_note, linked, flags=re.S)
-    linked = linked.replace("</head>", "<style>a.note-tag{text-decoration:underline;text-underline-offset:3px}</style>\n</head>")
-    for project_id, slug in PROJECTS.items():
-        # Keep hash-driven quick views and the offline source preview intact.
-        linked = linked.replace(f'class="text-link" href="#{project_id}"', f'class="text-link" href="{slug}/"')
-    linked = linked.replace('class="text-link" href="#folio-claude"', 'class="text-link" href="folio/#workflow"')
+    linked = linked.replace("</head>", "<style>a.note-tag{text-decoration:underline;text-underline-offset:3px}"
+                            ".service>p[id]{scroll-margin-top:112px}</style>\n</head>")
+
+    # One localized disclosure supplies the offer, example and return link.
+    person["makesOffer"] = []
+    service_links = {slug: [] for slug in projects}
+
+    def link_service(match):
+        block = match[0]
+        service = ET.fromstring(block)
+        name = service.findtext("summary/h3")
+        description = service.find("p")
+        anchor = description.attrib["id"]
+        example = service.find("a").attrib["href"]
+        target = SERVICE_EXAMPLES[example]
+        slug = target.split("/", 1)[0]
+        service_links[slug].append(f'<a href="../#{escape(anchor)}">{escape(name)}</a>')
+        person["makesOffer"].append({
+            "@type": "Offer",
+            "itemOffered": {
+                "@type": "Service", "name": name, "url": home + "#" + anchor,
+                "description": description.text, "provider": {"@id": person["@id"]},
+            },
+        })
+        return block.replace(f'href="{example}"', f'href="{target}"')
+
+    linked = re.sub(r'<details class="service" .*?</details>', link_service, linked, flags=re.S)
+    if len(person["makesOffer"]) != len(SERVICE_EXAMPLES) or not all(service_links.values()):
+        raise ValueError(f"Incomplete service examples: {language}")
 
     pages = {}
     profile["hasPart"] = []
@@ -147,6 +179,7 @@ def render_projects(source, language, homes, template, copy):
         }
         pages[slug] = template.substitute(
             **shared, url=url, alternates=alternates, menu=markup(menu), siblings=siblings,
+            service_links="\n        ".join(service_links[slug]),
             title=escape(title), name=escape(names[slug]), description=escape(text["description"]),
             heading=escape(text["heading"]), decision=escape(text["decision"]),
             question=escape(text["question"]), answer=escape(text["answer"]),
