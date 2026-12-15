@@ -74,9 +74,9 @@ def collect(root=ROOT):
         source = inline_current_flag(files[filename].decode(), files)
         page, projects = render_projects(source, lang, homes, template, copy[lang])
         prefix = "../" if route else ""
-        files[filename] = inline_script(inline_styles(page, files, prefix), files)
+        files[filename] = inline_script(inline_styles(page, files, prefix, lang), files)
         for slug, study in projects.items():
-            files[f"{route}{slug}/index.html"] = inline_styles(study, files, "../" + prefix)
+            files[f"{route}{slug}/index.html"] = inline_styles(study, files, "../" + prefix, lang)
     for filename in PUBLIC_PAGES:
         files[filename] = add_language_hints(inline_script(files[filename], files, SCROLL_SCRIPT))
     validate(files)
@@ -102,7 +102,7 @@ def inline_current_flag(source, files):
     return source.replace(f'src="{flag[1]}"', f'src="data:image/png;base64,{data}"')
 
 
-def inline_styles(page, files, prefix):
+def inline_styles(page, files, prefix, lang):
     """Package only the portfolio stylesheet, using the existing public file map."""
     html = page.decode()
     links = list(STYLESHEET.finditer(html))
@@ -112,6 +112,11 @@ def inline_styles(page, files, prefix):
     css = files[link[1]].decode()
     if "</style" in css.lower():
         raise ValueError("Unexpected closing style tag in stylesheet")
+    # Native typography needs only the shared rules, not the web font ranges.
+    if lang in {"ko", "zh"}:
+        _, boundary, css = css.partition("/* End web fonts */\n")
+        if not boundary or not css.strip():
+            raise ValueError("Missing shared styles after web fonts")
     # Font URLs now resolve relative to the page instead of assets/.
     css = css.replace("url(fonts/", f"url({prefix}assets/fonts/")
     return (html[:link.start()] + "<style>" + css + "</style>" + html[link.end():]).encode()

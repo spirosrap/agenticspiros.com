@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.12`.
+Current release: `v20.7.13`.
+
+Version 20.7.13 extends native fonts to Korean desktop and omits unused
+web font definitions from Korean and Chinese pages. French mobile uses
+the device's monospace font for small labels and waits to load offscreen
+project previews until they enter view or scrolling begins.
 
 Version 20.7.12 uses the device's monospace font for the English clock
 and small labels on screens at least 761 px wide. This saves one 4,480-byte

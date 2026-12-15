@@ -53,14 +53,19 @@ class DeploymentTests(unittest.TestCase):
 
     def test_packaged_pages_embed_styles_and_resolve_fonts(self):
         files = collect()
-        for filename in ("index.html", *LOCALIZED_PAGES):
+        for filename, (language, route) in PUBLIC_PAGES.items():
             with self.subTest(filename=filename):
                 html = files[filename].decode()
                 self.assertNotIn('rel="stylesheet"', html)
                 css = re.search(r"<style>(.*?)</style>", html, re.S)[1]
+                self.assertIn(":root {", css)
+                if language in {"ko", "zh"}:
+                    self.assertNotIn("@font-face", css)
+                    self.assertNotIn(".woff2", css)
+                    continue
                 fonts = re.findall(r"url\(([^)]+\.woff2)\)", css)
                 self.assertTrue(fonts)
-                prefix = "" if filename == "index.html" else "../"
+                prefix = "../" * route.count("/")
                 for font in fonts:
                     self.assertTrue(font.startswith(prefix + "assets/fonts/"))
                     self.assertIn(font.removeprefix(prefix), files)
@@ -71,17 +76,20 @@ class DeploymentTests(unittest.TestCase):
             return any(int(lo, 16) <= ord(char) <= int(hi or lo, 16) for lo, hi in ranges)
 
         files = collect()
-        for filename in ("index.html", *LOCALIZED_PAGES):
+        for filename, (language, _) in PUBLIC_PAGES.items():
             with self.subTest(filename=filename):
                 html = files[filename].decode()
                 self.assertNotRegex(html, r'<link [^>]*as="font"')
                 # Count the main faces, not the smaller Unicode ranges reserved for fallback.
                 faces = re.findall(r"@font-face\s*\{([^}]+)\}", html)
-                latin = [re.search(r"url\((?:\.\./)?([^)]+)\)", face)[1]
+                if language in {"ko", "zh"}:
+                    self.assertEqual(faces, [])
+                    continue
+                latin = [re.search(r"url\((?:\.\./)*([^)]+)\)", face)[1]
                          for face in faces if covers(face, "A")]
                 self.assertEqual(len(latin), 3)
                 self.assertLess(sum(len(files[path]) for path in latin), 29 * 1024)
-                greek = [re.search(r"url\((?:\.\./)?([^)]+)\)", face)[1]
+                greek = [re.search(r"url\((?:\.\./)*([^)]+)\)", face)[1]
                          for face in faces if covers(face, "Ω")]
                 self.assertEqual(len(greek), 2)
                 self.assertLess(sum(len(files[path]) for path in greek), 18 * 1024)
@@ -91,7 +99,13 @@ class DeploymentTests(unittest.TestCase):
         for html, files in [(link, {}), (link * 2, {"assets/site-v1.css": b""}),
                             (link, {"assets/site-v1.css": b"</style>"})]:
             with self.assertRaises(ValueError):
-                inline_styles(html, files, "")
+                inline_styles(html, files, "", "en")
+
+    def test_native_font_pages_require_shared_styles(self):
+        link = b'<link rel="stylesheet" href="assets/site-v1.css" />'
+        for css in (b":root {}", b"@font-face {}\n/* End web fonts */\n"):
+            with self.assertRaisesRegex(ValueError, "Missing shared styles"):
+                inline_styles(link, {"assets/site-v1.css": css}, "", "zh")
 
     def test_packaged_pages_run_portfolio_script_once_after_markup(self):
         files = collect()
