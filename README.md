@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.11`.
+Current release: `v20.7.12`.
+
+Version 20.7.12 uses the device's monospace font for the English clock
+and small labels on screens at least 761 px wide. This saves one 4,480-byte
+font download. English mobile, heading and body fonts are unchanged.
 
 Version 20.7.11 uses the device's monospace font for the Italian clock
 and labels on desktop. Chinese mobile pages now use the same local fonts

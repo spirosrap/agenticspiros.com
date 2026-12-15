@@ -122,7 +122,7 @@ async function checkSite(playwrightModule) {
         if (language === 'zh') {
           errors.push(route + ' downloaded a web font at ' + width + 'px')
         } else if (request.url().includes('/waterfront-mono-') &&
-            (['es', 'it'].includes(language) || (['de', 'fr'].includes(language) && width >= 761))) {
+            (['es', 'it'].includes(language) || (['en', 'de', 'fr'].includes(language) && width >= 761))) {
           errors.push(route + ' downloaded a monospace font at ' + width + 'px')
         }
       })
