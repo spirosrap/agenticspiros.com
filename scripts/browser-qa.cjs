@@ -96,9 +96,16 @@ async function checkSite(playwrightModule) {
     let checked = 0
     for (const [route, { language, project }] of Object.entries(files.pages)) {
       const page = await context.newPage()
-      if (language === 'ko') await page.setViewportSize({ width: 390, height: 844 })
+      if (language === 'ko' || language === 'it') await page.setViewportSize({ width: 390, height: 844 })
       page.setDefaultTimeout(8000)
       page.on('pageerror', error => errors.push(language + ' ' + error.message))
+      page.on('request', request => {
+        if (!request.url().includes('/waterfront-mono-') || new URL(page.url()).pathname !== route) return
+        const width = page.viewportSize().width
+        if (language === 'es' || (language === 'it' && width <= 760)) {
+          errors.push(route + ' downloaded a monospace font at ' + width + 'px')
+        }
+      })
       await page.goto(origin + route)
       assert.equal(await page.locator('html').getAttribute('lang'), language)
       if (language === 'ko') {

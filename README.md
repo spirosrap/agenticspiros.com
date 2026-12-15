@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.7`.
+Current release: `v20.7.8`.
+
+Version 20.7.8 uses the device's monospace font for the clock and small
+labels on Spanish pages and on Italian pages up to 760 px wide. This
+saves one font request without changing heading or body fonts.
 
 Version 20.7.7 limits in-page scroll animations to 200 ms across all nine
 languages. Section links and Back to top jump instantly when reduced motion
