@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.8`.
+Current release: `v20.7.9`.
+
+Version 20.7.9 skips web font downloads on Chinese pages and uses the
+device's monospace font for German and French labels and clocks on
+screens at least 761 px wide. Smaller screens keep their existing fonts.
 
 Version 20.7.8 uses the device's monospace font for the clock and small
 labels on Spanish pages and on Italian pages up to 760 px wide. This

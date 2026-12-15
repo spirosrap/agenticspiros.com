@@ -102,18 +102,19 @@ async function checkSite(playwrightModule) {
       page.on('request', request => {
         if (!request.url().includes('/waterfront-mono-') || new URL(page.url()).pathname !== route) return
         const width = page.viewportSize().width
-        if (language === 'es' || (language === 'it' && width <= 760)) {
+        if (language === 'es' || (language === 'it' && width <= 760) ||
+            (['de', 'fr'].includes(language) && width >= 761)) {
           errors.push(route + ' downloaded a monospace font at ' + width + 'px')
         }
       })
       await page.goto(origin + route)
       assert.equal(await page.locator('html').getAttribute('lang'), language)
-      if (language === 'ko') {
+      if (language === 'ko' || language === 'zh') {
         const fonts = await page.evaluate(async () => {
           await document.fonts.ready
           return performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('.woff2')).map(entry => entry.name)
         })
-        assert.deepEqual(fonts, [], route + ' downloaded web fonts on mobile')
+        assert.deepEqual(fonts, [], route + ' downloaded web fonts at ' + page.viewportSize().width + 'px')
       }
       if (!project) {
         const clock = page.locator('.local-time time[datetime]')
