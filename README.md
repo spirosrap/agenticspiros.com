@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.10`.
+Current release: `v20.7.11`.
+
+Version 20.7.11 uses the device's monospace font for the Italian clock
+and labels on desktop. Chinese mobile pages now use the same local fonts
+as desktop, and the homepage waits until project screenshots enter the
+viewport before loading them on mobile.
 
 Version 20.7.10 defers offscreen project screenshots on the Korean
 mobile homepage until they enter view or scrolling begins. Screenshots

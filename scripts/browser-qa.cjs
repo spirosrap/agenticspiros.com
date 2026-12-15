@@ -112,20 +112,23 @@ async function checkSite(playwrightModule) {
     let checked = 0
     for (const [route, { language, project }] of Object.entries(files.pages)) {
       const page = await context.newPage()
-      if (language === 'ko' || language === 'it') await page.setViewportSize({ width: 390, height: 844 })
+      const nativeMobile = language === 'ko' || language === 'zh'
+      if (nativeMobile || language === 'it') await page.setViewportSize({ width: 390, height: 844 })
       page.setDefaultTimeout(8000)
       page.on('pageerror', error => errors.push(language + ' ' + error.message))
       page.on('request', request => {
-        if (!request.url().includes('/waterfront-mono-') || new URL(page.url()).pathname !== route) return
+        if (request.resourceType() !== 'font' || new URL(page.url()).pathname !== route) return
         const width = page.viewportSize().width
-        if (language === 'es' || (language === 'it' && width <= 760) ||
-            (['de', 'fr'].includes(language) && width >= 761)) {
+        if (language === 'zh') {
+          errors.push(route + ' downloaded a web font at ' + width + 'px')
+        } else if (request.url().includes('/waterfront-mono-') &&
+            (['es', 'it'].includes(language) || (['de', 'fr'].includes(language) && width >= 761))) {
           errors.push(route + ' downloaded a monospace font at ' + width + 'px')
         }
       })
       await page.goto(origin + route)
       assert.equal(await page.locator('html').getAttribute('lang'), language)
-      if (language === 'ko' || language === 'zh') {
+      if (nativeMobile) {
         const fonts = await page.evaluate(async () => {
           await document.fonts.ready
           return performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('.woff2')).map(entry => entry.name)
@@ -133,7 +136,7 @@ async function checkSite(playwrightModule) {
         assert.deepEqual(fonts, [], route + ' downloaded web fonts at ' + page.viewportSize().width + 'px')
       }
       if (!project) {
-        if (language === 'ko') await checkMobileCover(page)
+        if (nativeMobile) await checkMobileCover(page)
         const clock = page.locator('.local-time time[datetime]')
         await clock.waitFor({ state: 'visible' })
         const [stamp, time] = await clock.evaluate(el => [el.dateTime, el.textContent])
