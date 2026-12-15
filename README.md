@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.5`.
+Current release: `v20.7.6`.
+
+Version 20.7.6 makes supporting text in Process and Latest larger and
+increases contrast in both themes across all nine languages. Process now
+uses one column on phones, and Latest gives translated dates more room.
 
 Version 20.7.5 adds a short benefit to the Folio, Fleetlight and Plex Open
 cards in all nine languages. Each link exposes the benefit to screen readers,
