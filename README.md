@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.9`.
+Current release: `v20.7.10`.
+
+Version 20.7.10 defers offscreen project screenshots on the Korean
+mobile homepage until they enter view or scrolling begins. Screenshots
+already in view still load immediately.
 
 Version 20.7.9 skips web font downloads on Chinese pages and uses the
 device's monospace font for German and French labels and clocks on

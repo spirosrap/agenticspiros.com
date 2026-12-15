@@ -43,6 +43,22 @@ async function checkServicesRow(page, route, width) {
   }
 }
 
+async function checkMobileCover(page) {
+  // Place the screen edge just above Folio regardless of the local system font.
+  const cover = page.locator('#folio .preview-image')
+  const height = Math.floor((await cover.boundingBox()).y) - 8
+  await page.setViewportSize({ width: 390, height })
+  await page.reload({ waitUntil: 'networkidle' })
+  const initial = await page.evaluate(() => ({
+    hero: document.querySelector('.hero img').currentSrc,
+    images: performance.getEntriesByType('resource').filter(r => /\.(avif|webp)$/.test(r.name)).map(r => r.name)
+  }))
+  assert.deepEqual(initial.images, [initial.hero], 'Offscreen preview competed with the mobile hero')
+  await cover.scrollIntoViewIfNeeded()
+  await page.waitForFunction(() => document.querySelector('#folio .preview-image img').naturalWidth > 0)
+  await page.evaluate(() => window.scrollTo(0, 0))
+}
+
 async function checkBackToTop(page, route) {
   // Repeat the same fragment after changing the motion preference in place.
   for (const reducedMotion of ['no-preference', 'reduce']) {
@@ -117,6 +133,7 @@ async function checkSite(playwrightModule) {
         assert.deepEqual(fonts, [], route + ' downloaded web fonts at ' + page.viewportSize().width + 'px')
       }
       if (!project) {
+        if (language === 'ko') await checkMobileCover(page)
         const clock = page.locator('.local-time time[datetime]')
         await clock.waitFor({ state: 'visible' })
         const [stamp, time] = await clock.evaluate(el => [el.dateTime, el.textContent])
