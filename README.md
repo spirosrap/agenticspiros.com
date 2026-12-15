@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.4`.
+Current release: `v20.7.5`.
+
+Version 20.7.5 adds a short benefit to the Folio, Fleetlight and Plex Open
+cards in all nine languages. Each link exposes the benefit to screen readers,
+and the screenshots stay aligned when translated labels wrap.
 
 Version 20.7.4 presents the browser QA sample alongside the three featured
 apps on all nine homepages. Its coverage matrix shows the 252 combinations
