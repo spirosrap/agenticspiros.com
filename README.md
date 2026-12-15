@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.3`.
+Current release: `v20.7.4`.
+
+Version 20.7.4 presents the browser QA sample alongside the three featured
+apps on all nine homepages. Its coverage matrix shows the 252 combinations
+of page, screen width and language, with links to the PDF and source.
 
 Version 20.7.3 adds a browser QA work sample under Selected work on all
 nine homepages. The PDF describes the v20.7.2 Playwright coverage and

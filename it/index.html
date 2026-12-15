@@ -39,7 +39,7 @@
     preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <meta name="build-version" content="20.7.3" />
+  <meta name="build-version" content="20.7.4" />
   <meta name="description" content="Sviluppo integrazioni in Python, dashboard e strumenti di monitoraggio per chi controlla i dati a mano. Lavoro da Salonicco, in greco e in inglese." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -75,7 +75,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>Spiros Raptis | Automazione con Python, API e strumenti interni</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/site-v2072.css" />
+  <link rel="stylesheet" href="../assets/site-v2074.css" />
   <script src="../assets/site-v2063.js" defer fetchpriority="high"></script>
 </head>
 <body>
@@ -285,14 +285,33 @@
           <button autofocus aria-label="Chiudi" title="Chiudi" type="submit"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
         </form>
       </dialog>
-      <details class="release" id="browser-qa" open="">
-        <summary>Test del browser su 36 pagine e 7 larghezze</summary>
-        <div class="release-body">
-          <p>Uso Playwright per verificare il layout in 252 combinazioni di pagina e larghezza. I test mirati coprono i menu mobili, la chiusura da tastiera e il cambio di lingua. Il documento spiega cosa viene controllato e come eseguire i test.</p>
-          <div class="project-links">
-            <a href="https://raw.githubusercontent.com/spirosrap/agenticspiros.com/main/docs/qa-automation-sample.pdf">Esempio QA (PDF in inglese)</a>
-            <a href="https://github.com/spirosrap/agenticspiros.com/blob/b0d1a25d9a917b292b3855d201525fa2614af9ef/scripts/browser-qa.cjs">Codice Playwright</a>
+      <details class="qa-sample" id="browser-qa" open="">
+        <summary>
+          <span class="qa-title">
+            <svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg>
+            <span><strong>Test automatici nel browser</strong><span>Playwright · Chromium</span></span>
+          </span>
+          <span class="qa-count"><strong>252 layout</strong> 36 pagine · 7 larghezze di schermo</span>
+          <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <div class="qa-content">
+          <div>
+            <p>Verifico in nove lingue che le immagini si carichino e che i contenuti rientrino nello schermo. Provo anche il menu mobile, il cambio di lingua e la chiusura delle anteprime con Esc.</p>
+            <div class="qa-links">
+              <a class="button" href="https://raw.githubusercontent.com/spirosrap/agenticspiros.com/main/docs/qa-automation-sample.pdf"><svg aria-hidden="true" class="lucide lucide-file-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 18v-6" /><path d="m9 15 3 3 3-3" /></svg> Esempio QA (PDF in inglese)</a>
+              <a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/b0d1a25d9a917b292b3855d201525fa2614af9ef/scripts/browser-qa.cjs"><svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> Codice sorgente</a>
+            </div>
           </div>
+          <table class="qa-matrix">
+            <caption>Un quadrato per lingua</caption>
+            <thead><tr><th scope="col" aria-label="Larghezza dello schermo in pixel">px</th><th>320</th><th>360</th><th>390</th><th>768</th><th>900</th><th>1024</th><th>1440</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Home</th><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr>
+              <tr><th scope="row">Folio</th><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr>
+              <tr><th scope="row">Fleetlight</th><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr>
+              <tr><th scope="row">Plex Open</th><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr>
+            </tbody>
+          </table>
         </div>
       </details>
     </section>
@@ -526,7 +545,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Aggiornato il 15 dicembre 2026 · v20.7.3</span>
+      <span>Aggiornato il 15 dicembre 2026 · v20.7.4</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Telefono: +1 989 863 7973</a>

@@ -39,7 +39,7 @@
     preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <meta name="build-version" content="20.7.3" />
+  <meta name="build-version" content="20.7.4" />
   <meta name="description" content="데이터를 직접 대조하는 팀을 위해 Python으로 시스템을 연동하고 대시보드와 모니터링 도구를 만듭니다. 그리스 테살로니키에서 영어와 그리스어로 직접 소통합니다." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -75,7 +75,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>스피로스 랍티스 | Python 업무 자동화, API 연동, 사내 도구 개발</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/site-v2072.css" />
+  <link rel="stylesheet" href="../assets/site-v2074.css" />
   <script src="../assets/site-v2063.js" defer fetchpriority="high"></script>
 </head>
 <body>
@@ -285,14 +285,33 @@
           <button autofocus aria-label="닫기" title="닫기" type="submit"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
         </form>
       </dialog>
-      <details class="release" id="browser-qa" open="">
-        <summary>36개 페이지와 7가지 화면 너비의 브라우저 테스트</summary>
-        <div class="release-body">
-          <p>Playwright로 페이지와 화면 너비의 252가지 조합에서 레이아웃을 확인합니다. 모바일 메뉴, 키보드로 닫기, 언어 전환도 따로 테스트합니다. 문서에는 테스트 범위와 실행 방법을 정리했습니다.</p>
-          <div class="project-links">
-            <a href="https://raw.githubusercontent.com/spirosrap/agenticspiros.com/main/docs/qa-automation-sample.pdf">QA 작업 샘플 (영문 PDF)</a>
-            <a href="https://github.com/spirosrap/agenticspiros.com/blob/b0d1a25d9a917b292b3855d201525fa2614af9ef/scripts/browser-qa.cjs">Playwright 소스 코드</a>
+      <details class="qa-sample" id="browser-qa" open="">
+        <summary>
+          <span class="qa-title">
+            <svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg>
+            <span><strong>브라우저 테스트 자동화</strong><span>Playwright · Chromium</span></span>
+          </span>
+          <span class="qa-count"><strong>레이아웃 252개</strong> 36개 페이지 · 화면 너비 7종</span>
+          <svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <div class="qa-content">
+          <div>
+            <p>9개 언어에서 이미지가 로드되고 콘텐츠가 화면 안에 맞게 표시되는지 확인합니다. 모바일 메뉴와 언어 전환, Esc 키로 미리보기 닫기도 테스트합니다.</p>
+            <div class="qa-links">
+              <a class="button" href="https://raw.githubusercontent.com/spirosrap/agenticspiros.com/main/docs/qa-automation-sample.pdf"><svg aria-hidden="true" class="lucide lucide-file-down" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 18v-6" /><path d="m9 15 3 3 3-3" /></svg> QA 예시 (영문 PDF)</a>
+              <a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/b0d1a25d9a917b292b3855d201525fa2614af9ef/scripts/browser-qa.cjs"><svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg> 소스 코드</a>
+            </div>
           </div>
+          <table class="qa-matrix">
+            <caption>한 칸당 한 언어</caption>
+            <thead><tr><th scope="col" aria-label="화면 너비(픽셀)">px</th><th>320</th><th>360</th><th>390</th><th>768</th><th>900</th><th>1024</th><th>1440</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">홈</th><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr>
+              <tr><th scope="row">Folio</th><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr>
+              <tr><th scope="row">Fleetlight</th><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr>
+              <tr><th scope="row">Plex Open</th><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td></tr>
+            </tbody>
+          </table>
         </div>
       </details>
     </section>
@@ -527,7 +546,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 스피로스 랍티스</span>
-      <span>2026년 12월 15일 업데이트 · v20.7.3</span>
+      <span>2026년 12월 15일 업데이트 · v20.7.4</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">전화 +1 989 863 7973</a>
