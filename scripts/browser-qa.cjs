@@ -43,6 +43,28 @@ async function checkServicesRow(page, route, width) {
   }
 }
 
+async function checkBackToTop(page, route) {
+  // Repeat the same fragment after changing the motion preference in place.
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    await page.emulateMedia({ reducedMotion })
+    const { from, immediately } = await page.locator('.back-top').evaluate(link => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })
+      const from = window.scrollY
+      link.click()
+      return { from, immediately: window.scrollY }
+    })
+    assert.ok(from > 0, route + ' did not start below the fold')
+    assert.equal(new URL(page.url()).hash, '#top')
+    if (reducedMotion === 'reduce') {
+      assert.equal(immediately, 0, route + ' animated with reduced motion')
+    } else {
+      assert.ok(immediately > 0, route + ' skipped the return animation')
+      // Allow time for the browser to paint the final frame after the 200 ms cap.
+      await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 400 })
+    }
+  }
+}
+
 async function checkSite(playwrightModule) {
   const browser = await launchBrowser(playwrightModule)
   try {
@@ -131,6 +153,7 @@ async function checkSite(playwrightModule) {
         }
         checked++
       }
+      await checkBackToTop(page, route)
       await page.locator('.language-menu summary').click()
       // Include the menu's accented names in the check for unnecessary fallback downloads.
       const fallbacks = await page.evaluate(async () => {

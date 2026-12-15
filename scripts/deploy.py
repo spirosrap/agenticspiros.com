@@ -40,6 +40,7 @@ ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".w
 SITE = "https://agenticspiros.com/"
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="(?:\.\./)?(assets/site-v[0-9]+\.css)" />')
 SCRIPT = re.compile(r'<script src="(?:\.\./)?(assets/site-v[0-9]+\.js)" defer fetchpriority="high"></script>')
+SCROLL_SCRIPT = re.compile(r'<script src="(?:\.\./){0,2}(assets/scroll-v[0-9]+\.js)" defer></script>')
 CURRENT_FLAG = re.compile(r'<summary [^>]+><img class="language-flag" src="((?:\.\./)?(assets/flag-[a-z]+-v[0-9]+\.png))"')
 
 
@@ -77,7 +78,7 @@ def collect(root=ROOT):
         for slug, study in projects.items():
             files[f"{route}{slug}/index.html"] = inline_styles(study, files, "../" + prefix)
     for filename in PUBLIC_PAGES:
-        files[filename] = add_language_hints(files[filename])
+        files[filename] = add_language_hints(inline_script(files[filename], files, SCROLL_SCRIPT))
     validate(files)
     return files
 
@@ -116,10 +117,10 @@ def inline_styles(page, files, prefix):
     return (html[:link.start()] + "<style>" + css + "</style>" + html[link.end():]).encode()
 
 
-def inline_script(page, files):
+def inline_script(page, files, pattern=SCRIPT):
     """An inline classic script ignores defer, so run it after the portfolio markup."""
     html = page.decode()
-    scripts = list(SCRIPT.finditer(html))
+    scripts = list(pattern.finditer(html))
     if len(scripts) != 1 or scripts[0][1] not in files:
         raise ValueError("Expected one tracked portfolio script")
     script = scripts[0]

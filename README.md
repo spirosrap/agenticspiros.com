@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.6`.
+Current release: `v20.7.7`.
+
+Version 20.7.7 limits in-page scroll animations to 200 ms across all nine
+languages. Section links and Back to top jump instantly when reduced motion
+is enabled. Touch, wheel and keyboard input can interrupt the animation.
 
 Version 20.7.6 makes supporting text in Process and Latest larger and
 increases contrast in both themes across all nine languages. Process now
