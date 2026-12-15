@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.13`.
+Current release: `v20.7.14`.
+
+Version 20.7.14 updates the timeline in all nine languages with four
+entries for 15 December: fewer downloads, Brotli compression, readability
+and reduced motion, and the browser tests alongside the featured apps.
 
 Version 20.7.13 extends native fonts to Korean desktop and omits unused
 web font definitions from Korean and Chinese pages. French mobile uses
@@ -318,7 +322,7 @@ project index, and an about section with working principles and toolbox.
 
 Featured versions: Fleetlight for Linux 0.16.6, Folio 17.0, Plex Open Web
 0.26.2, Android 0.23.0 and iOS 1.2.0. The timeline covers work through
-13 December 2026. Older entries sit behind a native disclosure.
+15 December 2026. Older entries sit behind a native disclosure.
 Markets tooling stays explicitly labeled as earlier work.
 
 The site uses self-hosted Latin and Greek fonts, responsive local images, and

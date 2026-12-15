@@ -39,7 +39,7 @@
     preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <meta name="build-version" content="20.7.13" />
+  <meta name="build-version" content="20.7.14" />
   <meta name="description" content="システム間のデータ照合を自動化し、ダッシュボードや監視ツールを開発します。ギリシャのテッサロニキを拠点に、英語とギリシャ語で直接対応します。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -371,13 +371,17 @@
       <div class="wrap notes-layout">
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / 最近の取り組み</p><h2 id="updates-title">最近の変更点</h2><p>最近のリリースでどんな課題に取り組み、コードをどう変えたかを紹介します。</p></div>
         <div class="notes-list">
-          <article class="note"><time datetime="2026-12-14">2026年12月14日</time><div><span class="note-tag">このサイト</span><h3>スマートフォンでもパソコンでも、最初の表示を速く。</h3><p>韓国語のトップページでは端末のフォントを使い、スマートフォンからのリクエストを5件から3件に減らしました。パソコンでは時計の起動と画面外のレイアウト計算を後回しにしたところ、テストでスペイン語のページの初回表示が10ミリ秒早まりました。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/7717d73fb1163fe282c019dbb9931322655be1f1">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
-          <article class="note"><time datetime="2026-12-14">2026年12月14日</time><div><span class="note-tag">言語</span><h3>9言語の切り替えをスムーズに。</h3><p>トップページと3件の開発事例にスペイン語と中国語（簡体字）を追加しました。Chromiumでのテストでは、先読みを有効にすると、切り替え先の最初のコンテンツが表示されるまでの時間の中央値が、スマートフォンのエミュレーションで80ミリ秒から28ミリ秒に、パソコンで108ミリ秒から52ミリ秒に短縮されました。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/8b0f32099a2f6f835f3dca5bb2f2dfba0e515ae5">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
-          <article class="note"><time datetime="2026-12-14">2026年12月14日</time><div><span class="note-tag">Cloudflare</span><h3>古いリンクからのアクセスをより速く。</h3><p>Cloudflareで公開中の全36ページをキャッシュし、リダイレクトもサーバーに問い合わせずに処理するようにしました。テストでは、www付きのアドレスからのリダイレクトにかかる時間の中央値が72ミリ秒から46ミリ秒に短縮されました。</p></div></article>
-          <article class="note"><time datetime="2026-12-14">2026年12月14日</time><div><span class="note-tag">サービス</span><h3>サービスから具体的な開発事例へ。</h3><p>各サービスから同じ言語の開発事例を開けるようにしました。サーバー監視の事例では、バックアップに失敗したときにFleetlightで原因を調べる手順を紹介しています。検索エンジンにも、このページと同じサービスの説明を提供しています。</p><a class="text-link" href="fleetlight/#workflow">Fleetlightでバックアップの結果を確認する方法 <span aria-hidden="true">→</span></a></div></article>
+          <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">表示速度</span><h3>初回表示のリクエストを2件削減。</h3><p>韓国語版のトップページでは、パソコンの標準フォントを使い、リクエストを7件から5件に減らしました。フランス語版も、フォントのダウンロードを1件省き、画面外のスクリーンショットの読み込みを後回しにした結果、390 × 844ピクセルのモバイルテストで6件から4件に減りました。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/340b734ba3a6ebbddffe8a38fc7f169b4442af6e">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">Cloudflare</span><h3>全9言語のトップページにBrotli圧縮を導入。</h3><p>中国語版のモバイルテストでは、初回に読み込むのはすでにHTMLと画像1枚だけでした。使っていないフォントの指定を取り除き、圧縮後のHTMLをさらに1 KB小さくしました。</p></div></article>
+          <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">アクセシビリティ</span><h3>説明文を読みやすく、スクロールを短く。</h3><p>ライトとダークの両テーマで説明文の文字を大きくし、コントラストを高めました。ページ内のリンクから移動するときのスクロールは最長200ミリ秒です。端末で視差効果や動きを減らす設定にしている場合は、すぐに移動します。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/compare/770c816500ee8d9d2b9109c8ad4a59a65dd3e9fa...bb98eb674aa9b6652309b2cf33c1b0a5876f4822">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
+          <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">主な実績</span><h3>Chromiumで252通りのレイアウトを確認。</h3><p>Folio、Fleetlight、Plex Openの各カードに、アプリでできることを明記しました。その隣に、36ページをそれぞれ7種類の画面幅で検証するPlaywrightテストの例を掲載しました。</p><a class="text-link" href="#browser-qa">ブラウザテストを見る <span aria-hidden="true">→</span></a></div></article>
           <details class="earlier">
             <summary>以前の取り組み</summary>
             <div data-nosnippet>
+            <article class="note"><time datetime="2026-12-14">2026年12月14日</time><div><span class="note-tag">このサイト</span><h3>スマートフォンでもパソコンでも、最初の表示を速く。</h3><p>韓国語のトップページでは端末のフォントを使い、スマートフォンからのリクエストを5件から3件に減らしました。パソコンでは時計の起動と画面外のレイアウト計算を後回しにしたところ、テストでスペイン語のページの初回表示が10ミリ秒早まりました。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/7717d73fb1163fe282c019dbb9931322655be1f1">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-14">2026年12月14日</time><div><span class="note-tag">言語</span><h3>9言語の切り替えをスムーズに。</h3><p>トップページと3件の開発事例にスペイン語と中国語（簡体字）を追加しました。Chromiumでのテストでは、先読みを有効にすると、切り替え先の最初のコンテンツが表示されるまでの時間の中央値が、スマートフォンのエミュレーションで80ミリ秒から28ミリ秒に、パソコンで108ミリ秒から52ミリ秒に短縮されました。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/8b0f32099a2f6f835f3dca5bb2f2dfba0e515ae5">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-14">2026年12月14日</time><div><span class="note-tag">Cloudflare</span><h3>古いリンクからのアクセスをより速く。</h3><p>Cloudflareで公開中の全36ページをキャッシュし、リダイレクトもサーバーに問い合わせずに処理するようにしました。テストでは、www付きのアドレスからのリダイレクトにかかる時間の中央値が72ミリ秒から46ミリ秒に短縮されました。</p></div></article>
+            <article class="note"><time datetime="2026-12-14">2026年12月14日</time><div><span class="note-tag">サービス</span><h3>サービスから具体的な開発事例へ。</h3><p>各サービスから同じ言語の開発事例を開けるようにしました。サーバー監視の事例では、バックアップに失敗したときにFleetlightで原因を調べる手順を紹介しています。検索エンジンにも、このページと同じサービスの説明を提供しています。</p><a class="text-link" href="fleetlight/#workflow">Fleetlightでバックアップの結果を確認する方法 <span aria-hidden="true">→</span></a></div></article>
             <article class="note"><time datetime="2026-12-13">2026年12月13日</time><div><span class="note-tag">CHIMERA</span><h3>曲を読み込む前に音量バランスを調整。</h3><p>以前は再生ボタンを押す前に、最初の曲の7声分の音源を読み込んでいました。今は先にミックスを調整でき、音源を取得するのは再生時か書き出し時だけです。初回の転送量は27 MBから904 KBに減りました。</p><a class="text-link" href="https://agenticspiros.com/chimera-song-mouth/">アプリを開く <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-13">2026年12月13日</time><div><span class="note-tag">Italian Coach</span><h3>同じイラストでデータ量を90%削減。</h3><p>2.33 MBあったイラストを、解像度はそのままに242 KBのWebPに変えました。練習画面とログイン画面で同じ画像を使い、スマートフォン表示とPC表示の両方でオフライン動作を確認しました。</p><a class="text-link" href="https://agenticspiros.com/italian-coach/">アプリを開く <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-13">2026年12月13日</time><div><span class="note-tag">このサイト</span><h3>少し間を置いても、次のページをすばやく表示。</h3><p>サイトを新しいVPSに移し、HTTP/2とBrotliを有効にしました。接続を維持する時間を延ばしたところ、6秒待ってから次のページを開くテストで、最初の1バイトを受け取るまでの時間の中央値が234ミリ秒から63ミリ秒に短縮されました。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/b2a054648669e79769af38a070c5b66ee6d329c4">デプロイ用のコードを見る <span aria-hidden="true">↗</span></a></div></article>
@@ -550,7 +554,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 スピロス・ラプティス</span>
-      <span>最終更新 2026年12月15日 · v20.7.13</span>
+      <span>最終更新 2026年12月16日 · v20.7.14</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">電話 +1 989 863 7973</a>
