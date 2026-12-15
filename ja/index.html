@@ -39,7 +39,7 @@
     preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <meta name="build-version" content="20.7.2" />
+  <meta name="build-version" content="20.7.3" />
   <meta name="description" content="システム間のデータ照合を自動化し、ダッシュボードや監視ツールを開発します。ギリシャのテッサロニキを拠点に、英語とギリシャ語で直接対応します。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -285,6 +285,16 @@
           <button autofocus aria-label="閉じる" title="閉じる" type="submit"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
         </form>
       </dialog>
+      <details class="release" id="browser-qa" open="">
+        <summary>36ページ・7画面幅のブラウザテスト</summary>
+        <div class="release-body">
+          <p>Playwrightでページと画面幅の252通りの組み合わせを確認します。モバイルメニューやキーボードでの閉じ方、言語切り替えも個別にテストします。資料には確認項目と実行手順をまとめています。</p>
+          <div class="project-links">
+            <a href="https://raw.githubusercontent.com/spirosrap/agenticspiros.com/main/docs/qa-automation-sample.pdf">QAサンプル（英語PDF）</a>
+            <a href="https://github.com/spirosrap/agenticspiros.com/blob/b0d1a25d9a917b292b3855d201525fa2614af9ef/scripts/browser-qa.cjs">Playwrightのコード</a>
+          </div>
+        </div>
+      </details>
     </section>
     <div class="proof">
       <dl class="wrap proof-grid">
@@ -517,7 +527,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 スピロス・ラプティス</span>
-      <span>最終更新 2026年12月14日 · v20.7.2</span>
+      <span>最終更新 2026年12月15日 · v20.7.3</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">電話 +1 989 863 7973</a>

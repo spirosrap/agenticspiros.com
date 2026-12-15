@@ -39,7 +39,7 @@
     preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <meta name="build-version" content="20.7.2" />
+  <meta name="build-version" content="20.7.3" />
   <meta name="description" content="Desarrollo integraciones en Python, paneles e instrumentos de supervisión para equipos que cotejan datos a mano. Trabajo desde Salónica en griego e inglés." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -285,6 +285,16 @@
           <button autofocus aria-label="Cerrar" title="Cerrar" type="submit"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
         </form>
       </dialog>
+      <details class="release" id="browser-qa" open="">
+        <summary>Pruebas de navegador en 36 páginas y 7 anchos</summary>
+        <div class="release-body">
+          <p>Uso Playwright para comprobar el diseño en 252 combinaciones de página y ancho. Las pruebas específicas cubren los menús móviles, el cierre con el teclado y el cambio de idioma. El documento explica qué se comprueba y cómo ejecutar las pruebas.</p>
+          <div class="project-links">
+            <a href="https://raw.githubusercontent.com/spirosrap/agenticspiros.com/main/docs/qa-automation-sample.pdf">Muestra de QA (PDF en inglés)</a>
+            <a href="https://github.com/spirosrap/agenticspiros.com/blob/b0d1a25d9a917b292b3855d201525fa2614af9ef/scripts/browser-qa.cjs">Código de Playwright</a>
+          </div>
+        </div>
+      </details>
     </section>
     <div class="proof">
       <dl class="wrap proof-grid">
@@ -516,7 +526,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Actualizado el 14 de diciembre de 2026 · v20.7.2</span>
+      <span>Actualizado el 15 de diciembre de 2026 · v20.7.3</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Teléfono: +1 989 863 7973</a>

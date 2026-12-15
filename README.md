@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.2`.
+Current release: `v20.7.3`.
+
+Version 20.7.3 adds a browser QA work sample under Selected work on all
+nine homepages. The PDF describes the v20.7.2 Playwright coverage and
+execution steps; it does not claim a passing run.
 
 Version 20.7.2 makes email the primary contact button in all nine
 languages. The address remains visible for copying, with X and GitHub
