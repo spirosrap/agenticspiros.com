@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.19`.
+Current release: `v20.7.20`.
+
+Version 20.7.20 improves the contrast and weight of the ChatGPT link in
+both themes. Project labels, captions and contact notes are easier to read,
+and secondary links have clearer hover and keyboard focus states.
 
 Version 20.7.19 explains the problem, solution and result for each featured
 project in all nine languages. It adds a room-rate report with synthetic
