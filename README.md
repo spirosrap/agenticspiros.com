@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.23`.
+Current release: `v20.7.24`.
+
+Version 20.7.24 extends device fonts to English, Greek, Italian and
+Japanese on screens up to 760 CSS pixels wide. All nine languages now
+avoid mobile web font requests on the home and project pages. Desktop
+typography is unchanged.
 
 Version 20.7.23 uses device fonts on French, Spanish and German pages up
 through 760 CSS pixels, avoiding two mobile font requests in French and
