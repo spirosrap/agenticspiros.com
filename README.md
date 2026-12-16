@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.22`.
+Current release: `v20.7.23`.
+
+Version 20.7.23 uses device fonts on French, Spanish and German pages up
+through 760 CSS pixels, avoiding two mobile font requests in French and
+Spanish and three in German. Wider screens keep the existing typography.
 
 Version 20.7.22 tries a smaller illustration from the same theme if the
 mobile hero is still blank after three seconds. The fallback only replaces

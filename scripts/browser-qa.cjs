@@ -130,6 +130,11 @@ async function checkShowcase(page, route) {
   assert.equal(await page.locator('.project-brief dd').count(), 9)
   assert.equal(await page.locator('.service summary .service-use:visible').count(), 4)
 
+  // Chromium can skip offscreen Services text under content-visibility: auto.
+  await page.locator('#services .service-case').scrollIntoViewIfNeeded()
+  await page.waitForFunction(() =>
+    document.querySelector('#services .service-case p').checkVisibility({ contentVisibilityAuto: true })
+  )
   const example = page.locator('#services').getByRole('article', { name: /Italian Coach/ })
   assert.ok(await example.getByRole('heading', { level: 3, name: /Italian Coach/ }).isVisible(), route)
   const facts = (await example.locator('p').innerText()).replace(/\s/g, '').replaceAll(',', '.')
@@ -274,24 +279,25 @@ async function checkSite(playwrightModule) {
     for (const [route, { language, project }] of Object.entries(files.pages)) {
       const page = await context.newPage()
       const nativeFonts = language === 'ko' || language === 'zh'
-      if (nativeFonts || ['en', 'it', 'fr'].includes(language)) await page.setViewportSize({ width: 390, height: 844 })
+      const nativeOnMobile = ['fr', 'es', 'de'].includes(language)
+      if (nativeFonts || nativeOnMobile || ['en', 'it'].includes(language)) await page.setViewportSize({ width: 390, height: 844 })
       page.setDefaultTimeout(8000)
       page.on('pageerror', error => errors.push(language + ' ' + error.message))
       page.on('request', request => {
         if (request.resourceType() !== 'font' || new URL(page.url()).pathname !== route) return
         const width = page.viewportSize().width
-        if (nativeFonts) {
+        if (nativeFonts || (nativeOnMobile && width <= 760)) {
           errors.push(route + ' downloaded a web font at ' + width + 'px')
         } else if (language === 'el' && width >= 761 && /\/waterfront-(?:sans|serif)-/.test(request.url())) {
           errors.push(route + ' downloaded a Latin font at ' + width + 'px')
         } else if (request.url().includes('/waterfront-mono-') &&
-            (['en', 'es', 'it', 'fr'].includes(language) || (language === 'de' && width >= 761))) {
+            (nativeOnMobile || ['en', 'it'].includes(language))) {
           errors.push(route + ' downloaded a monospace font at ' + width + 'px')
         }
       })
       await page.goto(origin + route)
       assert.equal(await page.locator('html').getAttribute('lang'), language)
-      if (nativeFonts) {
+      if (nativeFonts || nativeOnMobile) {
         const fonts = await page.evaluate(async () => {
           await document.fonts.ready
           return performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('.woff2')).map(entry => entry.name)
