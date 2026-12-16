@@ -28,6 +28,47 @@ async function checkAnchor(page, id, route, width) {
   assert.ok(reached, route + ' missed the ' + id + ' anchor at ' + width + 'px')
 }
 
+async function checkHeaderOrder(page, route, width) {
+  const expectFocus = async selector => {
+    const visible = await page.locator(selector).evaluate(el => {
+      const box = el.getBoundingClientRect()
+      const style = getComputedStyle(el)
+      return el === document.activeElement && el.matches(':focus-visible') &&
+        style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2 &&
+        box.top >= 0 && box.bottom <= innerHeight
+    })
+    assert.ok(visible, route + ' expected visible focus on ' + selector + ' at ' + width + 'px')
+  }
+  await page.locator('.wordmark').focus()
+  if (width === 390) {
+    for (const selector of ['.theme-toggle', '.language-menu summary', '.nav-toggle']) {
+      await page.keyboard.press('Tab')
+      await expectFocus(selector)
+    }
+    await page.keyboard.press('Enter')
+  }
+  await page.keyboard.press('Tab')
+  await expectFocus('.nav-links a[href="#work"]')
+  assert.equal(await page.locator('#updates').evaluate(el => getComputedStyle(el).contentVisibility), 'visible')
+  await page.keyboard.press('Tab')
+  await expectFocus('.nav-links a[href="#services"]')
+  await page.keyboard.press('Shift+Tab')
+  await expectFocus('.nav-links a[href="#work"]')
+  if (width === 390) {
+    await page.keyboard.press('Escape')
+    await expectFocus('.nav-toggle')
+    await page.keyboard.press('Enter')
+    await page.locator('.mobile-contact').focus()
+    const viewport = page.viewportSize()
+    await page.setViewportSize({ ...viewport, width: 768 })
+    await page.waitForFunction(() => document.activeElement.matches('.nav-contact'))
+    await expectFocus('.nav-contact')
+    await page.setViewportSize(viewport)
+    await page.waitForFunction(() => document.activeElement.matches('.nav-toggle'))
+    await expectFocus('.nav-toggle')
+  }
+}
+
 async function checkServicesRow(page, route, width) {
   const toggle = page.locator('.nav-toggle')
   for (const edge of ['left', 'right']) {
@@ -192,6 +233,7 @@ async function checkSite(playwrightModule) {
           assert.ok(fonts.some(url => url.includes('/waterfront-greek-')), 'Missing Greek body font')
           assert.ok(fonts.some(url => url.includes('/source-serif-4-greek-')), 'Missing Greek heading font')
         }
+        assert.equal(await page.locator('#updates').evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
         await checkMobileCover(page)
         await checkShowcase(page, route)
         const clock = page.locator('.local-time time[datetime]')
@@ -218,6 +260,7 @@ async function checkSite(playwrightModule) {
           if (project) {
             await page.locator('.theme-toggle').click()
           } else {
+            await checkHeaderOrder(page, route, width)
             const [id, slug] = width === 390 ? ['plex', 'plex-open'] : ['folio', 'folio']
             const preview = page.locator('#' + id + ' .preview')
             assert.equal(await preview.getAttribute('href'), slug + '/')
@@ -228,7 +271,6 @@ async function checkSite(playwrightModule) {
             await page.keyboard.press('Escape')
             await page.locator('.project-dialog[open]').waitFor({ state: 'detached' })
             const updates = page.locator('#updates')
-            assert.equal(await updates.evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
             if (width === 390) await page.locator('.nav-toggle').click()
             await page.locator('.nav-links a[href="#updates"]').click()
             await checkAnchor(page, 'updates', route, width)

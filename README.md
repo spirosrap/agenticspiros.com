@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.17`.
+Current release: `v20.7.18`.
+
+Version 20.7.18 improves the size, contrast and spacing of secondary text
+in both themes. The mobile header now follows the visible Tab order, and
+keyboard focus stays in view when navigating backwards or resizing the page.
 
 Version 20.7.17 keeps the selected section and keyboard focus in place
 when a visitor follows a link immediately after closing a project preview.
