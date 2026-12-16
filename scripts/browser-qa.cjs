@@ -45,6 +45,7 @@ async function checkServicesRow(page, route, width) {
 
 async function checkMobileCover(page) {
   // Place the screen edge just above Folio regardless of the local system font.
+  await page.setViewportSize({ width: 390, height: 844 })
   const cover = page.locator('#folio .preview-image')
   const height = Math.floor((await cover.boundingBox()).y) - 8
   await page.setViewportSize({ width: 390, height })
@@ -57,6 +58,29 @@ async function checkMobileCover(page) {
   await cover.scrollIntoViewIfNeeded()
   await page.waitForFunction(() => document.querySelector('#folio .preview-image img').naturalWidth > 0)
   await page.evaluate(() => window.scrollTo(0, 0))
+}
+
+async function checkShowcase(page, route) {
+  const labels = await page.locator('.preview').evaluateAll(links => links.map(link => {
+    const label = link.querySelector('.preview-link').innerText.trim()
+    const benefit = link.querySelector('.preview-benefit')
+    return label && link.getAttribute('aria-label').includes(label) &&
+      benefit.innerText.trim() && link.getAttribute('aria-describedby') === benefit.id
+  }))
+  assert.deepEqual(labels, [true, true, true], route + ' missing a project label or benefit')
+
+  // A deferred dialog close must not steal focus from the next project.
+  await page.locator('#folio .preview').click()
+  const retained = await page.evaluate(async () => {
+    const dialog = document.querySelector('.project-dialog')
+    const next = document.querySelector('#fleetlight .preview')
+    const closed = new Promise(resolve => dialog.addEventListener('close', resolve, { once: true }))
+    dialog.close()
+    next.focus()
+    await closed
+    return document.activeElement === next
+  })
+  assert.ok(retained, route + ' moved focus after closing the preview')
 }
 
 async function checkBackToTop(page, route) {
@@ -113,8 +137,7 @@ async function checkSite(playwrightModule) {
     for (const [route, { language, project }] of Object.entries(files.pages)) {
       const page = await context.newPage()
       const nativeFonts = language === 'ko' || language === 'zh'
-      const deferOffscreen = nativeFonts || language === 'fr'
-      if (deferOffscreen || ['en', 'it'].includes(language)) await page.setViewportSize({ width: 390, height: 844 })
+      if (nativeFonts || ['en', 'it', 'fr'].includes(language)) await page.setViewportSize({ width: 390, height: 844 })
       page.setDefaultTimeout(8000)
       page.on('pageerror', error => errors.push(language + ' ' + error.message))
       page.on('request', request => {
@@ -147,7 +170,8 @@ async function checkSite(playwrightModule) {
           assert.ok(fonts.some(url => url.includes('/waterfront-greek-')), 'Missing Greek body font')
           assert.ok(fonts.some(url => url.includes('/source-serif-4-greek-')), 'Missing Greek heading font')
         }
-        if (deferOffscreen) await checkMobileCover(page)
+        await checkMobileCover(page)
+        await checkShowcase(page, route)
         const clock = page.locator('.local-time time[datetime]')
         await clock.waitFor({ state: 'visible' })
         const [stamp, time] = await clock.evaluate(el => [el.dateTime, el.textContent])
@@ -186,6 +210,10 @@ async function checkSite(playwrightModule) {
             if (width === 390) await page.locator('.nav-toggle').click()
             await page.locator('.nav-links a[href="#updates"]').click()
             await checkAnchor(page, 'updates', route, width)
+            const stories = updates.locator('.note-detail')
+            assert.equal(await updates.locator('.note-detail[open]').count(), 1)
+            await stories.nth(1).locator('summary').press('Enter')
+            assert.ok(await stories.nth(1).evaluate(el => el.open && el.querySelector('p').offsetHeight > 0))
             await page.goto(origin + route)
             if (width === 390) await checkServicesRow(page, route, width)
           }

@@ -107,6 +107,21 @@ class DeploymentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing shared styles"):
                 inline_styles(link, {"assets/site-v1.css": css}, "", "zh")
 
+    def test_inline_styles_preserve_inline_comments_and_strings(self):
+        page = b'<link rel="stylesheet" href="assets/site-v1.css" />'
+        rule = b'p/**/em {content:"/* text */";background:url(https://example.org/a)}'
+        files = {"assets/site-v1.css": b"/* Heading\n   notes */\n  " + rule}
+        self.assertEqual(inline_styles(page, files, "", "en"), b"<style>" + rule + b"</style>")
+
+    def test_inline_script_keeps_line_breaks_and_multiline_values(self):
+        page = b'<body><script src="assets/site-v1.js" defer fetchpriority="high"></script></body>'
+        script = b'const url = "https://example.org"\n  // note\n  use(url)'
+        output = inline_script(page, {"assets/site-v1.js": script})
+        self.assertIn(b'const url = "https://example.org"\nuse(url)', output)
+        for value in [b'`hello\n  // text\n  world`', b'"hello\\\n  // text"']:
+            script = b"const message = " + value
+            self.assertIn(script, inline_script(page, {"assets/site-v1.js": script}))
+
     def test_packaged_pages_run_portfolio_script_once_after_markup(self):
         files = collect()
         for filename in ("index.html", *LOCALIZED_PAGES):

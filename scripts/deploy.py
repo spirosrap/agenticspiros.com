@@ -117,6 +117,10 @@ def inline_styles(page, files, prefix, lang):
         _, boundary, css = css.partition("/* End web fonts */\n")
         if not boundary or not css.strip():
             raise ValueError("Missing shared styles after web fonts")
+    # Drop standalone style notes and indentation, not inline token separators.
+    if "\\\n" not in css:
+        css = re.sub(r"^[ \t]*/\*[^*]*\*/\n", "", css, flags=re.M)
+        css = re.sub(r"^[ \t]+", "", css, flags=re.M)
     # Font URLs now resolve relative to the page instead of assets/.
     css = css.replace("url(fonts/", f"url({prefix}assets/fonts/")
     return (html[:link.start()] + "<style>" + css + "</style>" + html[link.end():]).encode()
@@ -132,6 +136,11 @@ def inline_script(page, files, pattern=SCRIPT):
     js = files[script[1]].decode()
     if "</script" in js.lower():
         raise ValueError("Unexpected closing script tag in portfolio script")
+    # Preserve line breaks for automatic semicolons. Leave scripts with
+    # multiline literals or block comments untouched.
+    if not any(marker in js for marker in ("`", "\\\n", "/*")):
+        js = re.sub(r"^[ \t]*//[ \t].*\n", "", js, flags=re.M)
+        js = re.sub(r"^[ \t]+", "", js, flags=re.M)
     before, closing, after = html[script.end():].rpartition("</body>")
     if not closing:
         raise ValueError("Expected closing body tag after portfolio script")

@@ -3,7 +3,14 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.15`.
+Current release: `v20.7.16`.
+
+Version 20.7.16 clarifies the project enquiry and makes project links
+and supporting text easier to read across all nine languages. Services
+opens with four choices, Process follows a numbered sequence, and Latest
+expands the first story by default. The release also improves dialog
+focus, text selection and mobile return-to-top navigation, defers offscreen
+previews during font swaps and trims embedded CSS and JavaScript.
 
 Version 20.7.15 keeps the Greek heading and body fonts on desktop but
 uses system fonts for Latin text and punctuation, saving two downloads.
