@@ -114,7 +114,7 @@ async function checkSite(playwrightModule) {
       const page = await context.newPage()
       const nativeFonts = language === 'ko' || language === 'zh'
       const deferOffscreen = nativeFonts || language === 'fr'
-      if (deferOffscreen || language === 'it') await page.setViewportSize({ width: 390, height: 844 })
+      if (deferOffscreen || ['en', 'it'].includes(language)) await page.setViewportSize({ width: 390, height: 844 })
       page.setDefaultTimeout(8000)
       page.on('pageerror', error => errors.push(language + ' ' + error.message))
       page.on('request', request => {
@@ -122,8 +122,10 @@ async function checkSite(playwrightModule) {
         const width = page.viewportSize().width
         if (nativeFonts) {
           errors.push(route + ' downloaded a web font at ' + width + 'px')
+        } else if (language === 'el' && width >= 761 && /\/waterfront-(?:sans|serif)-/.test(request.url())) {
+          errors.push(route + ' downloaded a Latin font at ' + width + 'px')
         } else if (request.url().includes('/waterfront-mono-') &&
-            (['es', 'it', 'fr'].includes(language) || (['en', 'de'].includes(language) && width >= 761))) {
+            (['en', 'es', 'it', 'fr'].includes(language) || (language === 'de' && width >= 761))) {
           errors.push(route + ' downloaded a monospace font at ' + width + 'px')
         }
       })
@@ -137,6 +139,14 @@ async function checkSite(playwrightModule) {
         assert.deepEqual(fonts, [], route + ' downloaded web fonts at ' + page.viewportSize().width + 'px')
       }
       if (!project) {
+        if (language === 'el') {
+          const fonts = await page.evaluate(async () => {
+            await document.fonts.ready
+            return performance.getEntriesByType('resource').map(entry => entry.name)
+          })
+          assert.ok(fonts.some(url => url.includes('/waterfront-greek-')), 'Missing Greek body font')
+          assert.ok(fonts.some(url => url.includes('/source-serif-4-greek-')), 'Missing Greek heading font')
+        }
         if (deferOffscreen) await checkMobileCover(page)
         const clock = page.locator('.local-time time[datetime]')
         await clock.waitFor({ state: 'visible' })

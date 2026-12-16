@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.14`.
+Current release: `v20.7.15`.
+
+Version 20.7.15 keeps the Greek heading and body fonts on desktop but
+uses system fonts for Latin text and punctuation, saving two downloads.
+English mobile now uses the same system monospace font as desktop for
+the clock and small labels, saving one download.
 
 Version 20.7.14 updates the timeline in all nine languages with four
 entries for 15 December: fewer downloads, Brotli compression, readability
