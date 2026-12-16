@@ -101,6 +101,24 @@ async function checkMobileCover(page) {
   await page.evaluate(() => window.scrollTo(0, 0))
 }
 
+async function checkStalledHero(context, origin) {
+  const page = await context.newPage()
+  try {
+    await page.setViewportSize({ width: 600, height: 844 })
+    let stalled
+    // Leave the preferred request pending until the page closes.
+    await page.route('**/*-mobile-*-768.avif', route => { stalled = route.request().url() })
+    await page.goto(origin, { waitUntil: 'domcontentloaded' })
+    assert.ok(stalled, 'Expected the larger mobile illustration to be requested')
+    await page.waitForFunction(expected => {
+      const image = document.querySelector('.hero-scene img')
+      return image.currentSrc === expected && image.naturalWidth > 0
+    }, stalled.replace('-768.avif', '-480.avif'), { timeout: 8000 })
+  } finally {
+    await page.close()
+  }
+}
+
 async function checkShowcase(page, route) {
   const labels = await page.locator('.preview').evaluateAll(links => links.map(link => {
     const label = link.querySelector('.preview-link').innerText.trim()
@@ -358,6 +376,7 @@ async function checkSite(playwrightModule) {
       }
       await page.close()
     }
+    await checkStalledHero(context, origin)
     assert.deepEqual(errors, [])
     console.log('Passed ' + checked + ' layouts across ' + Object.keys(files.pages).length + ' pages in Chromium ' + browser.version())
   } finally {

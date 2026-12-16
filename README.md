@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.21`.
+Current release: `v20.7.22`.
+
+Version 20.7.22 tries a smaller illustration from the same theme if the
+mobile hero is still blank after three seconds. The fallback only replaces
+the original if it loads first, and is skipped when Save-Data is enabled.
 
 Version 20.7.21 adds the Italian Coach image case study to Services in all
 nine languages. Links from project pages now leave enough space below the
