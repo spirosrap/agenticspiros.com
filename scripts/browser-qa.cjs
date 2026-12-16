@@ -84,36 +84,44 @@ async function checkServicesRow(page, route, width) {
   }
 }
 
-async function checkMobileCover(page) {
+async function checkOffscreenCover(page, width) {
   // Place the screen edge just above Folio regardless of the local system font.
-  await page.setViewportSize({ width: 390, height: 844 })
+  await page.setViewportSize({ width, height: 844 })
+  await page.evaluate(() => document.fonts.ready)
   const cover = page.locator('#folio .preview-image')
   const height = Math.floor((await cover.boundingBox()).y) - 8
-  await page.setViewportSize({ width: 390, height })
+  await page.setViewportSize({ width, height })
   await page.reload({ waitUntil: 'networkidle' })
   const initial = await page.evaluate(() => ({
     hero: document.querySelector('.hero img').currentSrc,
     images: performance.getEntriesByType('resource').filter(r => /\.(avif|webp)$/.test(r.name)).map(r => r.name)
   }))
-  assert.deepEqual(initial.images, [initial.hero], 'Offscreen preview competed with the mobile hero')
+  assert.deepEqual(initial.images, [initial.hero], 'Offscreen preview competed with the hero at ' + width + 'px')
   await cover.scrollIntoViewIfNeeded()
   await page.waitForFunction(() => document.querySelector('#folio .preview-image img').naturalWidth > 0)
   await page.evaluate(() => window.scrollTo(0, 0))
 }
 
-async function checkStalledHero(context, origin) {
+async function checkStalledHero(context, origin, width, preferred, fallback) {
   const page = await context.newPage()
   try {
-    await page.setViewportSize({ width: 600, height: 844 })
+    await page.setViewportSize({ width, height: 844 })
     let stalled
     // Leave the preferred request pending until the page closes.
-    await page.route('**/*-mobile-*-768.avif', route => { stalled = route.request().url() })
+    await page.route('**/*-' + preferred + '.avif', route => { stalled = route.request().url() })
     await page.goto(origin, { waitUntil: 'domcontentloaded' })
-    assert.ok(stalled, 'Expected the larger mobile illustration to be requested')
+    assert.ok(stalled, 'Expected the larger illustration at ' + width + 'px')
+    if (width === 600) {
+      // Simulate dimensions discovered in the first bytes of an incomplete AVIF.
+      await page.locator('.hero-scene img').evaluate(image => {
+        const read = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'naturalWidth').get
+        Object.defineProperty(image, 'naturalWidth', { get: () => image.complete ? read.call(image) : 600 })
+      })
+    }
     await page.waitForFunction(expected => {
       const image = document.querySelector('.hero-scene img')
-      return image.currentSrc === expected && image.naturalWidth > 0
-    }, stalled.replace('-768.avif', '-480.avif'), { timeout: 8000 })
+      return image.currentSrc === expected && image.complete && image.naturalWidth > 0
+    }, stalled.replace('-' + preferred + '.avif', '-' + fallback + '.avif'), { timeout: 8000 })
   } finally {
     await page.close()
   }
@@ -302,7 +310,8 @@ async function checkSite(playwrightModule) {
       assert.deepEqual(mobileFonts, [], route + ' downloaded mobile web fonts')
       if (!project) {
         assert.equal(await page.locator('#updates').evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
-        await checkMobileCover(page)
+        await checkOffscreenCover(page, 390)
+        if (language === 'zh') await checkOffscreenCover(page, 1440)
         await checkShowcase(page, route)
         const clock = page.locator('.local-time time[datetime]')
         await clock.waitFor({ state: 'visible' })
@@ -377,7 +386,8 @@ async function checkSite(playwrightModule) {
       }
       await page.close()
     }
-    await checkStalledHero(context, origin)
+    await checkStalledHero(context, origin, 600, 768, 480)
+    await checkStalledHero(context, origin, 1440, 1560, 1120)
     assert.deepEqual(errors, [])
     console.log('Passed ' + checked + ' layouts across ' + Object.keys(files.pages).length + ' pages in Chromium ' + browser.version())
   } finally {

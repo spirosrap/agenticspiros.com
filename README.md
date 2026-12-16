@@ -3,7 +3,13 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.25`.
+Current release: `v20.7.26`.
+
+Version 20.7.26 tries a smaller illustration after 1.5 seconds if the
+original has not finished loading on mobile or desktop, even when the
+browser already knows its dimensions. The smaller image replaces the
+original only if it loads first. Offscreen project covers no longer start
+downloading just below the desktop viewport.
 
 Version 20.7.25 refreshes the 36 public page URLs on Cloudflare after
 deployment and verifies the responses visitors receive without a cache bypass.
