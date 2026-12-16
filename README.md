@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.16`.
+Current release: `v20.7.17`.
+
+Version 20.7.17 keeps the selected section and keyboard focus in place
+when a visitor follows a link immediately after closing a project preview.
+Closing the preview without navigating still returns focus to its card.
 
 Version 20.7.16 clarifies the project enquiry and makes project links
 and supporting text easier to read across all nine languages. Services

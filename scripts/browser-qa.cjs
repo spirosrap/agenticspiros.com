@@ -83,6 +83,28 @@ async function checkShowcase(page, route) {
   assert.ok(retained, route + ' moved focus after closing the preview')
 }
 
+async function checkServicesAfterClose(page, route, width) {
+  await page.locator('#folio .preview').click()
+  await page.evaluate(async () => {
+    const dialog = document.querySelector('.project-dialog')
+    const toggle = document.querySelector('.nav-toggle')
+    const services = document.querySelector('.nav-links a[href="#services"]')
+    const closed = new Promise(resolve => dialog.addEventListener('close', resolve, { once: true }))
+    // Navigate in the same task, before the browser delivers the close event.
+    dialog.close()
+    if (!toggle.hidden) toggle.click()
+    services.focus()
+    services.click()
+    await closed
+  })
+  const context = route + ' after closing Folio at ' + width + 'px'
+  assert.equal(new URL(page.url()).hash, '#services', context)
+  await checkAnchor(page, 'services', route, width)
+  assert.equal(await page.locator('#folio .case-study').count(), 1, context)
+  await page.keyboard.press('Tab')
+  assert.ok(await page.locator('.service summary').first().evaluate(el => document.activeElement === el), context)
+}
+
 async function checkBackToTop(page, route) {
   // Repeat the same fragment after changing the motion preference in place.
   for (const reducedMotion of ['no-preference', 'reduce']) {
@@ -214,6 +236,7 @@ async function checkSite(playwrightModule) {
             assert.equal(await updates.locator('.note-detail[open]').count(), 1)
             await stories.nth(1).locator('summary').press('Enter')
             assert.ok(await stories.nth(1).evaluate(el => el.open && el.querySelector('p').offsetHeight > 0))
+            await checkServicesAfterClose(page, route, width)
             await page.goto(origin + route)
             if (width === 390) await checkServicesRow(page, route, width)
           }
