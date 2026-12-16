@@ -3,7 +3,10 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.24`.
+Current release: `v20.7.25`.
+
+Version 20.7.25 refreshes the 36 public page URLs on Cloudflare after
+deployment and verifies the responses visitors receive without a cache bypass.
 
 Version 20.7.24 extends device fonts to English, Greek, Italian and
 Japanese on screens up to 760 CSS pixels wide. All nine languages now
@@ -423,6 +426,34 @@ Remote files are never recursively deleted, preserving unrelated hosted apps.
 For rollback, revert the relevant site commit and push to `main`.
 Keep `VERSION`, the HTML build versions and footers, and this release note consistent
 when bumping releases; deployment does not silently create version commits.
+
+### Edge cache policy
+
+[`ops/portfolio-cache.conf`](ops/portfolio-cache.conf) is the server-side policy,
+not uploaded by the site workflow. It keeps the five-minute CDN
+freshness period and allows a retained page to be served during background
+refresh for another 15 minutes instead of one. This cannot help a cold cache
+miss. It leaves browser caching unchanged.
+
+In the portfolio HTTPS vhost's `<Files "index.html">` block, replace only
+the `CDN-Cache-Control` directive. Validate Apache before a graceful reload.
+Keep the GitHub `production` environment variable `CLOUDFLARE_ZONE_ID` and
+secret `CLOUDFLARE_API_TOKEN` configured. Grant **Cache Purge** only for
+`agenticspiros.com`. No Cloudflare credentials belong on the web server.
+
+The workflow checks these settings before upload. After verifying the
+published files using `?deploy=<sha>`, it runs `python3 -m scripts.purge_cache`
+to purge the canonical pages below and byte-check ordinary GETs. This
+excludes assets, demos and other hosts. A failed purge or verification fails
+the workflow even though publication may already have succeeded. Correct
+the failure and run the deployment workflow again on the latest `main`.
+
+```sh
+python3 -c 'from scripts.deploy import PUBLIC_PAGES, SITE; print(*(SITE + route for _, route in PUBLIC_PAGES.values()), sep="\n")'
+```
+
+To roll back, restore `stale-while-revalidate=60` on the CDN header, validate
+and reload Apache, then purge the same URLs. Do not purge the entire zone.
 
 Local checks: `python3 -m unittest discover -s tests -v` and
 `python3 scripts/deploy.py --validate`.

@@ -3,7 +3,7 @@ import re
 import unittest
 from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
-from scripts.deploy import (PROJECT_PAGES, PUBLIC_PAGES, allowed, collect, inline_script,
+from scripts.deploy import (PROJECT_PAGES, PUBLIC_PAGES, ROOT, allowed, collect, inline_script,
                             inline_styles, publish, validate, verify_live)
 
 
@@ -20,6 +20,23 @@ LOCALIZED_PAGES = {
 
 
 class DeploymentTests(unittest.TestCase):
+    def test_edge_cache_scope(self):
+        policy = "ops/portfolio-cache.conf"
+        self.assertFalse(allowed(policy))
+        config = (ROOT / policy).read_text(encoding="utf-8")
+        # Exercise the same request-line pattern that Apache applies before
+        # DirectoryIndex resolves the canonical path to index.html.
+        pattern, = re.findall(r'expr=%\{THE_REQUEST\} =~ m#([^#]+)#', config)
+        cacheable = re.compile(pattern)
+        for _, route in PUBLIC_PAGES.values():
+            for method in ("GET", "HEAD"):
+                self.assertRegex(f"{method} /{route} HTTP/2.0", cacheable)
+                for suffix in ("?deploy=abc", "?preview", "index.html", "extra/"):
+                    self.assertNotRegex(f"{method} /{route}{suffix} HTTP/1.1", cacheable)
+            self.assertNotRegex(f"POST /{route} HTTP/1.1", cacheable)
+        for path in ("/demo/", "/private/", "/it", "/release.json", "/assets/", "/en/"):
+            self.assertNotRegex(f"GET {path} HTTP/1.1", cacheable)
+
     def test_allowlist(self):
         for path in ("index.html", *LOCALIZED_PAGES, "VERSION", "robots.txt", "sitemap.xml",
                      "assets/.htaccess", "assets/fonts/example.woff2", "demos/example/index.html"):

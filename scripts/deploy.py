@@ -237,14 +237,19 @@ def publish(remote, files, sha):
     remote.publish("index.html", suffix)
 
 
-def verify_live(files, sha):
+def verify_live(files, sha=None):
+    """Check the release with a cache buster, or ordinary page URLs after purging."""
     targets = {path: files[filename] for filename, (_, path) in PUBLIC_PAGES.items()}
-    targets.update({name: files[name] for name in ("VERSION", "release.json", "robots.txt", "sitemap.xml")})
+    headers = {"User-Agent": "PortfolioRelease/1.0"}
+    suffix = ""
+    if sha is not None:
+        targets.update({name: files[name] for name in ("VERSION", "release.json", "robots.txt", "sitemap.xml")})
+        headers["Cache-Control"] = "no-cache"
+        suffix = "?deploy=" + sha
     for attempt in range(18):
         try:
             for path, expected in targets.items():
-                request = urllib.request.Request(SITE + path + "?deploy=" + sha,
-                                                 headers={"Cache-Control": "no-cache", "User-Agent": "PortfolioRelease/1.0"})
+                request = urllib.request.Request(SITE + path + suffix, headers=headers)
                 with urllib.request.urlopen(request, timeout=20) as response:
                     if response.read() != expected:
                         raise ValueError(f"Live bytes differ: /{path}")
@@ -277,7 +282,7 @@ def main():
     print(f"Published and HTTPS-verified {sha}", flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-            summary.write(f"## Deployment verified\n\n[Live site]({SITE})\n\nCommit: `{sha}`\n")
+            summary.write(f"## Published files verified\n\n[Live site]({SITE})\n\nCommit: `{sha}`\n")
 
 
 if __name__ == "__main__":
