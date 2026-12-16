@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.20`.
+Current release: `v20.7.21`.
+
+Version 20.7.21 adds the Italian Coach image case study to Services in all
+nine languages. Links from project pages now leave enough space below the
+sticky header to show the full service heading, even on narrow screens.
 
 Version 20.7.20 improves the contrast and weight of the ChatGPT link in
 both themes. Project labels, captions and contact notes are easier to read,

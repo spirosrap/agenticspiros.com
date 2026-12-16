@@ -101,8 +101,13 @@ def render_projects(source, language, homes, template, copy):
         return note
 
     linked = re.sub(r'<article class="note"[^>]*>.*?</article>', link_note, linked, flags=re.S)
+    # Target the paragraph so the browser opens its details element. Leave room
+    # above it for the service title and example, which wrap on narrow screens.
     linked = linked.replace("</head>", "<style>a.note-tag{text-decoration:underline;text-underline-offset:3px}"
-                            ".service>p[id]{scroll-margin-top:112px}</style>\n</head>")
+                            ".service>p[id]{scroll-margin-top:9rem}"
+                            "@media(max-width:500px){.service>p[id]{scroll-margin-top:12rem}}"
+                            "@media(max-width:360px){.service>p[id]{scroll-margin-top:13.5rem}}"
+                            "</style>\n</head>")
 
     # One localized disclosure supplies the offer, example and return link.
     person["makesOffer"] = []

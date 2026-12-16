@@ -112,6 +112,14 @@ async function checkShowcase(page, route) {
   assert.equal(await page.locator('.project-brief dd').count(), 9)
   assert.equal(await page.locator('.service summary .service-use:visible').count(), 4)
 
+  const example = page.locator('#services').getByRole('article', { name: /Italian Coach/ })
+  assert.ok(await example.getByRole('heading', { level: 3, name: /Italian Coach/ }).isVisible(), route)
+  const facts = (await example.locator('p').innerText()).replace(/\s/g, '').replaceAll(',', '.')
+  assert.match(facts, /PNG.*WebP/, route)
+  assert.match(facts, /2\.33M[Bo].*242K[Bo]/, route)
+  assert.match(facts, /1672\u00d7941/, route)
+  assert.match(facts, /89\.6%/, route)
+
   // A deferred dialog close must not steal focus from the next project.
   await page.locator('#folio .preview').click()
   const retained = await page.evaluate(async () => {
@@ -149,6 +157,27 @@ async function checkUpdates(page, route) {
   await qa.locator('.qa-links a').first().waitFor({ state: 'visible' })
   await qa.locator('summary').press('Enter')
   await story.locator('summary').press('Enter')
+}
+
+async function checkProjectServices(page) {
+  const project = page.url()
+  const links = page.locator('.service-links a')
+  const destinations = await links.evaluateAll(anchors => anchors.map(a => a.href))
+  assert.ok(destinations.length, project + ' has no related service')
+  for (const [index, url] of destinations.entries()) {
+    await links.nth(index).press('Enter')
+    await page.waitForURL(url)
+    const summary = page.locator('.service[open]:has(> p:target) summary')
+    await summary.waitFor({ state: 'visible' })
+    const visible = await summary.evaluate(async el => {
+      await document.fonts.ready
+      const box = el.getBoundingClientRect()
+      return box.top >= document.querySelector('.site-header').getBoundingClientRect().bottom &&
+        box.bottom <= innerHeight
+    })
+    assert.ok(visible, url + ' obscures the service heading at ' + page.viewportSize().width + 'px')
+    await page.goto(project)
+  }
 }
 
 async function checkServicesAfterClose(page, route, width) {
@@ -282,6 +311,7 @@ async function checkSite(playwrightModule) {
           return document.documentElement.scrollWidth - innerWidth
         })
         assert.ok(overflow <= 1, route + ' overflows at ' + width + 'px')
+        if (project && width === 320) await checkProjectServices(page)
         if (width === 390 || width === 1440) {
           assert.ok((await page.screenshot()).length > 0)
           if (project) {
