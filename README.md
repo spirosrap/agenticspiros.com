@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.26`.
+Current release: `v20.7.27`.
+
+Version 20.7.27 uses installed fonts on desktop as well as mobile across
+all nine languages. This removes two font requests on seven desktop
+versions, so a stalled font download can no longer delay page completion.
+Korean and Chinese already used installed fonts at every width.
 
 Version 20.7.26 tries a smaller illustration after 1.5 seconds if the
 original has not finished loading on mobile or desktop, even when the
@@ -380,7 +385,7 @@ Featured versions: Fleetlight for Linux 0.16.6, Folio 17.0, Plex Open Web
 15 December 2026. Older entries sit behind a native disclosure.
 Markets tooling stays explicitly labeled as earlier work.
 
-The site uses self-hosted Latin and Greek fonts, responsive local images, and
+The site uses installed fonts, responsive local images, and
 shared CSS and JavaScript. Content, disclosures, and language links work
 without JavaScript. There are no third-party runtime resources or analytics.
 

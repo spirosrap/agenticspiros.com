@@ -68,67 +68,35 @@ class DeploymentTests(unittest.TestCase):
                 self.assertEqual(flags.count(src), 2)
                 self.assertEqual(sum("assets/flag-" in url for url in flags), 8)
 
-    def test_packaged_pages_embed_styles_and_resolve_fonts(self):
+    def test_packaged_pages_embed_styles_without_web_fonts(self):
         files = collect()
-        for filename, (language, route) in PUBLIC_PAGES.items():
+        for filename in PUBLIC_PAGES:
             with self.subTest(filename=filename):
                 html = files[filename].decode()
                 self.assertNotIn('rel="stylesheet"', html)
                 css = re.search(r"<style>(.*?)</style>", html, re.S)[1]
                 self.assertIn(":root {", css)
-                if language in {"ko", "zh"}:
-                    self.assertNotIn("@font-face", css)
-                    self.assertNotIn(".woff2", css)
-                    continue
-                fonts = re.findall(r"url\(([^)]+\.woff2)\)", css)
-                self.assertTrue(fonts)
-                prefix = "../" * route.count("/")
-                for font in fonts:
-                    self.assertTrue(font.startswith(prefix + "assets/fonts/"))
-                    self.assertIn(font.removeprefix(prefix), files)
-
-    def test_first_view_font_budget(self):
-        def covers(face, char):
-            ranges = re.findall(r"U\+([0-9A-F]+)(?:-([0-9A-F]+))?", face)
-            return any(int(lo, 16) <= ord(char) <= int(hi or lo, 16) for lo, hi in ranges)
-
-        files = collect()
-        for filename, (language, _) in PUBLIC_PAGES.items():
-            with self.subTest(filename=filename):
-                html = files[filename].decode()
-                self.assertNotRegex(html, r'<link [^>]*as="font"')
-                # Count the main faces, not the smaller Unicode ranges reserved for fallback.
-                faces = re.findall(r"@font-face\s*\{([^}]+)\}", html)
-                if language in {"ko", "zh"}:
-                    self.assertEqual(faces, [])
-                    continue
-                latin = [re.search(r"url\((?:\.\./)*([^)]+)\)", face)[1]
-                         for face in faces if covers(face, "A")]
-                self.assertEqual(len(latin), 3)
-                self.assertLess(sum(len(files[path]) for path in latin), 29 * 1024)
-                greek = [re.search(r"url\((?:\.\./)*([^)]+)\)", face)[1]
-                         for face in faces if covers(face, "Ω")]
-                self.assertEqual(len(greek), 2)
-                self.assertLess(sum(len(files[path]) for path in greek), 18 * 1024)
+                self.assertIn("system-ui", css)
+                self.assertNotRegex(html, r"""(?i)@font-face|\.woff2?\b|<link [^>]*as=["']font["']""")
 
     def test_inline_styles_requires_a_single_tracked_stylesheet(self):
         link = b'<link rel="stylesheet" href="assets/site-v1.css" />'
         for html, files in [(link, {}), (link * 2, {"assets/site-v1.css": b""}),
                             (link, {"assets/site-v1.css": b"</style>"})]:
             with self.assertRaises(ValueError):
-                inline_styles(html, files, "", "en")
+                inline_styles(html, files)
 
-    def test_native_font_pages_require_shared_styles(self):
+    def test_inline_styles_rejects_empty_stylesheets(self):
         link = b'<link rel="stylesheet" href="assets/site-v1.css" />'
-        for css in (b":root {}", b"@font-face {}\n/* End web fonts */\n"):
-            with self.assertRaisesRegex(ValueError, "Missing shared styles"):
-                inline_styles(link, {"assets/site-v1.css": css}, "", "zh")
+        for css in (b"", b"/* Heading */\n  "):
+            with self.assertRaisesRegex(ValueError, "Missing portfolio styles"):
+                inline_styles(link, {"assets/site-v1.css": css})
 
     def test_inline_styles_preserve_inline_comments_and_strings(self):
         page = b'<link rel="stylesheet" href="assets/site-v1.css" />'
         rule = b'p/**/em {content:"/* text */";background:url(https://example.org/a)}'
         files = {"assets/site-v1.css": b"/* Heading\n   notes */\n  " + rule}
-        self.assertEqual(inline_styles(page, files, "", "en"), b"<style>" + rule + b"</style>")
+        self.assertEqual(inline_styles(page, files), b"<style>" + rule + b"</style>")
 
     def test_inline_script_keeps_line_breaks_and_multiline_values(self):
         page = b'<body><script src="assets/site-v1.js" defer fetchpriority="high"></script></body>'

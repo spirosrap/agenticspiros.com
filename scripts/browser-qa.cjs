@@ -286,28 +286,16 @@ async function checkSite(playwrightModule) {
     let checked = 0
     for (const [route, { language, project }] of Object.entries(files.pages)) {
       const page = await context.newPage()
-      const nativeOnDesktop = language === 'ko' || language === 'zh'
       await page.setViewportSize({ width: 390, height: 844 })
       page.setDefaultTimeout(8000)
       page.on('pageerror', error => errors.push(language + ' ' + error.message))
       page.on('request', request => {
-        if (request.resourceType() !== 'font' || new URL(page.url()).pathname !== route) return
-        const width = page.viewportSize().width
-        if (width <= 760 || nativeOnDesktop) {
-          errors.push(route + ' downloaded a web font at ' + width + 'px')
-        } else if (language === 'el' && /\/waterfront-(?:sans|serif)-/.test(request.url())) {
-          errors.push(route + ' downloaded a Latin font at ' + width + 'px')
-        } else if (request.url().includes('/waterfront-mono-')) {
-          errors.push(route + ' downloaded a monospace font at ' + width + 'px')
+        if (request.resourceType() === 'font') {
+          errors.push(route + ' requested ' + request.url() + ' at ' + page.viewportSize().width + 'px')
         }
       })
       await page.goto(origin + route)
       assert.equal(await page.locator('html').getAttribute('lang'), language)
-      const mobileFonts = await page.evaluate(async () => {
-        await document.fonts.ready
-        return performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('.woff2')).map(entry => entry.name)
-      })
-      assert.deepEqual(mobileFonts, [], route + ' downloaded mobile web fonts')
       if (!project) {
         assert.equal(await page.locator('#updates').evaluate(el => getComputedStyle(el).contentVisibility), 'auto')
         await checkOffscreenCover(page, 390)
@@ -332,13 +320,6 @@ async function checkSite(playwrightModule) {
           return document.documentElement.scrollWidth - innerWidth
         })
         assert.ok(overflow <= 1, route + ' overflows at ' + width + 'px')
-        if (width === 1440 && !project && !nativeOnDesktop) {
-          const fonts = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name))
-          const expected = language === 'el'
-            ? ['/waterfront-greek-', '/source-serif-4-greek-']
-            : ['/waterfront-sans-', '/waterfront-serif-']
-          for (const name of expected) assert.ok(fonts.some(url => url.includes(name)), route + ' missing desktop font ' + name)
-        }
         if (project && width === 320) await checkProjectServices(page)
         if (width === 390 || width === 1440) {
           assert.ok((await page.screenshot()).length > 0)
@@ -370,14 +351,9 @@ async function checkSite(playwrightModule) {
       }
       await checkBackToTop(page, route)
       await page.locator('.language-menu summary').click()
-      // Include the menu's accented names in the check for unnecessary fallback downloads.
-      const fallbacks = await page.evaluate(async () => {
-        await document.fonts.ready
-        return performance.getEntriesByType('resource')
-          .map(entry => entry.name)
-          .filter(url => /(?:waterfront-(?:sans|mono|serif|greek)|source-serif-4-greek-560)-v1\.woff2$/.test(url))
-      })
-      assert.deepEqual(fallbacks, [], route + ' loaded fallback fonts: ' + fallbacks.join(', '))
+      // Include any faces added dynamically for accented language names.
+      const faces = await page.evaluate(async () => (await document.fonts.ready).size)
+      assert.equal(faces, 0, route + ' registered web fonts')
       if (project) {
         const slug = route.split('/').at(-2)
         await page.locator('.language-menu a:not([aria-current])').first().click()
