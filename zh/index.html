@@ -39,7 +39,7 @@
     preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <meta name="build-version" content="20.7.18" />
+  <meta name="build-version" content="20.7.19" />
   <meta name="description" content="我用 Python 对接系统，为需要手动核对数据的团队开发仪表盘和监控工具。我在希腊塞萨洛尼基工作，可以直接用英语或希腊语与您沟通。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -75,8 +75,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>斯皮罗斯·拉普蒂斯（Spiros Raptis）｜Python 自动化、API 集成与内部工具</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/site-v20718.css" />
-  <script src="../assets/site-v20718.js" defer fetchpriority="high"></script>
+  <link rel="stylesheet" href="../assets/site-v20719.css" />
+  <script src="../assets/site-v20719.js" defer fetchpriority="high"></script>
   <script src="../assets/scroll-v20716.js" defer></script>
 </head>
 <body>
@@ -148,7 +148,10 @@
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="work-heading">
         <h2 id="work-title">精选项目</h2>
-        <a class="text-link" href="#systems">全部项目 <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+        <div class="work-links">
+          <a class="text-link" href="#process">查看房价核对报告 <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+          <a class="text-link" href="#systems">全部项目 <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+        </div>
       </div>
       <div class="projects">
         <article class="project project-folio" id="folio" aria-labelledby="folio-title">
@@ -157,7 +160,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#12161c"/><path d="M22 86 46 62l18 14 42-42" fill="none" stroke="#3987e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="34" r="9" fill="#f0efec"/></svg>
               <span><strong>Folio</strong><span class="preview-type">投资组合看板</span></span>
             </span>
-            <span class="preview-benefit" id="folio-benefit">看清哪些持仓影响了今天的盈亏。</span>
+            <span class="preview-benefit" id="folio-benefit"><strong>今天的盈亏主要来自哪些持仓？</strong>Folio 将交易记录与当前股价进行比对，列出每项持仓的盈亏。</span>
             <span class="preview-link">项目详情 <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -177,8 +180,12 @@
                 <figcaption><span>Mac 版 Folio / 虚拟投资组合概览</span><span>macOS</span></figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">看看今天的盈亏来自哪些持仓。</p>
-                <p class="project-description">这是一个可以自己部署的股票投资看板。你记录买卖，Folio 显示实时行情，分析各项持仓对涨跌的影响，并用你的数据讲解投资原理。Claude 可以帮你分析下一笔买入，也会说明还缺哪些信息。你可以通过浏览器访问小型服务器上的看板，也可以在 Mac 上用独立应用打开它。</p>
+                <dl class="project-brief">
+                  <div><dt>问题</dt><dd>只看当天的盈亏总额，很难判断哪些持仓带来了变化。</dd></div>
+                  <div><dt>解决方案</dt><dd>Folio 根据你录入的买卖记录和当前股价进行计算。</dd></div>
+                  <div><dt>结果</dt><dd>你可以看到每项持仓对当日盈亏的具体影响。</dd></div>
+                </dl>
+                <p class="project-description">仪表板部署在自己的服务器上，可通过浏览器或 Mac 应用使用。投资课程用你的持仓数据举例。你也可以让 Claude 分析一笔拟议的买入操作，并指出缺少哪些信息。</p>
                 <dl class="facts"><div><dt>13 个页面</dt><dd>从实时概览到股价隐含的盈利预期</dd></div><div><dt>40 节课</dt><dd>以你的实际持仓为例</dd></div><div><dt>2 个文件</dt><dd>一个 Python 文件和一个 HTML 页面，无外部依赖</dd></div></dl>
                 <ul class="stack" aria-label="技术"><li>Python</li><li>JavaScript</li><li>SVG</li><li>Swift</li><li>Claude Code</li><li>systemd</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/folio">源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio#readme">功能介绍 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio-macos">Mac 应用 <span aria-hidden="true">↗</span></a></div>
@@ -193,7 +200,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="15 15 78 78"><defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22344A"/><stop offset="1" stop-color="#121B27"/></linearGradient></defs><rect x="0" y="0" width="108" height="108" fill="url(#deep)"/><g fill="none" stroke-width="8" stroke-linecap="round"><path d="M58.74,28.44A26,26 0 0 1 73.77,37.11" stroke="#6CD5B0"/><path d="M78.51,45.32A26,26 0 0 1 78.51,62.68" stroke="#6CD5B0"/><path d="M73.77,70.89A26,26 0 0 1 58.74,79.56" stroke="#F6C76E"/><path d="M49.26,79.56A26,26 0 0 1 34.23,70.89" stroke="#6CD5B0"/><path d="M29.49,62.68A26,26 0 0 1 29.49,45.32" stroke="#8CA9E8"/><path d="M34.23,37.11A26,26 0 0 1 49.26,28.44" stroke="#6CD5B0"/></g><circle cx="54" cy="54" r="13" fill="#6CD5B0" fill-opacity="0.22"/><circle cx="54" cy="54" r="7.5" fill="#EAFFF6"/></svg>
               <span><strong>Fleetlight</strong><span class="preview-type">设备监控</span></span>
             </span>
-            <span class="preview-benefit" id="fleetlight-benefit">从日志中查找任务失败的原因。</span>
+            <span class="preview-benefit" id="fleetlight-benefit"><strong>昨晚的备份成功了吗？</strong>Fleetlight 监控定时任务，显示最近一次成功运行的时间和相关错误信息。</span>
             <span class="preview-link">项目详情 <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -213,8 +220,12 @@
                 <figcaption><span>Linux 版 Fleetlight / 计划任务，使用虚拟演示数据</span><span>GTK4</span></figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">找出失败的任务，直接定位提示原因的那行日志。</p>
-                <p class="project-description">一组用于监控和维护 Mac 与 Linux 电脑的原生应用，包括 macOS 菜单栏应用、Linux 的 GTK4 桌面应用，以及 Android 和 iPhone 上的只读客户端。设备状态、事件记录、软件版本、计划任务和更新验证结果都集中在一处。</p>
+                <dl class="project-brief">
+                  <div><dt>问题</dt><dd>管理多台电脑时，容易漏掉失败的备份任务。</dd></div>
+                  <div><dt>解决方案</dt><dd>Fleetlight 通过 SSH 监控 Mac 和 Linux 电脑上的定时任务。</dd></div>
+                  <div><dt>结果</dt><dd>你可以看到最近一次成功运行的时间。如果日志中有相关线索，还能看到有助于排查故障的那一行。</dd></div>
+                </dl>
+                <p class="project-description">原生桌面应用还会显示系统状态、故障历史、软件版本和更新验证结果。Android 和 iPhone 应用仅提供只读访问。</p>
                 <dl class="facts"><div><dt>4 个版本</dt><dd>分别为 macOS、Linux、Android 和 iPhone 原生开发</dd></div><div><dt>仅需 SSH</dt><dd>沿用已有的访问权限</dd></div><div><dt>更新验证</dt><dd>每次更新后都会检查结果</dd></div></dl>
                 <ul class="stack" aria-label="技术"><li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Python</li><li>GTK4 / libadwaita</li><li>SSH</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/fleetlight-macos">macOS 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-linux">Linux 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-android">Android 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-ios">iPhone 源代码 <span aria-hidden="true">↗</span></a></div>
@@ -229,7 +240,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><rect width="108" height="108" fill="#151515"/><g fill="none" stroke="#F4F0E8" stroke-linecap="round" stroke-width="7"><path d="M33 28a31 31 0 1 0 .1 0"/><path d="M27 54h20"/></g><path fill="#E5A00D" d="M48 22h16l25 32-25 32H48l25-32z"/><path fill="#F4F0E8" d="M25 78h26c2 0 4 2 4 4s-2 4-4 4H25c-2 0-4-2-4-4s2-4 4-4z"/></svg>
               <span><strong>Plex Open</strong><span class="preview-type">离线播放器</span></span>
             </span>
-            <span class="preview-benefit" id="plex-benefit">离线也能从上次暂停处继续播放。</span>
+            <span class="preview-benefit" id="plex-benefit"><strong>在火车上断网了怎么办？</strong>Plex Open 能将视频和字幕一起保存，让你离线也能接着看。</span>
             <span class="preview-link">项目详情 <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -269,8 +280,12 @@
                 <figcaption>网页版：演示媒体库、登录页和手机视图。右侧为 Android 版的分集列表。</figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">即使离线，也能从上次停下的地方继续看。</p>
-                <p class="project-description">这是一个可自行部署的媒体库，支持网页、Android 和 iOS。你可以点海报选片，在另一块屏幕上继续看剧，或把视频、封面和字幕一起保存，离线观看。</p>
+                <dl class="project-brief">
+                  <div><dt>问题</dt><dd>网络中断时，在线播放也会停止。</dd></div>
+                  <div><dt>解决方案</dt><dd>出发前，从自己的媒体库下载视频，同时保存海报和字幕。</dd></div>
+                  <div><dt>结果</dt><dd>没有网络也能从上次暂停的位置继续观看已下载的视频，字幕依然可用。</dd></div>
+                </dl>
+                <p class="project-description">媒体库由你自行托管，支持网页、Android 和 iOS。你可以通过海报选片，也可以换个屏幕继续观看同一集。</p>
                 <dl class="facts"><div><dt>离线保存</dt><dd>视频、封面和字幕一次下载</dd></div><div><dt>继续观看</dt><dd>在设备间同步播放进度</dd></div><div><dt>后台播放</dt><dd>支持画中画和锁屏播放</dd></div></dl>
                 <ul class="stack" aria-label="技术"><li>Java</li><li>Media3</li><li>Python</li><li>JavaScript</li><li>HLS</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/plex-open-android">Android 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-ios">iOS 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-web">网页版源代码 <span aria-hidden="true">↗</span></a></div>
@@ -289,7 +304,7 @@
           <button autofocus aria-label="关闭" title="关闭" type="submit"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
         </form>
       </dialog>
-      <details class="qa-sample" id="browser-qa" open="">
+      <details class="qa-sample" id="browser-qa">
         <summary>
           <span class="qa-title">
             <svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg>
@@ -331,25 +346,25 @@
       <div class="section-heading" data-reveal><div><p class="eyebrow">02 / 服务</p><h2 id="services-title">解决日常工作中的问题</h2></div><p>我用英语或希腊语直接与您的团队沟通。我们可以从一份手工报表、一次例行检查，或一项失败后无人知晓的备份任务开始。</p></div>
       <div class="services">
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg><h3>API 集成与仪表盘</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg><h3>API 集成与仪表盘</h3><span class="service-use">核对电子表格，找出缺失的记录。</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="web-apps">我将您现有的应用连接起来，让您在报表中看到每个数字的来源和上次变动的时间。</p>
           <ul><li>用 Python 对接 API 和电子表格</li><li>数据缺失或过期时发出提醒</li><li>列出需要团队核查的异常记录</li></ul>
           <a class="text-link" href="#folio">查看 Folio 的投资组合看板 <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></svg><h3>移动端与桌面端原生应用</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></svg><h3>移动端与桌面端原生应用</h3><span class="service-use">离线工作，重新联网后同步数据。</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="native-apps">我为 iOS、Android、macOS 和 Linux 开发原生应用。我们一起确定哪些功能需要离线使用，以及恢复连接后要同步哪些数据。</p>
           <ul><li>用 Swift 开发 Mac 和 iPhone 应用</li><li>用 Kotlin 和 Java 开发 Android 应用</li><li>用 GTK4 和 libadwaita 构建 Linux 桌面应用</li></ul>
           <a class="text-link" href="#plex">了解 Plex Open 如何离线播放 <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-server-cog" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m10.852 14.772-.383.923" /><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" /><path d="m13.148 9.228.383-.923" /><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" /><path d="m14.772 10.852.923-.383" /><path d="m14.772 13.148.923.383" /><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /><path d="M6 18h.01" /><path d="M6 6h.01" /><path d="m9.228 10.852-.923-.383" /><path d="m9.228 13.148-.923.383" /></svg><h3>服务器监控与运维自动化</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-server-cog" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m10.852 14.772-.383.923" /><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" /><path d="m13.148 9.228.383-.923" /><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" /><path d="m14.772 10.852.923-.383" /><path d="m14.772 13.148.923.383" /><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /><path d="M6 18h.01" /><path d="M6 6h.01" /><path d="m9.228 10.852-.923-.383" /><path d="m9.228 13.148-.923.383" /></svg><h3>服务器监控与运维自动化</h3><span class="service-use">查看最近一次成功的备份，排查失败原因。</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="systems-automation">我把服务器巡检和更新做成自动任务。定时任务一旦失败，团队就能看到上次成功运行的时间，知道该从哪里开始排查。</p>
           <ul><li>通过 SSH 监控设备并验证更新结果</li><li>用浏览器扩展减少重复操作</li><li>自动构建和部署，配套恢复方案</li></ul>
           <a class="text-link" href="#fleetlight">了解如何在 Fleetlight 中查看备份结果 <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg><h3>在现有软件中集成 AI</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg><h3>在现有软件中集成 AI</h3><span class="service-use">明确 AI 可以读取哪些数据、哪些操作需要您批准。</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="ai-tools">我将 AI 工具接入团队日常使用的软件。我们一起确定模型能访问哪些数据，哪些操作需要你批准。</p>
           <ul><li>集成编程助手</li><li>用实际工作中的案例测试</li><li>重要操作执行前由人工审核</li></ul>
           <a class="text-link" href="#folio-claude">查看 Folio 会向 Claude 发送哪些数据 <span aria-hidden="true">→</span></a>
@@ -358,7 +373,23 @@
     </section>
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="wrap">
-        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / 合作流程</p><h2 id="process-title">第一个项目可以这样做</h2></div><p>假设一间客房在预订系统里标价 100 欧元，在销售平台上标价 115 欧元。如果该平台按规定加价 15%，两个价格就都可能是对的。我会这样实现自动核对。</p></div>
+        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / 合作流程</p><h2 id="process-title">如何核对客房价格</h2></div>
+          <p>逐间核对同一日期、同一房价方案下的价格。假设销售平台在预订系统的房价基础上加价 15%。</p>
+          <div class="rate-report">
+            <table>
+              <caption>核对报告示例（模拟数据）</caption>
+              <thead><tr><th scope="col">房间</th><th scope="col">101</th><th scope="col">102</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">预订系统</th><td>€100</td><td>€120</td></tr>
+                <tr><th scope="row">预期房价（+15%）</th><td>€115</td><td>€138</td></tr>
+                <tr><th scope="row">销售平台</th><td>€115</td><td>€145</td></tr>
+                <tr><th scope="row">与预期的差额</th><td>€0</td><td>+€7</td></tr>
+              </tbody>
+            </table>
+            <p><strong>101 房间：符合预期。</strong>15 欧元的差价正好是规定的加价。</p>
+            <p><strong>102 房间：需要核查。</strong>平台价格比预期高出 7 欧元。</p>
+          </div>
+        </div>
         <ol class="steps">
           <li class="step" data-reveal><h3>确定规则</h3><p>先确认房间、日期和房价方案一致。您说明加价规则，我们一起商定首次测试的范围和费用。</p></li>
           <li class="step" data-reveal><h3>核对两个来源</h3><p>我从两份导出文件或两个 API 读取数据，生成只读报表，区分正常差价和定价错误，并标明缺失的数据。</p></li>
@@ -371,7 +402,7 @@
       <div class="wrap notes-layout">
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / 近期工作</p><h2 id="updates-title">最近更新</h2><p>看看最近发布了哪些版本，遇到了什么问题，以及我如何通过修改代码解决它们。</p></div>
         <div class="notes-list">
-          <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">加载性能</span><details class="note-detail" open=""><summary><h3>首次访问少发两个请求。</h3></summary><p>韩文首页改用系统字体后，桌面端的请求数从 7 个减至 5 个。法文首页少下载一个字体文件，还推迟加载屏幕外的截图。在 390 × 844 像素的移动端测试中，请求数从 6 个降至 4 个。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/340b734ba3a6ebbddffe8a38fc7f169b4442af6e">查看改动 <span aria-hidden="true">↗</span></a></details></div></article>
+          <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">加载性能</span><details class="note-detail"><summary><h3>首次访问少发两个请求。</h3></summary><p>韩文首页改用系统字体后，桌面端的请求数从 7 个减至 5 个。法文首页少下载一个字体文件，还推迟加载屏幕外的截图。在 390 × 844 像素的移动端测试中，请求数从 6 个降至 4 个。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/340b734ba3a6ebbddffe8a38fc7f169b4442af6e">查看改动 <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">Cloudflare</span><details class="note-detail"><summary><h3>九种语言的首页都已启用 Brotli 压缩。</h3></summary><p>移动端测试显示，中文首页首次打开时只加载 HTML 和一张图片。我移除了用不到的字体规则，让压缩后的 HTML 又减少了 1 KB。</p></details></div></article>
           <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">无障碍</span><details class="note-detail"><summary><h3>文字更清晰，滚动时间更短。</h3></summary><p>我在浅色和深色主题中都调大了说明文字的字号，并提高了对比度。点击页内链接时，滚动动画最长为 200 毫秒。如果你在系统中启用了“减少动态效果”，页面会直接跳到目标位置。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/compare/770c816500ee8d9d2b9109c8ad4a59a65dd3e9fa...bb98eb674aa9b6652309b2cf33c1b0a5876f4822">查看改动 <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">精选项目</span><details class="note-detail"><summary><h3>用 Chromium 检查了 252 种布局。</h3></summary><p>Folio、Fleetlight 和 Plex Open 的项目卡片现在都说明了各应用能帮你做什么。我还在卡片旁放了一份 Playwright 测试示例，展示如何用 7 种屏幕宽度检查 36 个页面。</p><a class="text-link" href="#browser-qa">查看浏览器测试 <span aria-hidden="true">→</span></a></details></div></article>
@@ -483,7 +514,8 @@
             <div>
               <p class="eyebrow">联系我</p>
               <h2 id="contact-title">您还在手动核对什么？</h2>
-              <p class="contact-intro">请用英语或希腊语简单介绍您使用的系统和最耗时的环节。我会建议先自动化哪项工作，以及如何验证结果。</p>
+              <p class="contact-intro">请用英语或希腊语简单介绍您使用的系统和最耗时的环节。</p>
+              <p class="contact-next"><strong>首次回复时，</strong>我会建议先自动化一项工作，并说明如何验证结果。如果决定继续，我们会先商定首次测试的范围和价格。</p>
               <div class="direct-contact">
                 <div>
                   <a href="tel:+19898637973" aria-describedby="contact-phone-note"><svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>电话：+1 989 863 7973</a>
@@ -553,7 +585,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 斯皮罗斯·拉普蒂斯</span>
-      <span>更新于 2026 年 12 月 16 日 · v20.7.18</span>
+      <span>更新于 2026 年 12 月 16 日 · v20.7.19</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">电话：+1 989 863 7973</a>

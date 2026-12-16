@@ -39,7 +39,7 @@
     preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <meta name="build-version" content="20.7.18" />
+  <meta name="build-version" content="20.7.19" />
   <meta name="description" content="Αναπτύσσω εργαλεία σε Python για διασταύρωση στοιχείων, αναφορές και παρακολούθηση συστημάτων. Συνεργαζόμαστε απευθείας, στα ελληνικά ή στα αγγλικά, με έδρα τη Θεσσαλονίκη." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -75,8 +75,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>Σπύρος Ράπτης | Αυτοματισμοί με Python και διασυνδέσεις API</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/site-v20718.css" />
-  <script src="../assets/site-v20718.js" defer fetchpriority="high"></script>
+  <link rel="stylesheet" href="../assets/site-v20719.css" />
+  <script src="../assets/site-v20719.js" defer fetchpriority="high"></script>
   <script src="../assets/scroll-v20716.js" defer></script>
 </head>
 <body>
@@ -148,7 +148,10 @@
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="work-heading">
         <h2 id="work-title">Επιλεγμένα έργα</h2>
-        <a class="text-link" href="#systems">Όλα τα έργα <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+        <div class="work-links">
+          <a class="text-link" href="#process">Αναφορά τιμών δωματίων <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+          <a class="text-link" href="#systems">Όλα τα έργα <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+        </div>
       </div>
       <div class="projects">
         <article class="project project-folio" id="folio" aria-labelledby="folio-title">
@@ -157,7 +160,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#12161c"/><path d="M22 86 46 62l18 14 42-42" fill="none" stroke="#3987e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="34" r="9" fill="#f0efec"/></svg>
               <span><strong>Folio</strong><span class="preview-type">Διαχείριση χαρτοφυλακίου</span></span>
             </span>
-            <span class="preview-benefit" id="folio-benefit">Δείτε τι επηρέασε το χαρτοφυλάκιό σας.</span>
+            <span class="preview-benefit" id="folio-benefit"><strong>Τι άλλαξε σήμερα στο χαρτοφυλάκιό μου;</strong> Το Folio συνδυάζει συναλλαγές και τρέχουσες τιμές για να δείξει το κέρδος ή τη ζημιά ανά μετοχή.</span>
             <span class="preview-link">Λεπτομέρειες έργου <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -177,8 +180,12 @@
                 <figcaption><span>Folio για Mac / Επισκόπηση με υποθετικό χαρτοφυλάκιο</span><span>macOS</span></figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">Δείτε ποιες μετοχές συνέβαλαν στα σημερινά κέρδη και τις ζημιές σας.</p>
-                <p class="project-description">Πίνακας παρακολούθησης μετοχών που εκτελείται στον δικό σας υπολογιστή. Καταγράφετε τις αγορές και τις πωλήσεις σας και το Folio υπολογίζει την αξία τους με τρέχουσες τιμές, εξηγεί κάθε μεταβολή και δείχνει πώς λειτουργούν οι επενδύσεις με βάση τα δικά σας στοιχεία. Το Claude μπορεί να αξιολογήσει την επόμενη αγορά και να εξηγήσει ποια στοιχεία δεν είχε στη διάθεσή του. Λειτουργεί στον browser μέσω ενός μικρού διακομιστή ή ως εφαρμογή Mac σε δικό της παράθυρο.</p>
+                <dl class="project-brief">
+                  <div><dt>Πρόβλημα</dt><dd>Η συνολική μεταβολή δεν δείχνει ποιες μετοχές την προκάλεσαν.</dd></div>
+                  <div><dt>Λύση</dt><dd>Το Folio συνδυάζει τις συναλλαγές που καταχωρίζετε με τις τρέχουσες τιμές της αγοράς.</dd></div>
+                  <div><dt>Αποτέλεσμα</dt><dd>Βλέπετε πόσο συνέβαλε κάθε μετοχή στο ημερήσιο κέρδος ή τη ζημιά.</dd></div>
+                </dl>
+                <p class="project-description">Το Folio φιλοξενείται στον δικό σας διακομιστή και λειτουργεί σε πρόγραμμα περιήγησης ή ως εφαρμογή για Mac. Τα μαθήματα βασίζονται στα δικά σας στοιχεία. Προαιρετικά, το Claude εξετάζει μια πιθανή αγορά και επισημαίνει ποια στοιχεία λείπουν.</p>
                 <dl class="facts"><div><dt>13 σελίδες</dt><dd>από τη ζωντανή επισκόπηση έως τις προσδοκίες που αποτυπώνει κάθε τιμή</dd></div><div><dt>40 μαθήματα</dt><dd>με παραδείγματα από τις δικές σας θέσεις</dd></div><div><dt>2 αρχεία</dt><dd>ένα αρχείο Python και μία σελίδα HTML, χωρίς εξαρτήσεις</dd></div></dl>
                 <ul class="stack" aria-label="Τεχνολογίες"><li>Python</li><li>JavaScript</li><li>SVG</li><li>Swift</li><li>Claude Code</li><li>systemd</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/folio">Κώδικας <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio#readme">Πώς λειτουργεί <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio-macos">Εφαρμογή Mac <span aria-hidden="true">↗</span></a></div>
@@ -193,7 +200,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="15 15 78 78"><defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22344A"/><stop offset="1" stop-color="#121B27"/></linearGradient></defs><rect x="0" y="0" width="108" height="108" fill="url(#deep)"/><g fill="none" stroke-width="8" stroke-linecap="round"><path d="M58.74,28.44A26,26 0 0 1 73.77,37.11" stroke="#6CD5B0"/><path d="M78.51,45.32A26,26 0 0 1 78.51,62.68" stroke="#6CD5B0"/><path d="M73.77,70.89A26,26 0 0 1 58.74,79.56" stroke="#F6C76E"/><path d="M49.26,79.56A26,26 0 0 1 34.23,70.89" stroke="#6CD5B0"/><path d="M29.49,62.68A26,26 0 0 1 29.49,45.32" stroke="#8CA9E8"/><path d="M34.23,37.11A26,26 0 0 1 49.26,28.44" stroke="#6CD5B0"/></g><circle cx="54" cy="54" r="13" fill="#6CD5B0" fill-opacity="0.22"/><circle cx="54" cy="54" r="7.5" fill="#EAFFF6"/></svg>
               <span><strong>Fleetlight</strong><span class="preview-type">Παρακολούθηση υπολογιστών</span></span>
             </span>
-            <span class="preview-benefit" id="fleetlight-benefit">Εντοπίστε γιατί απέτυχε μια εργασία.</span>
+            <span class="preview-benefit" id="fleetlight-benefit"><strong>Έγινε το χθεσινό αντίγραφο ασφαλείας;</strong> Το Fleetlight παρακολουθεί τις εργασίες και δείχνει την τελευταία επιτυχή εκτέλεση και τυχόν σφάλματα.</span>
             <span class="preview-link">Λεπτομέρειες έργου <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -213,8 +220,12 @@
                 <figcaption><span>Fleetlight για Linux / Προγραμματισμένες εργασίες, υποθετικά δεδομένα</span><span>GTK4</span></figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">Δείτε ποια εργασία απέτυχε και ποιο μήνυμα δείχνει την πιθανή αιτία.</p>
-                <p class="project-description">Εγγενείς εφαρμογές για την παρακολούθηση και τη συντήρηση υπολογιστών Mac και Linux. Μία εφαρμογή στη γραμμή μενού του macOS, μία εφαρμογή Linux με GTK4 και συνοδευτικές εφαρμογές μόνο για προβολή στο Android και στο iPhone. Έλεγχοι λειτουργίας, ιστορικό συμβάντων, εκδόσεις λογισμικού, προγραμματισμένες εργασίες και επιβεβαιωμένες ενημερώσεις σε ένα σημείο.</p>
+                <dl class="project-brief">
+                  <div><dt>Πρόβλημα</dt><dd>Όταν υπάρχουν πολλοί υπολογιστές, μια αποτυχία μπορεί να περάσει απαρατήρητη.</dd></div>
+                  <div><dt>Λύση</dt><dd>Το Fleetlight παρακολουθεί προγραμματισμένες εργασίες σε Mac και Linux μέσω SSH.</dd></div>
+                  <div><dt>Αποτέλεσμα</dt><dd>Βλέπετε την τελευταία επιτυχή εκτέλεση και, όταν υπάρχει, τη γραμμή του αρχείου καταγραφής που βοηθά να εντοπίσετε το πρόβλημα.</dd></div>
+                </dl>
+                <p class="project-description">Οι εφαρμογές υπολογιστή δείχνουν επίσης την κατάσταση κάθε συστήματος, το ιστορικό συμβάντων, τις εκδόσεις λογισμικού και τις επαληθευμένες ενημερώσεις. Οι εφαρμογές Android και iPhone παρέχουν πρόσβαση μόνο για ανάγνωση.</p>
                 <dl class="facts"><div><dt>4 εκδόσεις</dt><dd>εγγενείς εφαρμογές για macOS, Linux, Android και iPhone</dd></div><div><dt>Μόνο SSH</dt><dd>χρησιμοποιεί την πρόσβαση που έχετε ήδη</dd></div><div><dt>Επαλήθευση</dt><dd>κάθε ενημέρωση ελέγχεται μετά την εκτέλεση</dd></div></dl>
                 <ul class="stack" aria-label="Τεχνολογίες"><li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Python</li><li>GTK4 / libadwaita</li><li>SSH</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/fleetlight-macos">Κώδικας macOS <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-linux">Κώδικας Linux <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-android">Κώδικας Android <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-ios">Κώδικας iPhone <span aria-hidden="true">↗</span></a></div>
@@ -229,7 +240,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><rect width="108" height="108" fill="#151515"/><g fill="none" stroke="#F4F0E8" stroke-linecap="round" stroke-width="7"><path d="M33 28a31 31 0 1 0 .1 0"/><path d="M27 54h20"/></g><path fill="#E5A00D" d="M48 22h16l25 32-25 32H48l25-32z"/><path fill="#F4F0E8" d="M25 78h26c2 0 4 2 4 4s-2 4-4 4H25c-2 0-4-2-4-4s2-4 4-4z"/></svg>
               <span><strong>Plex Open</strong><span class="preview-type">Αναπαραγωγή πολυμέσων εκτός σύνδεσης</span></span>
             </span>
-            <span class="preview-benefit" id="plex-benefit">Συνεχίστε την προβολή χωρίς σύνδεση.</span>
+            <span class="preview-benefit" id="plex-benefit"><strong>Χωρίς σύνδεση στο τρένο;</strong> Το Plex Open αποθηκεύει βίντεο μαζί με τους υπότιτλους για να συνεχίσετε την προβολή εκτός σύνδεσης.</span>
             <span class="preview-link">Λεπτομέρειες έργου <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -269,8 +280,12 @@
                 <figcaption>Στο web: δοκιμαστική βιβλιοθήκη, σύνδεση και προβολή σε κινητό. Δεξιά: επεισόδια στο Android.</figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">Συνεχίστε την προβολή από εκεί που σταματήσατε, ακόμη και χωρίς σύνδεση.</p>
-                <p class="project-description">Μια βιβλιοθήκη πολυμέσων στον δικό σας διακομιστή, για web, Android και iOS. Ξεκινήστε μια ταινία από την αφίσα της, συνεχίστε ένα επεισόδιο σε άλλη συσκευή ή αποθηκεύστε το βίντεο μαζί με τις εικόνες και τους υπότιτλους για προβολή χωρίς σύνδεση.</p>
+                <dl class="project-brief">
+                  <div><dt>Πρόβλημα</dt><dd>Όταν χάνεται η σύνδεση, η ροή του βίντεο διακόπτεται.</dd></div>
+                  <div><dt>Λύση</dt><dd>Πριν από το ταξίδι, κατεβάζετε ένα βίντεο από τη βιβλιοθήκη σας μαζί με την αφίσα και τους υπότιτλους.</dd></div>
+                  <div><dt>Αποτέλεσμα</dt><dd>Συνεχίζετε την προβολή του βίντεο με υπότιτλους, χωρίς σύνδεση.</dd></div>
+                </dl>
+                <p class="project-description">Η βιβλιοθήκη φιλοξενείται στον δικό σας διακομιστή και είναι διαθέσιμη στον ιστό, σε Android και σε iOS. Επιλέγετε μια ταινία από την αφίσα της ή συνεχίζετε ένα επεισόδιο σε άλλη οθόνη.</p>
                 <dl class="facts"><div><dt>Χωρίς σύνδεση</dt><dd>βίντεο, εικόνες και υπότιτλοι αποθηκεύονται μαζί</dd></div><div><dt>Συνέχιση</dt><dd>συγχρονισμένη θέση αναπαραγωγής μεταξύ συσκευών</dd></div><div><dt>Στο παρασκήνιο</dt><dd>αναπαραγωγή σε μικρό παράθυρο και στην οθόνη κλειδώματος</dd></div></dl>
                 <ul class="stack" aria-label="Τεχνολογίες"><li>Java</li><li>Media3</li><li>Python</li><li>JavaScript</li><li>HLS</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/plex-open-android">Κώδικας Android <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-ios">Κώδικας iOS <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-web">Κώδικας Web <span aria-hidden="true">↗</span></a></div>
@@ -289,7 +304,7 @@
           <button autofocus aria-label="Κλείσιμο" title="Κλείσιμο" type="submit"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
         </form>
       </dialog>
-      <details class="qa-sample" id="browser-qa" open="">
+      <details class="qa-sample" id="browser-qa">
         <summary>
           <span class="qa-title">
             <svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg>
@@ -331,25 +346,25 @@
       <div class="section-heading" data-reveal><div><p class="eyebrow">02 / Υπηρεσίες</p><h2 id="services-title">Εργαλεία για την καθημερινή δουλειά</h2></div><p>Συνεργάζομαι απευθείας με την ομάδα σας στα ελληνικά ή στα αγγλικά. Ξεκινάμε με μια αναφορά που φτιάχνετε με το χέρι, έναν τακτικό έλεγχο ή ένα backup που αποτυγχάνει χωρίς ειδοποίηση.</p></div>
       <div class="services">
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg><h3>Διασυνδέσεις API και πίνακες ελέγχου</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg><h3>Διασυνδέσεις API και πίνακες ελέγχου</h3><span class="service-use">Συγκρίνετε υπολογιστικά φύλλα και εντοπίστε εγγραφές που λείπουν.</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="web-apps">Συνδέω τις εφαρμογές που ήδη χρησιμοποιείτε. Στην αναφορά βλέπετε από πού προέρχεται κάθε τιμή και πότε άλλαξε τελευταία φορά.</p>
           <ul><li>Διασύνδεση με API και αρχεία υπολογιστικών φύλλων μέσω Python</li><li>Ειδοποιήσεις όταν λείπουν στοιχεία ή δεν έχουν ενημερωθεί</li><li>Λίστα με τις περιπτώσεις που χρειάζονται έλεγχο</li></ul>
           <a class="text-link" href="#folio">Δείτε πώς παρακολουθείτε το χαρτοφυλάκιό σας στο Folio <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></svg><h3>Εφαρμογές για κινητά και υπολογιστές</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></svg><h3>Εφαρμογές για κινητά και υπολογιστές</h3><span class="service-use">Εργαστείτε εκτός σύνδεσης και συγχρονίστε τα δεδομένα όταν συνδεθείτε ξανά.</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="native-apps">Αναπτύσσω εφαρμογές για iOS, Android, macOS και Linux. Μαζί επιλέγουμε ποιες λειτουργίες χρειάζεστε εκτός σύνδεσης και ποια δεδομένα θα συγχρονίζονται μόλις επανέλθει το δίκτυο.</p>
           <ul><li>Εφαρμογές για Mac και iPhone σε Swift</li><li>Εφαρμογές για Android σε Kotlin και Java</li><li>Εφαρμογές για υπολογιστές Linux με GTK4 και libadwaita</li></ul>
           <a class="text-link" href="#plex">Δείτε πώς λειτουργεί το Plex Open εκτός σύνδεσης <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-server-cog" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m10.852 14.772-.383.923" /><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" /><path d="m13.148 9.228.383-.923" /><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" /><path d="m14.772 10.852.923-.383" /><path d="m14.772 13.148.923.383" /><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /><path d="M6 18h.01" /><path d="M6 6h.01" /><path d="m9.228 10.852-.923-.383" /><path d="m9.228 13.148-.923.383" /></svg><h3>Παρακολούθηση διακομιστών και αυτοματισμοί</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-server-cog" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m10.852 14.772-.383.923" /><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" /><path d="m13.148 9.228.383-.923" /><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" /><path d="m14.772 10.852.923-.383" /><path d="m14.772 13.148.923.383" /><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /><path d="M6 18h.01" /><path d="M6 6h.01" /><path d="m9.228 10.852-.923-.383" /><path d="m9.228 13.148-.923.383" /></svg><h3>Παρακολούθηση διακομιστών και αυτοματισμοί</h3><span class="service-use">Ελέγξτε το τελευταίο επιτυχές αντίγραφο ασφαλείας και διερευνήστε τυχόν σφάλματα.</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="systems-automation">Αυτοματοποιώ τους ελέγχους και τις ενημερώσεις των διακομιστών σας. Αν μια προγραμματισμένη εργασία αποτύχει, η ομάδα σας βλέπει πότε ολοκληρώθηκε με επιτυχία για τελευταία φορά και πού να αναζητήσει την αιτία.</p>
           <ul><li>Παρακολούθηση συστημάτων και επαλήθευση ενημερώσεων μέσω SSH</li><li>Επεκτάσεις που μειώνουν τα επαναλαμβανόμενα βήματα στο πρόγραμμα περιήγησης</li><li>Αυτόματη δημιουργία και εγκατάσταση νέων εκδόσεων με σχέδιο επαναφοράς</li></ul>
           <a class="text-link" href="#fleetlight">Δείτε στο Fleetlight αν ολοκληρώθηκε το backup <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg><h3>Ενσωμάτωση AI στις εφαρμογές σας</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg><h3>Ενσωμάτωση AI στις εφαρμογές σας</h3><span class="service-use">Ορίστε ποια δεδομένα βλέπει η ΤΝ και ποιες ενέργειες χρειάζονται έγκριση.</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="ai-tools">Ενσωματώνω εργαλεία τεχνητής νοημοσύνης στις εφαρμογές που ήδη χρησιμοποιείτε. Αποφασίζουμε μαζί σε ποια δεδομένα έχει πρόσβαση το μοντέλο και ποιες ενέργειες χρειάζονται την έγκρισή σας.</p>
           <ul><li>Διασυνδέσεις με βοηθούς προγραμματισμού</li><li>Δοκιμές με πραγματικά παραδείγματα από τη δουλειά σας</li><li>Έλεγχος από άνθρωπο πριν από κάθε κρίσιμη ενέργεια</li></ul>
           <a class="text-link" href="#folio-claude">Δείτε ποια δεδομένα στέλνει το Folio στο Claude <span aria-hidden="true">→</span></a>
@@ -358,7 +373,23 @@
     </section>
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="wrap">
-        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / Διαδικασία</p><h2 id="process-title">Πώς θα έλεγχα τις τιμές δωματίων</h2></div><p>Ας πούμε ότι ένα δωμάτιο κοστίζει 100 € στο σύστημα κρατήσεων και 115 € σε μια πλατφόρμα. Αν ισχύει προσαύξηση 15%, και οι δύο τιμές μπορεί να είναι σωστές. Πώς αυτοματοποιούμε τον έλεγχο;</p></div>
+        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / Διαδικασία</p><h2 id="process-title">Πώς θα έλεγχα τις τιμές δωματίων</h2></div>
+          <p>Για κάθε δωμάτιο συγκρίνουμε την ίδια ημερομηνία και το ίδιο πρόγραμμα τιμολόγησης. Η πλατφόρμα προσθέτει 15% στην τιμή του συστήματος κρατήσεων.</p>
+          <div class="rate-report">
+            <table>
+              <caption>Ενδεικτική αναφορά · Συνθετικά δεδομένα</caption>
+              <thead><tr><th scope="col">Δωμάτιο</th><th scope="col">101</th><th scope="col">102</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Σύστημα κρατήσεων</th><td>100 €</td><td>120 €</td></tr>
+                <tr><th scope="row">Αναμενόμενη τιμή (+15%)</th><td>115 €</td><td>138 €</td></tr>
+                <tr><th scope="row">Πλατφόρμα</th><td>115 €</td><td>145 €</td></tr>
+                <tr><th scope="row">Απόκλιση από την αναμενόμενη τιμή</th><td>0 €</td><td>+7 €</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Δωμάτιο 101: σωστή τιμή.</strong> Η διαφορά των 15 € οφείλεται στην προσαύξηση.</p>
+            <p><strong>Δωμάτιο 102: για έλεγχο.</strong> Η πλατφόρμα δείχνει 7 € πάνω από την αναμενόμενη τιμή.</p>
+          </div>
+        </div>
         <ol class="steps">
           <li class="step" data-reveal><h3>Ορίζουμε τους κανόνες</h3><p>Ελέγχουμε ότι πρόκειται για το ίδιο δωμάτιο, την ίδια ημερομηνία και τον ίδιο τύπο τιμής. Μου εξηγείτε τις προσαυξήσεις και συμφωνούμε τι θα καλύπτει η πρώτη δοκιμή και πόσο θα κοστίσει.</p></li>
           <li class="step" data-reveal><h3>Συγκρίνω τις πηγές</h3><p>Φτιάχνω μια αναφορά με δεδομένα από δύο αρχεία ή API, χωρίς να αλλάζω τιμές. Ξεχωρίζω τις αναμενόμενες διαφορές από τα λάθη και επισημαίνω τυχόν ελλείψεις.</p></li>
@@ -371,7 +402,7 @@
       <div class="wrap notes-layout">
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / Πρόσφατες εργασίες</p><h2 id="updates-title">Τι άλλαξε</h2><p>Οι πρόσφατες εκδόσεις, τα προβλήματα που αντιμετώπισα και οι αλλαγές που έκανα στον κώδικα.</p></div>
         <div class="notes-list">
-          <article class="note"><time datetime="2026-12-15">15 Δεκ 2026</time><div><span class="note-tag">Επιδόσεις</span><details class="note-detail" open=""><summary><h3>Δύο λιγότερα αιτήματα στην πρώτη επίσκεψη.</h3></summary><p>Με τις γραμματοσειρές του συστήματος, η κορεατική αρχική σελίδα χρειάζεται πλέον πέντε αιτήματα αντί για επτά στον υπολογιστή. Στη δοκιμή για κινητά (390 × 844), η γαλλική σελίδα πέρασε από έξι σε τέσσερα: κατεβάζει μία γραμματοσειρά λιγότερη και φορτώνει αργότερα ένα στιγμιότυπο εκτός οθόνης.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/340b734ba3a6ebbddffe8a38fc7f169b4442af6e">Δείτε τις αλλαγές <span aria-hidden="true">↗</span></a></details></div></article>
+          <article class="note"><time datetime="2026-12-15">15 Δεκ 2026</time><div><span class="note-tag">Επιδόσεις</span><details class="note-detail"><summary><h3>Δύο λιγότερα αιτήματα στην πρώτη επίσκεψη.</h3></summary><p>Με τις γραμματοσειρές του συστήματος, η κορεατική αρχική σελίδα χρειάζεται πλέον πέντε αιτήματα αντί για επτά στον υπολογιστή. Στη δοκιμή για κινητά (390 × 844), η γαλλική σελίδα πέρασε από έξι σε τέσσερα: κατεβάζει μία γραμματοσειρά λιγότερη και φορτώνει αργότερα ένα στιγμιότυπο εκτός οθόνης.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/340b734ba3a6ebbddffe8a38fc7f169b4442af6e">Δείτε τις αλλαγές <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note"><time datetime="2026-12-15">15 Δεκ 2026</time><div><span class="note-tag">Cloudflare</span><details class="note-detail"><summary><h3>Συμπίεση Brotli και στις εννέα γλώσσες.</h3></summary><p>Ενεργοποίησα το Brotli και στις εννέα αρχικές σελίδες. Στη δοκιμή για κινητά, η κινεζική σελίδα φόρτωνε ήδη μόνο τον κώδικα HTML και μία εικόνα. Αφαιρώντας περιττούς κανόνες γραμματοσειρών, μείωσα το μέγεθος του συμπιεσμένου αρχείου HTML κατά 1 KB ακόμη.</p></details></div></article>
           <article class="note"><time datetime="2026-12-15">15 Δεκ 2026</time><div><span class="note-tag">Προσβασιμότητα</span><details class="note-detail"><summary><h3>Πιο ευανάγνωστο κείμενο και πιο σύντομη κύλιση.</h3></summary><p>Μεγάλωσα τα επεξηγηματικά κείμενα και αύξησα την αντίθεση τόσο στο φωτεινό όσο και στο σκοτεινό θέμα. Η κύλιση προς μια ενότητα διαρκεί πλέον έως 200 ms. Αν έχετε επιλέξει μειωμένη κίνηση, η μετάβαση γίνεται αμέσως.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/compare/770c816500ee8d9d2b9109c8ad4a59a65dd3e9fa...bb98eb674aa9b6652309b2cf33c1b0a5876f4822">Δείτε τις αλλαγές <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note"><time datetime="2026-12-15">15 Δεκ 2026</time><div><span class="note-tag">Επιλεγμένα έργα</span><details class="note-detail"><summary><h3>Έλεγχος 252 διατάξεων στο Chromium.</h3></summary><p>Οι κάρτες των Folio, Fleetlight και Plex Open εξηγούν πλέον τι μπορείτε να κάνετε με κάθε εφαρμογή. Δίπλα τους πρόσθεσα ένα δείγμα των δοκιμών μου με το Playwright για 36 σελίδες σε επτά πλάτη οθόνης.</p><a class="text-link" href="#browser-qa">Δείτε τις αυτοματοποιημένες δοκιμές <span aria-hidden="true">→</span></a></details></div></article>
@@ -483,7 +514,8 @@
             <div>
               <p class="eyebrow">Ας μιλήσουμε</p>
               <h2 id="contact-title">Τι ελέγχετε με το χέρι;</h2>
-              <p class="contact-intro">Γράψτε μου ποια συστήματα χρησιμοποιείτε και τι σας καθυστερεί. Θα σας προτείνω μια πρώτη εργασία για αυτοματοποίηση και πώς θα ελέγξουμε το αποτέλεσμα. Αρκούν λίγες γραμμές στα ελληνικά ή στα αγγλικά.</p>
+              <p class="contact-intro">Γράψτε μου σε λίγες γραμμές, στα ελληνικά ή στα αγγλικά, ποια συστήματα χρησιμοποιείτε και τι σας καθυστερεί.</p>
+              <p class="contact-next"><strong>Στην πρώτη μου απάντηση</strong> θα σας προτείνω μία εργασία για αυτοματοποίηση και έναν τρόπο να ελέγξουμε το αποτέλεσμα. Αν προχωρήσουμε, θα συμφωνήσουμε τι θα περιλαμβάνει η πρώτη δοκιμή και πόσο θα κοστίσει.</p>
               <div class="direct-contact">
                 <div>
                   <a href="tel:+19898637973" aria-describedby="contact-phone-note"><svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>Τηλέφωνο: +1 989 863 7973</a>
@@ -554,7 +586,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Σπύρος Ράπτης</span>
-      <span>Ενημέρωση 16 Δεκεμβρίου 2026 · v20.7.18</span>
+      <span>Ενημέρωση 16 Δεκεμβρίου 2026 · v20.7.19</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Τηλέφωνο: +1 989 863 7973</a>

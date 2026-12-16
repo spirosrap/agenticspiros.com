@@ -109,6 +109,8 @@ async function checkShowcase(page, route) {
       benefit.innerText.trim() && link.getAttribute('aria-describedby') === benefit.id
   }))
   assert.deepEqual(labels, [true, true, true], route + ' missing a project label or benefit')
+  assert.equal(await page.locator('.project-brief dd').count(), 9)
+  assert.equal(await page.locator('.service summary .service-use:visible').count(), 4)
 
   // A deferred dialog close must not steal focus from the next project.
   await page.locator('#folio .preview').click()
@@ -122,6 +124,31 @@ async function checkShowcase(page, route) {
     return document.activeElement === next
   })
   assert.ok(retained, route + ' moved focus after closing the preview')
+}
+
+async function checkRateReport(page, route, width) {
+  await page.locator('.work-links a[href="#process"]').press('Enter')
+  await checkAnchor(page, 'process', route, width)
+  await page.waitForFunction(() => document.querySelector('.nav-links a[aria-current]')?.hash === '#process')
+  const rows = await page.locator('.rate-report tbody tr').evaluateAll(rows =>
+    rows.map(row => Array.from(row.querySelectorAll('td'), cell => Number(cell.textContent.replace(/[^0-9+-]/g, ''))))
+  )
+  assert.deepEqual(rows, [[100, 120], [115, 138], [115, 145], [0, 7]], route + ' incorrect example rates')
+  assert.ok(await page.locator('.rate-report caption').isVisible())
+}
+
+async function checkUpdates(page, route) {
+  const updates = page.locator('#updates')
+  const qa = page.locator('#browser-qa')
+  assert.equal(await updates.locator('.note-detail[open]').count(), 0)
+  assert.ok(await qa.evaluate(el => !el.open))
+  const story = updates.locator('.note-detail').filter({ has: page.locator('a[href="#browser-qa"]') })
+  await story.locator('summary').press('Enter')
+  assert.ok(await story.locator('p').isVisible(), route + ' release notes failed to open')
+  await story.locator('a[href="#browser-qa"]').press('Enter')
+  await qa.locator('.qa-links a').first().waitFor({ state: 'visible' })
+  await qa.locator('summary').press('Enter')
+  await story.locator('summary').press('Enter')
 }
 
 async function checkServicesAfterClose(page, route, width) {
@@ -258,9 +285,11 @@ async function checkSite(playwrightModule) {
         if (width === 390 || width === 1440) {
           assert.ok((await page.screenshot()).length > 0)
           if (project) {
+            assert.equal(await page.locator('.project-brief dd:visible').count(), 3)
             await page.locator('.theme-toggle').click()
           } else {
             await checkHeaderOrder(page, route, width)
+            await checkRateReport(page, route, width)
             const [id, slug] = width === 390 ? ['plex', 'plex-open'] : ['folio', 'folio']
             const preview = page.locator('#' + id + ' .preview')
             assert.equal(await preview.getAttribute('href'), slug + '/')
@@ -270,14 +299,10 @@ async function checkSite(playwrightModule) {
             assert.equal(await page.locator('.project-dialog .project-links a').first().getAttribute('href'), slug + '/')
             await page.keyboard.press('Escape')
             await page.locator('.project-dialog[open]').waitFor({ state: 'detached' })
-            const updates = page.locator('#updates')
             if (width === 390) await page.locator('.nav-toggle').click()
             await page.locator('.nav-links a[href="#updates"]').click()
             await checkAnchor(page, 'updates', route, width)
-            const stories = updates.locator('.note-detail')
-            assert.equal(await updates.locator('.note-detail[open]').count(), 1)
-            await stories.nth(1).locator('summary').press('Enter')
-            assert.ok(await stories.nth(1).evaluate(el => el.open && el.querySelector('p').offsetHeight > 0))
+            await checkUpdates(page, route)
             await checkServicesAfterClose(page, route, width)
             await page.goto(origin + route)
             if (width === 390) await checkServicesRow(page, route, width)

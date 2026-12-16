@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.18`.
+Current release: `v20.7.19`.
+
+Version 20.7.19 explains the problem, solution and result for each featured
+project in all nine languages. It adds a room-rate report with synthetic
+data, shows examples beside each service and clarifies what to expect after
+first contact. Browser QA and release notes stay available on expansion.
 
 Version 20.7.18 improves the size, contrast and spacing of secondary text
 in both themes. The mobile header now follows the visible Tab order, and

@@ -39,7 +39,7 @@
     preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <meta name="build-version" content="20.7.18" />
+  <meta name="build-version" content="20.7.19" />
   <meta name="description" content="システム間のデータ照合を自動化し、ダッシュボードや監視ツールを開発します。ギリシャのテッサロニキを拠点に、英語とギリシャ語で直接対応します。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -75,8 +75,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>スピロス・ラプティス｜Pythonによる業務自動化・API連携・社内ツール開発</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/site-v20718.css" />
-  <script src="../assets/site-v20718.js" defer fetchpriority="high"></script>
+  <link rel="stylesheet" href="../assets/site-v20719.css" />
+  <script src="../assets/site-v20719.js" defer fetchpriority="high"></script>
   <script src="../assets/scroll-v20716.js" defer></script>
 </head>
 <body>
@@ -148,7 +148,10 @@
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="work-heading">
         <h2 id="work-title">主な実績</h2>
-        <a class="text-link" href="#systems">すべてのプロジェクト <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+        <div class="work-links">
+          <a class="text-link" href="#process">客室料金の照合例 <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+          <a class="text-link" href="#systems">すべてのプロジェクト <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+        </div>
       </div>
       <div class="projects">
         <article class="project project-folio" id="folio" aria-labelledby="folio-title">
@@ -157,7 +160,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#12161c"/><path d="M22 86 46 62l18 14 42-42" fill="none" stroke="#3987e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="34" r="9" fill="#f0efec"/></svg>
               <span><strong>Folio</strong><span class="preview-type">資産管理ダッシュボード</span></span>
             </span>
-            <span class="preview-benefit" id="folio-benefit">今日の損益を左右した銘柄が分かる。</span>
+            <span class="preview-benefit" id="folio-benefit"><strong>今日の損益を左右した銘柄は？</strong>Folioは売買記録と現在の株価を照合し、銘柄ごとの損益を表示します。</span>
             <span class="preview-link">プロジェクトの詳細 <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -177,8 +180,12 @@
                 <figcaption><span>Folio for Mac / 架空のポートフォリオを使った概要画面</span><span>macOS</span></figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">今日の損益にどの銘柄がどれだけ影響したかが分かる。</p>
-                <p class="project-description">株式ポートフォリオを管理するセルフホスト型のダッシュボードです。売買を記録すると、Folioが現在の価格で評価額を計算し、変動の内訳を示します。自分のデータで投資の仕組みを学ぶこともできます。Claudeは次の買い付けを評価し、判断に使えなかった情報も明示します。小規模なサーバーからブラウザで使うことも、Macの独立したウィンドウでアプリとして使うこともできます。</p>
+                <dl class="project-brief">
+                  <div><dt>課題</dt><dd>一日の損益合計だけでは、どの銘柄が影響したのか分かりません。</dd></div>
+                  <div><dt>仕組み</dt><dd>Folioは入力した売買記録と現在の株価を組み合わせて計算します。</dd></div>
+                  <div><dt>結果</dt><dd>各銘柄がその日の損益にどれだけ影響したかを確認できます。</dd></div>
+                </dl>
+                <p class="project-description">自分のサーバーで運用し、ブラウザやMacアプリから利用できます。レッスンでは自分の保有銘柄を例に学べます。必要に応じてClaudeに購入候補の検討を依頼し、不足している情報を確認できます。</p>
                 <dl class="facts"><div><dt>13ページ</dt><dd>最新の評価額から、株価が織り込む前提まで</dd></div><div><dt>40レッスン</dt><dd>自分の保有銘柄を例に学習</dd></div><div><dt>2ファイル</dt><dd>PythonとHTMLが各1ファイル。追加の依存関係は不要</dd></div></dl>
                 <ul class="stack" aria-label="使用技術"><li>Python</li><li>JavaScript</li><li>SVG</li><li>Swift</li><li>Claude Code</li><li>systemd</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/folio">ソースコード <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio#readme">機能を見る <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio-macos">Macアプリ <span aria-hidden="true">↗</span></a></div>
@@ -193,7 +200,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="15 15 78 78"><defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22344A"/><stop offset="1" stop-color="#121B27"/></linearGradient></defs><rect x="0" y="0" width="108" height="108" fill="url(#deep)"/><g fill="none" stroke-width="8" stroke-linecap="round"><path d="M58.74,28.44A26,26 0 0 1 73.77,37.11" stroke="#6CD5B0"/><path d="M78.51,45.32A26,26 0 0 1 78.51,62.68" stroke="#6CD5B0"/><path d="M73.77,70.89A26,26 0 0 1 58.74,79.56" stroke="#F6C76E"/><path d="M49.26,79.56A26,26 0 0 1 34.23,70.89" stroke="#6CD5B0"/><path d="M29.49,62.68A26,26 0 0 1 29.49,45.32" stroke="#8CA9E8"/><path d="M34.23,37.11A26,26 0 0 1 49.26,28.44" stroke="#6CD5B0"/></g><circle cx="54" cy="54" r="13" fill="#6CD5B0" fill-opacity="0.22"/><circle cx="54" cy="54" r="7.5" fill="#EAFFF6"/></svg>
               <span><strong>Fleetlight</strong><span class="preview-type">端末の監視と管理</span></span>
             </span>
-            <span class="preview-benefit" id="fleetlight-benefit">ログからジョブの失敗原因を探れる。</span>
+            <span class="preview-benefit" id="fleetlight-benefit"><strong>昨夜のバックアップは成功した？</strong>Fleetlightが定期ジョブを監視し、最後に成功した日時やエラーの情報を表示します。</span>
             <span class="preview-link">プロジェクトの詳細 <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -213,8 +220,12 @@
                 <figcaption><span>Fleetlight for Linux / スケジュール済みジョブ画面（架空のデモデータ）</span><span>GTK4</span></figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">失敗したジョブと、原因を探る手がかりになるログの一行が分かる。</p>
-                <p class="project-description">MacとLinuxの監視・保守に使うネイティブアプリです。macOSのメニューバーアプリ、GTK4で作ったLinuxデスクトップアプリ、AndroidとiPhone向けの閲覧専用アプリがあります。稼働状況、障害履歴、ソフトウェアのバージョン、定期ジョブ、検証済みの更新をまとめて確認できます。</p>
+                <dl class="project-brief">
+                  <div><dt>課題</dt><dd>複数の端末を管理していると、バックアップの失敗を見落とすことがあります。</dd></div>
+                  <div><dt>仕組み</dt><dd>FleetlightはSSH経由でMacとLinuxの定期ジョブを監視します。</dd></div>
+                  <div><dt>結果</dt><dd>最後に成功した日時を確認できます。ログに失敗の手がかりがある場合は該当行も表示されます。</dd></div>
+                </dl>
+                <p class="project-description">デスクトップ用のネイティブアプリでは、システムの状態、障害履歴、ソフトウェアのバージョン、更新の確認結果も表示します。Android版とiPhone版は読み取り専用です。</p>
                 <dl class="facts"><div><dt>4つのエディション</dt><dd>macOS、Linux、Android、iPhone向けのネイティブアプリ</dd></div><div><dt>SSHのみ</dt><dd>利用中のアクセス権限で動作</dd></div><div><dt>結果を検証</dt><dd>すべての更新を実行後に確認</dd></div></dl>
                 <ul class="stack" aria-label="使用技術"><li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Python</li><li>GTK4 / libadwaita</li><li>SSH</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/fleetlight-macos">macOS版のコード <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-linux">Linux版のコード <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-android">Android版のコード <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-ios">iPhone版のコード <span aria-hidden="true">↗</span></a></div>
@@ -229,7 +240,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><rect width="108" height="108" fill="#151515"/><g fill="none" stroke="#F4F0E8" stroke-linecap="round" stroke-width="7"><path d="M33 28a31 31 0 1 0 .1 0"/><path d="M27 54h20"/></g><path fill="#E5A00D" d="M48 22h16l25 32-25 32H48l25-32z"/><path fill="#F4F0E8" d="M25 78h26c2 0 4 2 4 4s-2 4-4 4H25c-2 0-4-2-4-4s2-4 4-4z"/></svg>
               <span><strong>Plex Open</strong><span class="preview-type">オフライン対応メディアプレーヤー</span></span>
             </span>
-            <span class="preview-benefit" id="plex-benefit">オフラインでも続きから再生できる。</span>
+            <span class="preview-benefit" id="plex-benefit"><strong>電車で電波が途切れたら？</strong>Plex Openで字幕付きの動画を保存しておけば、オフラインでも続きから再生できます。</span>
             <span class="preview-link">プロジェクトの詳細 <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -269,8 +280,12 @@
                 <figcaption>Web版のデモ用ライブラリ、ログイン画面、スマートフォン表示。右下はAndroid版のエピソード一覧です。</figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">オフラインでも、前回の続きから再生できる。</p>
-                <p class="project-description">自分のサーバーに置いたメディアライブラリをWeb、Android、iOSで利用できます。ポスターから映画を再生したり、別の端末で続きを見たり、映像を画像や字幕と一緒に保存してオフラインで楽しんだりできます。</p>
+                <dl class="project-brief">
+                  <div><dt>課題</dt><dd>通信が途切れると、ストリーミング再生が止まります。</dd></div>
+                  <div><dt>仕組み</dt><dd>出発前に、自分のライブラリから動画をポスター画像や字幕と一緒にダウンロードします。</dd></div>
+                  <div><dt>結果</dt><dd>ネット接続がなくても、保存した動画を字幕付きで続きから再生できます。</dd></div>
+                </dl>
+                <p class="project-description">自分で運用するライブラリに、ウェブ、Android、iOSからアクセスできます。ポスターから映画を選んだり、別の画面でエピソードの続きを見たりできます。</p>
                 <dl class="facts"><div><dt>オフライン</dt><dd>動画、カバー画像、字幕をまとめて保存</dd></div><div><dt>続きから再生</dt><dd>端末間で再生位置を同期</dd></div><div><dt>バックグラウンド</dt><dd>ピクチャーインピクチャーとロック画面での再生</dd></div></dl>
                 <ul class="stack" aria-label="使用技術"><li>Java</li><li>Media3</li><li>Python</li><li>JavaScript</li><li>HLS</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/plex-open-android">Android版のコード <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-ios">iOS版のコード <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-web">Web版のコード <span aria-hidden="true">↗</span></a></div>
@@ -289,7 +304,7 @@
           <button autofocus aria-label="閉じる" title="閉じる" type="submit"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
         </form>
       </dialog>
-      <details class="qa-sample" id="browser-qa" open="">
+      <details class="qa-sample" id="browser-qa">
         <summary>
           <span class="qa-title">
             <svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg>
@@ -331,25 +346,25 @@
       <div class="section-heading" data-reveal><div><p class="eyebrow">02 / サービス</p><h2 id="services-title">日々の業務を支えるツール</h2></div><p>英語またはギリシャ語で直接ご相談いただけます。手作業でのレポート作成や定期チェック、気づきにくいバックアップの失敗など、身近な課題から始めます。</p></div>
       <div class="services">
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg><h3>API連携とダッシュボード</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg><h3>API連携とダッシュボード</h3><span class="service-use">表計算ファイルを照合し、抜けている記録を見つけます。</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="web-apps">お使いのアプリを連携させ、各数値の出所と最終更新日時がわかるレポートを作ります。</p>
           <ul><li>PythonでAPIや表計算ファイルからデータを取得</li><li>データの欠落や更新の遅れを通知</li><li>担当者が確認すべき項目を一覧表示</li></ul>
           <a class="text-link" href="#folio">Folioの資産管理ダッシュボードを見る <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></svg><h3>スマホ・PC向けネイティブアプリ</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></svg><h3>スマホ・PC向けネイティブアプリ</h3><span class="service-use">オフラインで作業し、再接続時にデータを同期します。</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="native-apps">iOS、Android、macOS、Linux向けのネイティブアプリを開発します。オフラインで使う機能や、接続が戻ったときに同期するデータを一緒に決めます。</p>
           <ul><li>SwiftによるMac・iPhoneアプリ</li><li>KotlinとJavaによるAndroidアプリ</li><li>GTK4とlibadwaitaによるLinuxデスクトップアプリ</li></ul>
           <a class="text-link" href="#plex">Plex Openのオフライン再生について <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-server-cog" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m10.852 14.772-.383.923" /><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" /><path d="m13.148 9.228.383-.923" /><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" /><path d="m14.772 10.852.923-.383" /><path d="m14.772 13.148.923.383" /><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /><path d="M6 18h.01" /><path d="M6 6h.01" /><path d="m9.228 10.852-.923-.383" /><path d="m9.228 13.148-.923.383" /></svg><h3>サーバー監視と運用の自動化</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-server-cog" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m10.852 14.772-.383.923" /><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" /><path d="m13.148 9.228.383-.923" /><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" /><path d="m14.772 10.852.923-.383" /><path d="m14.772 13.148.923.383" /><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /><path d="M6 18h.01" /><path d="M6 6h.01" /><path d="m9.228 10.852-.923-.383" /><path d="m9.228 13.148-.923.383" /></svg><h3>サーバー監視と運用の自動化</h3><span class="service-use">最後に成功したバックアップを確認し、失敗の原因を調べます。</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="systems-automation">サーバーの点検や更新を自動化します。定期ジョブが失敗したときは、前回成功した日時や、原因を調べる手がかりをチームで確認できます。</p>
           <ul><li>SSH経由での監視と更新、更新後の動作確認</li><li>繰り返しの操作を減らすブラウザ拡張機能</li><li>ビルドとデプロイの自動化、復旧手順の整備</li></ul>
           <a class="text-link" href="#fleetlight">Fleetlightでバックアップの結果を確認する方法 <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg><h3>業務システムとAIの連携</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg><h3>業務システムとAIの連携</h3><span class="service-use">AIが参照できるデータと、人の承認が必要な操作を決めます。</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="ai-tools">普段お使いのソフトウェアにAIツールを組み込みます。モデルに渡すデータの範囲と、人の承認が必要な操作を一緒に決めます。</p>
           <ul><li>コーディングアシスタントとの連携</li><li>実際の業務で扱う事例を使ったテスト</li><li>影響の大きい操作を実行する前に人が確認する仕組み</li></ul>
           <a class="text-link" href="#folio-claude">FolioがClaudeに送るデータを確認する <span aria-hidden="true">→</span></a>
@@ -358,7 +373,23 @@
     </section>
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="wrap">
-        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / 進め方</p><h2 id="process-title">最初のご依頼の例</h2></div><p>同じ部屋が予約システムでは100ユーロ、予約サイトでは115ユーロだとします。15%の上乗せがあれば、どちらも正しい金額です。この照合をどう自動化するかご紹介します。</p></div>
+        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / 進め方</p><h2 id="process-title">客室料金の照合方法</h2></div>
+          <p>客室ごとに同じ日付・料金プランで照合します。予約サイトでは予約システムの料金に15%を上乗せする想定です。</p>
+          <div class="rate-report">
+            <table>
+              <caption>照合レポートの例（架空のデータ）</caption>
+              <thead><tr><th scope="col">客室</th><th scope="col">101</th><th scope="col">102</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">予約システム</th><td>€100</td><td>€120</td></tr>
+                <tr><th scope="row">想定料金（+15%）</th><td>€115</td><td>€138</td></tr>
+                <tr><th scope="row">予約サイト</th><td>€115</td><td>€145</td></tr>
+                <tr><th scope="row">想定との差額</th><td>€0</td><td>+€7</td></tr>
+              </tbody>
+            </table>
+            <p><strong>101号室：想定どおり。</strong>15ユーロの差は上乗せ分です。</p>
+            <p><strong>102号室：要確認。</strong>予約サイトの料金が想定より7ユーロ高くなっています。</p>
+          </div>
+        </div>
         <ol class="steps">
           <li class="step" data-reveal><h3>条件を決める</h3><p>部屋、日付、料金プランが同じかを確認します。割増料金の条件を伺い、最初のテストの範囲と費用を決めます。</p></li>
           <li class="step" data-reveal><h3>データを照合する</h3><p>2つのファイルやAPIから読み取り専用のレポートを作ります。想定内の差額と料金の誤りを区別し、データの不足も示します。</p></li>
@@ -371,7 +402,7 @@
       <div class="wrap notes-layout">
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / 最近の取り組み</p><h2 id="updates-title">最近の変更点</h2><p>最近のリリースでどんな課題に取り組み、コードをどう変えたかを紹介します。</p></div>
         <div class="notes-list">
-          <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">表示速度</span><details class="note-detail" open=""><summary><h3>初回表示のリクエストを2件削減。</h3></summary><p>韓国語版のトップページでは、パソコンの標準フォントを使い、リクエストを7件から5件に減らしました。フランス語版も、フォントのダウンロードを1件省き、画面外のスクリーンショットの読み込みを後回しにした結果、390 × 844ピクセルのモバイルテストで6件から4件に減りました。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/340b734ba3a6ebbddffe8a38fc7f169b4442af6e">変更内容を見る <span aria-hidden="true">↗</span></a></details></div></article>
+          <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">表示速度</span><details class="note-detail"><summary><h3>初回表示のリクエストを2件削減。</h3></summary><p>韓国語版のトップページでは、パソコンの標準フォントを使い、リクエストを7件から5件に減らしました。フランス語版も、フォントのダウンロードを1件省き、画面外のスクリーンショットの読み込みを後回しにした結果、390 × 844ピクセルのモバイルテストで6件から4件に減りました。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/340b734ba3a6ebbddffe8a38fc7f169b4442af6e">変更内容を見る <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">Cloudflare</span><details class="note-detail"><summary><h3>全9言語のトップページにBrotli圧縮を導入。</h3></summary><p>中国語版のモバイルテストでは、初回に読み込むのはすでにHTMLと画像1枚だけでした。使っていないフォントの指定を取り除き、圧縮後のHTMLをさらに1 KB小さくしました。</p></details></div></article>
           <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">アクセシビリティ</span><details class="note-detail"><summary><h3>説明文を読みやすく、スクロールを短く。</h3></summary><p>ライトとダークの両テーマで説明文の文字を大きくし、コントラストを高めました。ページ内のリンクから移動するときのスクロールは最長200ミリ秒です。端末で視差効果や動きを減らす設定にしている場合は、すぐに移動します。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/compare/770c816500ee8d9d2b9109c8ad4a59a65dd3e9fa...bb98eb674aa9b6652309b2cf33c1b0a5876f4822">変更内容を見る <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">主な実績</span><details class="note-detail"><summary><h3>Chromiumで252通りのレイアウトを確認。</h3></summary><p>Folio、Fleetlight、Plex Openの各カードに、アプリでできることを明記しました。その隣に、36ページをそれぞれ7種類の画面幅で検証するPlaywrightテストの例を掲載しました。</p><a class="text-link" href="#browser-qa">ブラウザテストを見る <span aria-hidden="true">→</span></a></details></div></article>
@@ -483,7 +514,8 @@
             <div>
               <p class="eyebrow">ご相談・お問い合わせ</p>
               <h2 id="contact-title">手作業で何を確認していますか？</h2>
-              <p class="contact-intro">お使いのシステムと時間のかかる作業について、英語かギリシャ語で数行お知らせください。最初に自動化する作業と結果の確かめ方をご提案します。</p>
+              <p class="contact-intro">お使いのシステムと時間のかかる作業について、英語かギリシャ語で数行お知らせください。</p>
+              <p class="contact-next"><strong>最初の返信で、</strong>自動化する作業を一つ選び、結果の確認方法とあわせてご提案します。進める場合は、初回テストの範囲と料金を相談して決めます。</p>
               <div class="direct-contact">
                 <div>
                   <a href="tel:+19898637973" aria-describedby="contact-phone-note"><svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>電話 +1 989 863 7973</a>
@@ -554,7 +586,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 スピロス・ラプティス</span>
-      <span>最終更新 2026年12月16日 · v20.7.18</span>
+      <span>最終更新 2026年12月16日 · v20.7.19</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">電話 +1 989 863 7973</a>

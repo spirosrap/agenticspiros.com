@@ -39,7 +39,7 @@
     preload.imageSizes = art.sizes;
     document.head.append(preload);
   </script>
-  <meta name="build-version" content="20.7.18" />
+  <meta name="build-version" content="20.7.19" />
   <meta name="description" content="Ich entwickle Python-Schnittstellen, Dashboards und Überwachungstools für Teams, die Daten von Hand abgleichen. Ich arbeite in Thessaloniki auf Griechisch und Englisch." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -75,8 +75,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>Spiros Raptis | Python-Automatisierung, APIs und interne Tools</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/site-v20718.css" />
-  <script src="../assets/site-v20718.js" defer fetchpriority="high"></script>
+  <link rel="stylesheet" href="../assets/site-v20719.css" />
+  <script src="../assets/site-v20719.js" defer fetchpriority="high"></script>
   <script src="../assets/scroll-v20716.js" defer></script>
 </head>
 <body>
@@ -148,7 +148,10 @@
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="work-heading">
         <h2 id="work-title">Ausgewählte Projekte</h2>
-        <a class="text-link" href="#systems">Alle Projekte <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+        <div class="work-links">
+          <a class="text-link" href="#process">Zimmerpreise prüfen <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+          <a class="text-link" href="#systems">Alle Projekte <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+        </div>
       </div>
       <div class="projects">
         <article class="project project-folio" id="folio" aria-labelledby="folio-title">
@@ -157,7 +160,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#12161c"/><path d="M22 86 46 62l18 14 42-42" fill="none" stroke="#3987e5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106" cy="34" r="9" fill="#f0efec"/></svg>
               <span><strong>Folio</strong><span class="preview-type">Portfolioübersicht</span></span>
             </span>
-            <span class="preview-benefit" id="folio-benefit">Sehen Sie, was Ihr Depot heute bewegt.</span>
+            <span class="preview-benefit" id="folio-benefit"><strong>Was hat mein Depot heute bewegt?</strong> Folio verknüpft Käufe und Verkäufe mit aktuellen Kursen und zeigt Gewinn oder Verlust je Position.</span>
             <span class="preview-link">Projektdetails <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -177,8 +180,12 @@
                 <figcaption><span>Folio für Mac / Übersicht mit fiktivem Beispielportfolio</span><span>macOS</span></figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">Sehen Sie, welche Positionen heute für Gewinne und Verluste gesorgt haben.</p>
-                <p class="project-description">Ein selbst gehostetes Dashboard für Ihr Aktienportfolio. Sie erfassen Käufe und Verkäufe. Folio bewertet sie zu aktuellen Kursen, zeigt die Ursachen von Veränderungen und erklärt anhand Ihrer Daten, wie Investieren funktioniert. Claude kann den nächsten Kauf abwägen und nennt fehlende Informationen. Folio läuft von einem kleinen Server aus im Browser oder als Mac-App in einem eigenen Fenster.</p>
+                <dl class="project-brief">
+                  <div><dt>Problem</dt><dd>Die Tagesbilanz allein zeigt nicht, welche Positionen den Ausschlag gegeben haben.</dd></div>
+                  <div><dt>Lösung</dt><dd>Folio verrechnet die von Ihnen erfassten Käufe und Verkäufe mit den aktuellen Kursen.</dd></div>
+                  <div><dt>Ergebnis</dt><dd>Sie sehen, wie viel jede Position zum Tagesgewinn oder Tagesverlust beigetragen hat.</dd></div>
+                </dl>
+                <p class="project-description">Das selbst gehostete Dashboard läuft im Browser oder als Mac-App. Die Lektionen nutzen Ihre eigenen Zahlen. Auf Wunsch prüft Claude einen möglichen Kauf und nennt fehlende Informationen.</p>
                 <dl class="facts"><div><dt>13 Seiten</dt><dd>von der Live-Übersicht bis zu den Erwartungen hinter jedem Kurs</dd></div><div><dt>40 Lektionen</dt><dd>mit Beispielen aus Ihren eigenen Positionen</dd></div><div><dt>2 Dateien</dt><dd>eine Python-Datei und eine HTML-Seite, ohne Abhängigkeiten</dd></div></dl>
                 <ul class="stack" aria-label="Technologien"><li>Python</li><li>JavaScript</li><li>SVG</li><li>Swift</li><li>Claude Code</li><li>systemd</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/folio">Quellcode <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio#readme">Funktionen ansehen <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio-macos">Mac-App <span aria-hidden="true">↗</span></a></div>
@@ -193,7 +200,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="15 15 78 78"><defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22344A"/><stop offset="1" stop-color="#121B27"/></linearGradient></defs><rect x="0" y="0" width="108" height="108" fill="url(#deep)"/><g fill="none" stroke-width="8" stroke-linecap="round"><path d="M58.74,28.44A26,26 0 0 1 73.77,37.11" stroke="#6CD5B0"/><path d="M78.51,45.32A26,26 0 0 1 78.51,62.68" stroke="#6CD5B0"/><path d="M73.77,70.89A26,26 0 0 1 58.74,79.56" stroke="#F6C76E"/><path d="M49.26,79.56A26,26 0 0 1 34.23,70.89" stroke="#6CD5B0"/><path d="M29.49,62.68A26,26 0 0 1 29.49,45.32" stroke="#8CA9E8"/><path d="M34.23,37.11A26,26 0 0 1 49.26,28.44" stroke="#6CD5B0"/></g><circle cx="54" cy="54" r="13" fill="#6CD5B0" fill-opacity="0.22"/><circle cx="54" cy="54" r="7.5" fill="#EAFFF6"/></svg>
               <span><strong>Fleetlight</strong><span class="preview-type">Rechnerüberwachung</span></span>
             </span>
-            <span class="preview-benefit" id="fleetlight-benefit">Erkennen Sie, warum ein Job scheitert.</span>
+            <span class="preview-benefit" id="fleetlight-benefit"><strong>Lief das Backup letzte Nacht?</strong> Fleetlight überwacht geplante Aufgaben und zeigt den letzten erfolgreichen Lauf sowie mögliche Fehler.</span>
             <span class="preview-link">Projektdetails <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/fleetlight-linux-jobs-v2011-360.avif 360w, ../assets/fleetlight-linux-jobs-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -213,8 +220,12 @@
                 <figcaption><span>Fleetlight für Linux / Geplante Aufgaben mit fiktiven Beispieldaten</span><span>GTK4</span></figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">Sehen Sie, welcher Job fehlgeschlagen ist und welcher Logeintrag auf die Ursache hindeutet.</p>
-                <p class="project-description">Native Apps zur Überwachung und Wartung von Macs und Linux-Rechnern. Dazu gehören eine macOS-Menüleisten-App, eine GTK4-Desktop-App für Linux und Begleit-Apps für Android und iPhone mit Lesezugriff. Zustandsprüfungen, Vorfälle, Softwareversionen, geplante Aufgaben und bestätigte Updates sind an einer Stelle sichtbar.</p>
+                <dl class="project-brief">
+                  <div><dt>Problem</dt><dd>Bei mehreren Rechnern kann ein fehlgeschlagenes Backup unbemerkt bleiben.</dd></div>
+                  <div><dt>Lösung</dt><dd>Fleetlight überwacht geplante Aufgaben auf Mac- und Linux-Rechnern über SSH.</dd></div>
+                  <div><dt>Ergebnis</dt><dd>Sie sehen den letzten erfolgreichen Lauf und, sofern vorhanden, die Logzeile mit einem Hinweis auf die Fehlerursache.</dd></div>
+                </dl>
+                <p class="project-description">Die nativen Desktop-Apps zeigen auch Systemzustand, frühere Vorfälle, Softwareversionen und geprüfte Updates. Die Apps für Android und iPhone haben nur Lesezugriff.</p>
                 <dl class="facts"><div><dt>4 Versionen</dt><dd>native Apps für macOS, Linux, Android und iPhone</dd></div><div><dt>Nur SSH</dt><dd>nutzt den bereits vorhandenen Zugriff</dd></div><div><dt>Überprüft</dt><dd>jedes Update wird nach der Ausführung geprüft</dd></div></dl>
                 <ul class="stack" aria-label="Technologien"><li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Python</li><li>GTK4 / libadwaita</li><li>SSH</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/fleetlight-macos">Quellcode für macOS <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-linux">Quellcode für Linux <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-android">Quellcode für Android <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/fleetlight-ios">Quellcode für iPhone <span aria-hidden="true">↗</span></a></div>
@@ -229,7 +240,7 @@
               <svg class="app-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><rect width="108" height="108" fill="#151515"/><g fill="none" stroke="#F4F0E8" stroke-linecap="round" stroke-width="7"><path d="M33 28a31 31 0 1 0 .1 0"/><path d="M27 54h20"/></g><path fill="#E5A00D" d="M48 22h16l25 32-25 32H48l25-32z"/><path fill="#F4F0E8" d="M25 78h26c2 0 4 2 4 4s-2 4-4 4H25c-2 0-4-2-4-4s2-4 4-4z"/></svg>
               <span><strong>Plex Open</strong><span class="preview-type">Offline-Mediaplayer</span></span>
             </span>
-            <span class="preview-benefit" id="plex-benefit">Schauen Sie auch offline weiter.</span>
+            <span class="preview-benefit" id="plex-benefit"><strong>Kein Netz im Zug?</strong> Plex Open speichert Videos mit Untertiteln, damit Sie offline weiterschauen können.</span>
             <span class="preview-link">Projektdetails <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></span>
             <picture class="preview-image">
               <source type="image/avif" srcset="../assets/plex-open-web-library-v2011-360.avif 360w, ../assets/plex-open-web-library-v2011-560.avif 560w" sizes="(max-width: 760px) calc(86vw - 34px), 330px" />
@@ -269,8 +280,12 @@
                 <figcaption>Web: Demo-Mediathek, Anmeldung und mobile Ansicht. Rechts: Episoden auf Android.</figcaption>
               </figure>
               <div class="project-copy">
-                <p class="project-tagline">Schauen Sie dort weiter, wo Sie aufgehört haben. Auch offline.</p>
-                <p class="project-description">Eine Mediathek auf Ihrem eigenen Server, im Browser sowie auf Android und iOS. Starten Sie einen Film direkt vom Plakat aus, schauen Sie auf einem anderen Gerät weiter oder speichern Sie ein Video mit Bildern und Untertiteln für unterwegs.</p>
+                <dl class="project-brief">
+                  <div><dt>Problem</dt><dd>Bricht die Verbindung ab, stoppt der Stream.</dd></div>
+                  <div><dt>Lösung</dt><dd>Vor der Reise laden Sie ein Video aus Ihrer Mediathek mit Titelbild und Untertiteln herunter.</dd></div>
+                  <div><dt>Ergebnis</dt><dd>Sie können das gespeicherte Video offline mit Untertiteln an der letzten Stelle fortsetzen.</dd></div>
+                </dl>
+                <p class="project-description">Die selbst gehostete Mediathek ist im Web, auf Android und iOS verfügbar. Wählen Sie einen Film über sein Plakat aus oder setzen Sie eine Folge auf einem anderen Bildschirm fort.</p>
                 <dl class="facts"><div><dt>Offline</dt><dd>Video, Cover und Untertitel werden gemeinsam gespeichert</dd></div><div><dt>Fortsetzen</dt><dd>Synchronisierte Wiedergabeposition auf mehreren Geräten</dd></div><div><dt>Im Hintergrund</dt><dd>Wiedergabe im Bild-in-Bild-Modus und auf dem Sperrbildschirm</dd></div></dl>
                 <ul class="stack" aria-label="Technologien"><li>Java</li><li>Media3</li><li>Python</li><li>JavaScript</li><li>HLS</li></ul>
                 <div class="project-links"><a href="https://github.com/spirosrap/plex-open-android">Quellcode für Android <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-ios">Quellcode für iOS <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/plex-open-web">Quellcode der Web-App <span aria-hidden="true">↗</span></a></div>
@@ -289,7 +304,7 @@
           <button autofocus aria-label="Schließen" title="Schließen" type="submit"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
         </form>
       </dialog>
-      <details class="qa-sample" id="browser-qa" open="">
+      <details class="qa-sample" id="browser-qa">
         <summary>
           <span class="qa-title">
             <svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></svg>
@@ -331,25 +346,25 @@
       <div class="section-heading" data-reveal><div><p class="eyebrow">02 / Leistungen</p><h2 id="services-title">Werkzeuge für den Arbeitsalltag</h2></div><p>Ich arbeite direkt mit Ihrem Team auf Griechisch oder Englisch. Wir können mit einem manuellen Bericht, einer regelmäßigen Prüfung oder einem Backup beginnen, das unbemerkt fehlschlägt.</p></div>
       <div class="services">
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg><h3>API-Anbindungen und Dashboards</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg><h3>API-Anbindungen und Dashboards</h3><span class="service-use">Tabellen abgleichen und fehlende Einträge erkennen.</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="web-apps">Ich verbinde Ihre bestehenden Anwendungen. Im Bericht sehen Sie, woher jede Zahl stammt und wann sie sich zuletzt geändert hat.</p>
           <ul><li>Python für APIs und Tabellenexporte</li><li>Hinweise auf fehlende oder veraltete Daten</li><li>Übersicht der Fälle, die Ihr Team prüfen sollte</li></ul>
           <a class="text-link" href="#folio">Das Portfolio-Dashboard von Folio ansehen <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></svg><h3>Native Apps für Mobilgeräte und Desktop</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-monitor-smartphone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 14v4" /><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /><path d="M7 18h4" /><rect x="15" y="9" width="7" height="12" rx="2" /></svg><h3>Native Apps für Mobilgeräte und Desktop</h3><span class="service-use">Offline arbeiten und die Daten bei der nächsten Verbindung abgleichen.</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="native-apps">Ich entwickle native Apps für iOS, Android, macOS und Linux. Wir legen fest, was offline funktionieren muss und welche Daten die App synchronisiert, sobald sie wieder online ist.</p>
           <ul><li>Apps für Mac und iPhone in Swift</li><li>Android-Apps in Kotlin und Java</li><li>Desktop-Apps für Linux mit GTK4 und libadwaita</li></ul>
           <a class="text-link" href="#plex">So funktioniert Plex Open offline <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-server-cog" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m10.852 14.772-.383.923" /><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" /><path d="m13.148 9.228.383-.923" /><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" /><path d="m14.772 10.852.923-.383" /><path d="m14.772 13.148.923.383" /><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /><path d="M6 18h.01" /><path d="M6 6h.01" /><path d="m9.228 10.852-.923-.383" /><path d="m9.228 13.148-.923.383" /></svg><h3>Serverüberwachung und Automatisierung</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-server-cog" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m10.852 14.772-.383.923" /><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" /><path d="m13.148 9.228.383-.923" /><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" /><path d="m14.772 10.852.923-.383" /><path d="m14.772 13.148.923.383" /><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" /><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" /><path d="M6 18h.01" /><path d="M6 6h.01" /><path d="m9.228 10.852-.923-.383" /><path d="m9.228 13.148-.923.383" /></svg><h3>Serverüberwachung und Automatisierung</h3><span class="service-use">Das letzte erfolgreiche Backup prüfen und Fehler eingrenzen.</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="systems-automation">Ich automatisiere Prüfungen und Updates auf Ihren Servern. Schlägt eine geplante Aufgabe fehl, sieht Ihr Team, wann sie zuletzt erfolgreich lief und wo es nach der Ursache suchen kann.</p>
           <ul><li>Überwachung und geprüfte Updates per SSH</li><li>Browsererweiterungen, die wiederkehrende Arbeitsschritte einsparen</li><li>Automatisierte Builds und Deployments mit einem Plan für die Wiederherstellung</li></ul>
           <a class="text-link" href="#fleetlight">So zeigt Fleetlight fehlgeschlagene Backups an <span aria-hidden="true">→</span></a>
         </details>
         <details class="service" name="services">
-          <summary><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg><h3>KI-Integration für Teams</h3><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="16" y="16" width="6" height="6" rx="1" /><rect x="2" y="16" width="6" height="6" rx="1" /><rect x="9" y="2" width="6" height="6" rx="1" /><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /><path d="M12 12V8" /></svg><h3>KI-Integration für Teams</h3><span class="service-use">Festlegen, welche Daten die KI lesen darf und welche Aktionen Ihre Freigabe erfordern.</span><svg aria-hidden="true" class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m6 9 6 6 6-6" /></svg></summary>
           <p id="ai-tools">Ich binde KI-Werkzeuge in die Software ein, die Ihr Team bereits nutzt. Wir entscheiden gemeinsam, auf welche Daten das Modell zugreifen darf und welche Aktionen Ihre Freigabe erfordern.</p>
           <ul><li>Anbindung von Programmierassistenten</li><li>Tests mit echten Beispielen aus Ihrem Arbeitsalltag</li><li>Prüfung durch einen Menschen vor folgenreichen Entscheidungen oder Aktionen</li></ul>
           <a class="text-link" href="#folio-claude">Welche Daten sendet Folio an Claude? <span aria-hidden="true">→</span></a>
@@ -358,7 +373,23 @@
     </section>
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="wrap">
-        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / Ablauf</p><h2 id="process-title">Ein erstes Projekt als Beispiel</h2></div><p>Angenommen, ein Zimmer kostet im Buchungssystem 100 € und auf einem Portal 115 €. Bei 15 % Aufschlag können beide Preise stimmen. So würde ich den Abgleich automatisieren.</p></div>
+        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / Ablauf</p><h2 id="process-title">So prüfe ich Zimmerpreise</h2></div>
+          <p>Für jedes Zimmer vergleichen wir dasselbe Datum und denselben Tarif. Das Portal schlägt 15 % auf den Preis im Buchungssystem auf.</p>
+          <div class="rate-report">
+            <table>
+              <caption>Beispielbericht · Synthetische Daten</caption>
+              <thead><tr><th scope="col">Zimmer</th><th scope="col">101</th><th scope="col">102</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Buchungssystem</th><td>100 €</td><td>120 €</td></tr>
+                <tr><th scope="row">Sollpreis (+15 %)</th><td>115 €</td><td>138 €</td></tr>
+                <tr><th scope="row">Portalpreis</th><td>115 €</td><td>145 €</td></tr>
+                <tr><th scope="row">Abweichung vom Soll</th><td>0 €</td><td>+7 €</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Zimmer 101 stimmt.</strong> Die 15 € Differenz entsprechen dem Aufschlag.</p>
+            <p><strong>Zimmer 102 prüfen.</strong> Der Portalpreis liegt 7 € über dem Sollpreis.</p>
+          </div>
+        </div>
         <ol class="steps">
           <li class="step" data-reveal><h3>Regeln festlegen</h3><p>Wir prüfen, ob Zimmer, Datum und Tarif übereinstimmen. Sie erklären mir die Aufschläge. Gemeinsam legen wir Umfang und Preis für den ersten Test fest.</p></li>
           <li class="step" data-reveal><h3>Daten abgleichen</h3><p>Ich erstelle aus zwei Exporten oder APIs einen Bericht mit reinem Lesezugriff. Er trennt erwartete Abweichungen von Preisfehlern und zeigt fehlende Daten an.</p></li>
@@ -371,7 +402,7 @@
       <div class="wrap notes-layout">
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / Aktuelle Arbeiten</p><h2 id="updates-title">Was sich geändert hat</h2><p>Die neuesten Versionen, die Probleme, die sie lösen, und die Änderungen am Code.</p></div>
         <div class="notes-list">
-          <article class="note"><time datetime="2026-12-15">15. Dez. 2026</time><div><span class="note-tag">Ladezeit</span><details class="note-detail" open=""><summary><h3>Zwei Anfragen weniger beim ersten Besuch.</h3></summary><p>Mit Systemschriften braucht die koreanische Startseite am Desktop nur noch fünf statt sieben Anfragen. Im Mobiltest mit 390 × 844 Pixeln waren es auf der französischen Seite vier statt sechs. Sie lädt eine Schrift weniger und lädt einen noch nicht sichtbaren Screenshot später.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/340b734ba3a6ebbddffe8a38fc7f169b4442af6e">Änderungen ansehen <span aria-hidden="true">↗</span></a></details></div></article>
+          <article class="note"><time datetime="2026-12-15">15. Dez. 2026</time><div><span class="note-tag">Ladezeit</span><details class="note-detail"><summary><h3>Zwei Anfragen weniger beim ersten Besuch.</h3></summary><p>Mit Systemschriften braucht die koreanische Startseite am Desktop nur noch fünf statt sieben Anfragen. Im Mobiltest mit 390 × 844 Pixeln waren es auf der französischen Seite vier statt sechs. Sie lädt eine Schrift weniger und lädt einen noch nicht sichtbaren Screenshot später.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/340b734ba3a6ebbddffe8a38fc7f169b4442af6e">Änderungen ansehen <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note"><time datetime="2026-12-15">15. Dez. 2026</time><div><span class="note-tag">Cloudflare</span><details class="note-detail"><summary><h3>Brotli-Komprimierung in allen neun Sprachen.</h3></summary><p>Ich habe Brotli für alle neun Startseiten aktiviert. Im Mobiltest lud die chinesische Seite bereits nur das HTML und ein Bild. Ohne die ungenutzten Schriftregeln ist das komprimierte HTML noch einmal 1 KB kleiner.</p></details></div></article>
           <article class="note"><time datetime="2026-12-15">15. Dez. 2026</time><div><span class="note-tag">Barrierefreiheit</span><details class="note-detail"><summary><h3>Besser lesbare Texte und kürzere Animationen.</h3></summary><p>Ich habe die Begleittexte in beiden Farbschemata vergrößert und ihren Kontrast erhöht. Beim Wechsel zu einem Abschnitt scrollt die Seite höchstens 200 ms lang. Wenn Sie reduzierte Bewegung eingestellt haben, springt sie direkt zum Ziel.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/compare/770c816500ee8d9d2b9109c8ad4a59a65dd3e9fa...bb98eb674aa9b6652309b2cf33c1b0a5876f4822">Änderungen ansehen <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note"><time datetime="2026-12-15">15. Dez. 2026</time><div><span class="note-tag">Ausgewählte Projekte</span><details class="note-detail"><summary><h3>252 Layouts in Chromium geprüft.</h3></summary><p>Die Karten für Folio, Fleetlight und Plex Open zeigen jetzt, was Sie mit jeder App tun können. Daneben finden Sie ein Beispiel meiner Playwright-Tests für 36 Seiten in jeweils sieben Bildschirmbreiten.</p><a class="text-link" href="#browser-qa">Browsertests ansehen <span aria-hidden="true">→</span></a></details></div></article>
@@ -483,7 +514,8 @@
             <div>
               <p class="eyebrow">Kommen wir ins Gespräch</p>
               <h2 id="contact-title">Was prüfen Sie von Hand?</h2>
-              <p class="contact-intro">Welche Systeme nutzen Sie und wo verlieren Sie Zeit? Ein paar Zeilen auf Englisch oder Griechisch genügen. Ich schlage eine erste Automatisierung vor und erkläre, wie wir das Ergebnis prüfen können.</p>
+              <p class="contact-intro">Schreiben Sie mir in wenigen Zeilen auf Englisch oder Griechisch, welche Systeme Sie nutzen und wo Sie Zeit verlieren.</p>
+              <p class="contact-next"><strong>In meiner ersten Antwort</strong> schlage ich eine Aufgabe zur Automatisierung vor und erkläre, wie wir das Ergebnis prüfen können. Wenn Sie weitermachen möchten, vereinbaren wir Umfang und Preis eines ersten Tests.</p>
               <div class="direct-contact">
                 <div>
                   <a href="tel:+19898637973" aria-describedby="contact-phone-note"><svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>Telefon +1 989 863 7973</a>
@@ -553,7 +585,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Aktualisiert am 16. Dezember 2026 · v20.7.18</span>
+      <span>Aktualisiert am 16. Dezember 2026 · v20.7.19</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Telefon +1 989 863 7973</a>
