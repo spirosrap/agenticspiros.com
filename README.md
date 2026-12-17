@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.27`.
+Current release: `v20.7.28`.
+
+Version 20.7.28 adds seven entries for 16 December in all nine languages.
+Four appear in What's changed and three under Earlier work. The Folio
+case study now covers 17.3, including how it displays dollar and euro
+returns and when the Mac app checks for ledger updates.
 
 Version 20.7.27 uses installed fonts on desktop as well as mobile across
 all nine languages. This removes two font requests on seven desktop
@@ -380,9 +385,9 @@ continues with a services section, three case studies with facts, stack and
 expandable release notes, a four-step process, a dated activity timeline, the
 project index, and an about section with working principles and toolbox.
 
-Featured versions: Fleetlight for Linux 0.16.6, Folio 17.0, Plex Open Web
+Featured versions: Fleetlight for Linux 0.16.6, Folio 17.3, Plex Open Web
 0.26.2, Android 0.23.0 and iOS 1.2.0. The timeline covers work through
-15 December 2026. Older entries sit behind a native disclosure.
+16 December 2026. Older entries sit behind a native disclosure.
 Markets tooling stays explicitly labeled as earlier work.
 
 The site uses installed fonts, responsive local images, and
