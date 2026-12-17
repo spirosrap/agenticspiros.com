@@ -119,15 +119,15 @@ class SearchTests(unittest.TestCase):
                         if anchor:
                             self.assertIn(anchor, self.pages[target].ids, target)
 
-    def test_prefetch_only_on_intent_for_other_translations(self):
-        for filename, (_, route) in PUBLIC_PAGES.items():
+    def test_prefetch_only_translations_and_project_returns_on_intent(self):
+        for filename, (language, route) in PUBLIC_PAGES.items():
             with self.subTest(filename=filename):
                 html = self.files[filename].decode()
                 blocks = re.findall(r'<script type="speculationrules">(.*?)</script>', html, re.S)
                 self.assertEqual(len(blocks), 1)
                 rules = json.loads(blocks[0])
                 self.assertEqual(list(rules), ["prefetch"])
-                rule, = rules["prefetch"]
+                rule, *returns = rules["prefetch"]
                 self.assertEqual(rule["eagerness"], "moderate")
                 self.assertEqual(rule["where"], {"selector_matches": ".language-menu a[hreflang]:not([aria-current])"})
                 url = SITE + route
@@ -136,6 +136,18 @@ class SearchTests(unittest.TestCase):
                 alternates = {a["href"] for a in page.links if a["rel"] == "alternate"}
                 self.assertCountEqual(targets, alternates - {url})
                 self.assertTrue(set(targets) <= self.pages.keys())
+                if filename in PORTFOLIO_PAGES:
+                    self.assertEqual(returns, [])
+                    continue
+                self.assertEqual(returns, [{
+                    "where": {"selector_matches": 'a[href="../"],a[href^="../#"]'},
+                    "eagerness": "conservative",
+                }])
+                links = [a["href"] for a in page.anchors
+                         if a["href"] == "../" or a["href"].startswith("../#")]
+                self.assertTrue({"../", "../#contact", "../#work"} <= set(links))
+                self.assertEqual({urljoin(url, href).partition("#")[0] for href in links},
+                                 {self.urls[language]})
 
     def test_explicit_index_redirect_is_scoped_to_public_routes(self):
         rules = self.files[".htaccess"].decode()

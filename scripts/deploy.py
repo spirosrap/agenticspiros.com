@@ -77,17 +77,24 @@ def collect(root=ROOT):
         for slug, study in projects.items():
             files[f"{route}{slug}/index.html"] = inline_styles(study, files)
     for filename in PUBLIC_PAGES:
-        files[filename] = add_language_hints(inline_script(files[filename], files, SCROLL_SCRIPT))
+        page = inline_script(files[filename], files, SCROLL_SCRIPT)
+        files[filename] = add_navigation_hints(page, project=filename in PROJECT_PAGES)
     validate(files)
     return files
 
 
-def add_language_hints(page):
-    """Keep project URLs out: preview clicks open a dialog, not a document."""
+def add_navigation_hints(page, *, project):
+    """Hint only document navigations, never project previews that open a dialog."""
     rules = {"prefetch": [{
         "where": {"selector_matches": ".language-menu a[hreflang]:not([aria-current])"},
         "eagerness": "moderate",
     }]}
+    if project:
+        # The parent is the same-language homepage, including links to sections.
+        rules["prefetch"].append({
+            "where": {"selector_matches": 'a[href="../"],a[href^="../#"]'},
+            "eagerness": "conservative",
+        })
     payload = json.dumps(rules, separators=(",", ":")).encode()
     return page.replace(b"</body>", b'<script type="speculationrules">' + payload + b"</script>\n</body>")
 

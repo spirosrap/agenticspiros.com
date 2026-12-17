@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.30`.
+Current release: `v20.7.31`.
+
+Version 20.7.31 lets supporting browsers start fetching the localized
+homepage when someone presses a link back from a case study. This
+conservative prefetch hint applies only to the homepage and its sections,
+not to project previews or external links. It does not change a first visit.
 
 Version 20.7.30 uses the existing smaller hero illustrations when the
 browser reports a positive downlink of up to 2 Mbps or Data Saver is on.
