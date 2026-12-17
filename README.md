@@ -3,7 +3,14 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.29`.
+Current release: `v20.7.30`.
+
+Version 20.7.30 uses the existing smaller hero illustrations when the
+browser reports a positive downlink of up to 2 Mbps or Data Saver is on.
+Faster or unknown connections retain the usual responsive image choices.
+When a larger hero image fails, the page tries the smaller same-theme
+image immediately. If the larger image stalls, the fallback starts after
+one second and replaces the original only if it finishes first.
 
 Version 20.7.29 selects a smaller illustration in both themes when the
 browser reports Data Saver or a connection speed above zero and up to

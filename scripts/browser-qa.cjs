@@ -135,6 +135,7 @@ async function checkStalledHero(context, origin, width, preferred, fallback) {
   const page = await context.newPage()
   try {
     await page.setViewportSize({ width, height: 844 })
+    await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { downlink: 10 } }))
     let stalled
     // Leave the preferred request pending until the page closes.
     await page.route('**/*-' + preferred + '.avif', route => { stalled = route.request().url() })
@@ -284,6 +285,33 @@ async function checkBackToTop(page, route) {
   }
 }
 
+async function checkFailedHero(context, origin) {
+  const page = await context.newPage()
+  try {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'connection', { value: { downlink: 10 } })
+      localStorage.setItem('portfolio-theme', 'day')
+    })
+    // An explicit error should recover without waiting for the stall timer.
+    await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
+    await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
+    const requests = []
+    page.on('request', request => {
+      if (/\/(thermaic|thessaloniki)-/.test(request.url())) requests.push(new URL(request.url()).pathname)
+    })
+    await page.route('**/*-1560.avif', route => route.abort('failed'))
+    await page.goto(origin + '/es/')
+    await page.waitForFunction(() => {
+      const hero = document.querySelector('.hero-scene img')
+      return hero.complete && hero.naturalWidth > 0 && hero.currentSrc.endsWith('-1120.avif')
+    }, null, { timeout: 5000 })
+    assert.deepEqual(requests, ['/assets/thessaloniki-v2011-1560.avif', '/assets/thessaloniki-v2011-1120.avif'])
+  } finally {
+    await page.close()
+  }
+}
+
 async function checkSite(playwrightModule) {
   const browser = await launchBrowser(playwrightModule)
   try {
@@ -392,6 +420,9 @@ async function checkSite(playwrightModule) {
       await page.close()
     }
     await checkHeroBudget(context, origin, '/ko/', 1440, { downlink: 1 }, 1120)
+    await checkHeroBudget(context, origin, '/el/', 1440, { downlink: 2 }, 1120)
+    await checkHeroBudget(context, origin, '/ja/', 600, { downlink: 1.5 }, 480)
+    await checkHeroBudget(context, origin, '/zh/', 1440, { downlink: 2.1 }, 1560)
     await checkHeroBudget(context, origin, '/de/', 1440, { saveData: true, downlink: 10 }, 1120)
     await checkHeroBudget(context, origin, '/it/', 600, { downlink: 0.5 }, 480)
     await checkHeroBudget(context, origin, '/fr/', 600, { saveData: true }, 480)
@@ -399,6 +430,7 @@ async function checkSite(playwrightModule) {
     await checkHeroBudget(context, origin, '/', 600, { downlink: 0 }, 768)
     await checkStalledHero(context, origin, 600, 768, 480)
     await checkStalledHero(context, origin, 1440, 1560, 1120)
+    await checkFailedHero(context, origin)
     assert.deepEqual(errors, [])
     console.log('Passed ' + checked + ' layouts across ' + Object.keys(files.pages).length + ' pages in Chromium ' + browser.version())
   } finally {
