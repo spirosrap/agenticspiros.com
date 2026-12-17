@@ -3,7 +3,13 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.28`.
+Current release: `v20.7.29`.
+
+Version 20.7.29 selects a smaller illustration in both themes when the
+browser reports Data Saver or a connection speed above zero and up to
+1 Mbps. Other visitors keep the usual image sizes. The clock starts after
+the page loads or after 500 ms if loading stalls. The desktop menu no
+longer shifts as its final link arrives.
 
 Version 20.7.28 adds seven entries for 16 December in all nine languages.
 Four appear in What's changed and three under Earlier work. The Folio

@@ -102,6 +102,35 @@ async function checkOffscreenCover(page, width) {
   await page.evaluate(() => window.scrollTo(0, 0))
 }
 
+async function checkHeroBudget(context, origin, route, width, connection, expected) {
+  const page = await context.newPage()
+  try {
+    await page.setViewportSize({ width, height: 844 })
+    await page.addInitScript(value => {
+      Object.defineProperty(navigator, 'connection', { value })
+      localStorage.setItem('portfolio-theme', 'dusk')
+    }, connection)
+    const requests = []
+    page.on('request', request => {
+      if (/\/(thermaic|thessaloniki)-/.test(request.url())) requests.push(request.url())
+    })
+    await page.goto(origin + route)
+    const images = []
+    for (const theme of ['thermaic', 'thessaloniki']) {
+      if (images.length) await page.locator('.theme-toggle').click()
+      const image = await page.locator('.hero-scene img').evaluate(async img => {
+        await img.decode()
+        return img.currentSrc
+      })
+      assert.ok(image.includes('/' + theme + '-') && image.endsWith('-' + expected + '.avif'), image)
+      images.push(image)
+      assert.deepEqual(requests, images, 'Unexpected hero request on ' + route)
+    }
+  } finally {
+    await page.close()
+  }
+}
+
 async function checkStalledHero(context, origin, width, preferred, fallback) {
   const page = await context.newPage()
   try {
@@ -362,6 +391,12 @@ async function checkSite(playwrightModule) {
       }
       await page.close()
     }
+    await checkHeroBudget(context, origin, '/ko/', 1440, { downlink: 1 }, 1120)
+    await checkHeroBudget(context, origin, '/de/', 1440, { saveData: true, downlink: 10 }, 1120)
+    await checkHeroBudget(context, origin, '/it/', 600, { downlink: 0.5 }, 480)
+    await checkHeroBudget(context, origin, '/fr/', 600, { saveData: true }, 480)
+    await checkHeroBudget(context, origin, '/', 1440, undefined, 1560)
+    await checkHeroBudget(context, origin, '/', 600, { downlink: 0 }, 768)
     await checkStalledHero(context, origin, 600, 768, 480)
     await checkStalledHero(context, origin, 1440, 1560, 1120)
     assert.deepEqual(errors, [])
