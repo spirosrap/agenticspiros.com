@@ -129,7 +129,7 @@ class DeploymentTests(unittest.TestCase):
                 preload = html.index("document.head.append(preload)")
                 self.assertLess(html.index('<meta name="viewport"'), preload)
                 self.assertLess(preload, html.index('rel="alternate"'))
-                self.assertLess(html.index("const preloadStarted"), preload)
+                self.assertLess(html.index("preloadStarted = performance.now()"), preload)
                 watch = html.index('const heroReady =')
                 self.assertLess(html.index('scene.cloneNode(true)'), watch)
                 self.assertLess(watch, html.index('id="hero-title"'))
@@ -143,6 +143,24 @@ class DeploymentTests(unittest.TestCase):
                     self.assertRegex(scene, r'<source type="image/avif" srcset=')
                 self.assertRegex(html, r'<button class="theme-toggle"[^>]+data-day="[^"]+" data-dusk="[^"]+"')
                 self.assertRegex(html, r'(?s)<noscript>\s*<picture.*?<img src="[^"]+\.webp".*?</noscript>')
+
+    def test_mobile_preload_precedes_templates_and_matches_both_themes(self):
+        files = collect()
+        for filename in ("index.html", *LOCALIZED_PAGES):
+            with self.subTest(filename=filename):
+                html = files[filename].decode()
+                head = html[:html.index("<template")]
+                self.assertIn('if (mobile)', head)
+                self.assertIn('document.head.append(preload)', head)
+                self.assertIn('</script>', head)
+                for theme in ("day", "dusk"):
+                    scene = re.search(rf'<template id="{theme}">(.*?)</template>', html, re.S)[1]
+                    media, srcset, sizes = re.search(
+                        r'<source type="image/avif" media="([^"]+)" srcset="([^"]+)" sizes="([^"]+)"', scene
+                    ).groups()
+                    self.assertIn(f'matchMedia("{media}")', head)
+                    self.assertIn(f'"{srcset}"', head)
+                    self.assertIn(f'"{sizes}"', head)
 
     def test_responsive_image_budgets(self):
         files = collect()

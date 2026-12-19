@@ -3,7 +3,13 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.34`.
+Current release: `v20.7.35`.
+
+Version 20.7.35 starts the mobile illustration preload immediately after
+the viewport declaration, before the two picture templates. The preload
+uses the saved theme and the existing data-saving limits. Tests check
+that its candidates match the pictures and the browser fetches just
+the chosen image. Desktop still reads its candidates from the picture.
 
 Version 20.7.34 starts the smaller hero image after 450 ms on connections
 reporting at least 5 Mbps and at most 150 ms round-trip time. Other

@@ -102,27 +102,33 @@ async function checkOffscreenCover(page, width) {
   await page.evaluate(() => window.scrollTo(0, 0))
 }
 
-async function checkHeroBudget(context, origin, route, width, connection, expected) {
+async function checkHeroBudget(context, origin, route, width, connection, expected, initial = 'dusk') {
   const page = await context.newPage()
   try {
     await page.setViewportSize({ width, height: 844 })
-    await page.addInitScript(value => {
+    await page.addInitScript(({ value, initial }) => {
       Object.defineProperty(navigator, 'connection', { value })
-      localStorage.setItem('portfolio-theme', 'dusk')
-    }, connection)
+      localStorage.setItem('portfolio-theme', initial)
+    }, { value: connection, initial })
     const requests = []
     page.on('request', request => {
       if (/\/(thermaic|thessaloniki)-/.test(request.url())) requests.push(request.url())
     })
     await page.goto(origin + route)
     const images = []
-    for (const theme of ['thermaic', 'thessaloniki']) {
+    const themes = ['thermaic', 'thessaloniki']
+    if (initial === 'day') themes.reverse()
+    for (const theme of themes) {
       if (images.length) await page.locator('.theme-toggle').click()
       const image = await page.locator('.hero-scene img').evaluate(async img => {
         await img.decode()
         return img.currentSrc
       })
       assert.ok(image.includes('/' + theme + '-') && image.endsWith('-' + expected + '.avif'), image)
+      if (!images.length) {
+        const initiator = await page.evaluate(url => performance.getEntriesByName(url)[0]?.initiatorType, image)
+        assert.equal(initiator, 'link', 'Expected the matching image to be preloaded on ' + route)
+      }
       images.push(image)
       assert.deepEqual(requests, images, 'Unexpected hero request on ' + route)
     }
@@ -498,6 +504,9 @@ async function checkSite(playwrightModule) {
     await checkHeroBudget(context, origin, '/de/', 1440, { saveData: true, downlink: 10 }, 1120)
     await checkHeroBudget(context, origin, '/it/', 600, { downlink: 0.5 }, 480)
     await checkHeroBudget(context, origin, '/fr/', 600, { saveData: true }, 480)
+    await checkHeroBudget(context, origin, '/zh/', 760, { downlink: 10 }, 768, 'day')
+    await checkHeroBudget(context, origin, '/de/', 600, { saveData: true }, 480, 'day')
+    await checkHeroBudget(context, origin, '/fr/', 761, undefined, 1120, 'day')
     await checkHeroBudget(context, origin, '/', 1440, undefined, 1560)
     await checkHeroBudget(context, origin, '/', 600, { downlink: 0 }, 768)
     // Run the real-time retries before the stall tests pause the shared context's clock.
