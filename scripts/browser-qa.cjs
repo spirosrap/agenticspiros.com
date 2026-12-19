@@ -337,6 +337,47 @@ async function checkFailedHero(context, origin) {
   }
 }
 
+async function checkInterruptedHero(context, origin, persistent) {
+  const page = await context.newPage()
+  try {
+    await page.setViewportSize({ width: 600, height: 844 })
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'connection', { value: { downlink: 10, rtt: 100 } })
+      Object.defineProperty(navigator, 'onLine', { configurable: true, value: false })
+      localStorage.setItem('portfolio-theme', 'dusk')
+    })
+    const requests = []
+    await page.route('**/*-mobile-*.avif', route => {
+      requests.push(new URL(route.request().url()).pathname)
+      return persistent || requests.length < 3 ? route.abort('failed') : route.fallback()
+    })
+    await page.goto(origin + '/ko/')
+    const primary = '/assets/thermaic-mobile-v2011-768.avif'
+    const small = '/assets/thermaic-mobile-v2011-480.avif'
+    assert.deepEqual(requests, [primary], 'Recovery should wait for the connection')
+    let attempts = 0
+    const retry = page.waitForRequest(request => request.url().endsWith(small) && ++attempts === 2,
+      { timeout: 3000 })
+    await page.evaluate(() => {
+      delete navigator.onLine
+      window.dispatchEvent(new Event('online'))
+    })
+    await retry
+    if (persistent) {
+      // Allow another retry interval to pass to catch unbounded requests.
+      await page.waitForTimeout(650)
+    } else {
+      await page.waitForFunction(small => {
+        const image = document.querySelector('.hero-scene img')
+        return image.complete && image.naturalWidth > 0 && image.currentSrc.endsWith(small)
+      }, small, { timeout: 3000 })
+    }
+    assert.deepEqual(requests, [primary, small, small])
+  } finally {
+    await page.close()
+  }
+}
+
 async function checkSite(playwrightModule) {
   const browser = await launchBrowser(playwrightModule)
   try {
@@ -459,7 +500,12 @@ async function checkSite(playwrightModule) {
     await checkHeroBudget(context, origin, '/fr/', 600, { saveData: true }, 480)
     await checkHeroBudget(context, origin, '/', 1440, undefined, 1560)
     await checkHeroBudget(context, origin, '/', 600, { downlink: 0 }, 768)
-    await checkStalledHero(context, origin, 600, 768, 480, { downlink: 10, rtt: 150 }, 600)
+    // Run the real-time retries before the stall tests pause the shared context's clock.
+    await checkInterruptedHero(context, origin, false)
+    await checkInterruptedHero(context, origin, true)
+    await checkStalledHero(context, origin, 600, 768, 480, { downlink: 10, rtt: 150 }, 450)
+    await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 5, rtt: 0 }, 450)
+    await checkStalledHero(context, origin, 600, 768, 480, { downlink: 3, rtt: 100 }, 600)
     await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 5, rtt: 200 }, 600)
     await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 10, rtt: 300 }, 1000)
     await checkStalledHero(context, origin, 600, 768, 480, undefined, 1000)

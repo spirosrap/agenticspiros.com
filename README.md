@@ -3,7 +3,15 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.33`.
+Current release: `v20.7.34`.
+
+Version 20.7.34 starts the smaller hero image after 450 ms on connections
+reporting at least 5 Mbps and at most 150 ms round-trip time. Other
+connections retain the previous deadlines. An explicit error still starts
+recovery immediately. If the smaller request also fails, it can retry once
+after 400 ms. Recovery waits for a visible tab and an online browser.
+Data Saver and small-image visits do not request an extra image.
+These safeguards only work after the homepage script has arrived.
 
 Version 20.7.33 adds a paid workflow review after the four Process steps
 on all nine homepages. Each offer links to the same page's contact
