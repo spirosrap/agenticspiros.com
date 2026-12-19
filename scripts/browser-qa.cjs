@@ -316,6 +316,54 @@ async function checkBackToTop(page, route) {
   }
 }
 
+async function checkEarlyHeroFailure(context, origin, html) {
+  const page = await context.newPage()
+  try {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'connection', { value: { downlink: 10 } })
+      localStorage.setItem('portfolio-theme', 'dusk')
+    })
+    // Block the parser after the preload. The smaller file must start before
+    // the body exists, and the eventual picture must reuse that same request.
+    const body = html.replace('</script>', '</script><script src="/hold.js"></script>')
+    await page.route(origin + '/zh/', route => route.fulfill({ contentType: 'text/html;charset=utf-8', body }))
+    let release
+    const blocked = new Promise(resolve => { release = resolve })
+    await page.route('**/hold.js', async route => {
+      await blocked
+      await route.fulfill({ contentType: 'text/javascript', body: '' })
+    })
+    const requests = []
+    page.on('request', request => {
+      if (request.url().endsWith('.avif')) requests.push(new URL(request.url()).pathname)
+    })
+    await page.route('**/*-1560.avif', route => route.abort('failed'))
+    const small = '/assets/thermaic-v2011-1120.avif'
+    await page.goto(origin + '/zh/', { waitUntil: 'commit' })
+    // The blocked document need not produce animation frames yet.
+    await page.waitForFunction(() => typeof recoveredArt === 'string', null, { polling: 25, timeout: 5000 })
+    assert.equal(await page.locator('.hero-scene').count(), 0)
+    release()
+    await page.waitForLoadState('load')
+    await page.waitForFunction(url => {
+      const img = document.querySelector('.hero-scene img')
+      return img?.complete && img.naturalWidth && img.currentSrc === url
+    }, origin + small, { timeout: 5000 })
+    assert.deepEqual(requests, ['/assets/thermaic-v2011-1560.avif', small])
+    assert.equal(await page.evaluate(() => {
+      const source = document.querySelector('.hero-scene picture source[type]:not([media])')
+      return source.srcset.split(',').length
+    }), 1)
+    assert.equal(await page.evaluate(() => {
+      const template = document.querySelector('#dusk').content
+      return template.querySelector('source[type]:not([media])').srcset.split(',').length
+    }), 3)
+  } finally {
+    await page.close()
+  }
+}
+
 async function checkFailedHero(context, origin) {
   const page = await context.newPage()
   try {
@@ -438,7 +486,7 @@ async function checkSite(playwrightModule) {
     const origin = 'https://portfolio.test'
     const assets = new Set(files.assets)
     const errors = []
-    await context.route('**/*', route => {
+    const serve = route => {
       const { origin: source, pathname } = new URL(route.request().url())
       if (source === origin && Object.hasOwn(files.pages, pathname)) {
         return route.fulfill({ contentType: 'text/html;charset=utf-8', body: files.pages[pathname].html })
@@ -448,7 +496,8 @@ async function checkSite(playwrightModule) {
       }
       errors.push('Blocked unexpected request to ' + source + pathname)
       return route.abort()
-    })
+    }
+    await context.route('**/*', serve)
     const widths = [1440, 1024, 900, 768, 390, 360, 320]
     let checked = 0
     for (const [route, { language, project }] of Object.entries(files.pages)) {
@@ -540,6 +589,16 @@ async function checkSite(playwrightModule) {
     await checkHeroBudget(context, origin, '/fr/', 600, { effectiveType: '2g' }, 480)
     await checkHeroBudget(context, origin, '/ja/', 600, { effectiveType: 'slow-2g' }, 480)
     await checkHeroBudget(context, origin, '/it/', 600, { downlink: 3, effectiveType: '4g' }, 768)
+    await checkHeroBudget(context, origin, '/fr/', 1440, { downlink: 4, rtt: 150 }, 1120, 'day')
+    await checkHeroBudget(context, origin, '/fr/', 1440, { downlink: 4.1, rtt: 150 }, 1560)
+    await checkHeroBudget(context, origin, '/es/', 1440, { downlink: 4, rtt: 100 }, 1560)
+    await checkHeroBudget(context, origin, '/de/', 1920, { downlink: 3, rtt: 200 }, 1920)
+    await checkHeroBudget(context, origin, '/es/', 600, { downlink: 3, rtt: 200 }, 768)
+    const retina = await browser.newContext({ deviceScaleFactor: 3, isMobile: true })
+    await retina.route('**/*', serve)
+    await checkHeroBudget(retina, origin, '/es/', 390, { downlink: 3, rtt: 200 }, 480)
+    await checkHeroBudget(retina, origin, '/zh/', 390, { downlink: 3, rtt: 100 }, 768, 'day')
+    await retina.close()
     await checkHeroBudget(context, origin, '/de/', 1440, { saveData: true, downlink: 10 }, 1120)
     await checkHeroBudget(context, origin, '/it/', 600, { downlink: 0.5 }, 480)
     await checkHeroBudget(context, origin, '/fr/', 600, { saveData: true }, 480)
@@ -552,6 +611,7 @@ async function checkSite(playwrightModule) {
     await checkHeroBudget(context, origin, '/', 1440, undefined, 1560)
     await checkHeroBudget(context, origin, '/', 600, { downlink: 0 }, 768)
     // Run the real-time retries before the stall tests pause the shared context's clock.
+    await checkEarlyHeroFailure(context, origin, files.pages['/zh/'].html)
     await checkInterruptedHero(context, origin, false)
     await checkInterruptedHero(context, origin, true)
     await checkStalledHero(context, origin, 600, 768, 480, { downlink: 10, rtt: 150 }, 450)

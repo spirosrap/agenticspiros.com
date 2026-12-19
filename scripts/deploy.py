@@ -77,6 +77,7 @@ def collect(root=ROOT):
             raise ValueError(f"Missing portfolio page: {filename}")
         source = inline_current_flag(files[filename].decode(), files)
         page, projects = render_projects(source, lang, homes, template, copy[lang])
+        page = trim_markup_indent(page)
         page = inline_script(inline_styles(page, files), files, HERO_SCRIPT)
         files[filename] = inline_script(page, files)
         for slug, study in projects.items():
@@ -109,6 +110,13 @@ def add_navigation_hints(page, intent, *, project):
     payload = json.dumps(rules, separators=(",", ":")).encode()
     hints = b'<script type="speculationrules">' + payload + b"</script>\n<script>" + intent + b"</script>\n"
     return page.replace(b"</body>", hints + b"</body>")
+
+
+def trim_markup_indent(page):
+    """Preserve newlines between inline elements and skip whitespace-sensitive markup."""
+    if b"`" in page or b"\\\n" in page or re.search(rb"<(?:pre|textarea)\b", page, re.I):
+        return page
+    return re.sub(rb"^[ \t]+(?=<)", b"", page, flags=re.M)
 
 
 def inline_current_flag(source, files):

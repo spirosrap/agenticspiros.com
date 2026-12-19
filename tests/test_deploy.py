@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
 from scripts.deploy import (PROJECT_PAGES, PUBLIC_PAGES, ROOT, allowed, collect, inline_script,
-                            inline_styles, publish, validate, verify_live)
+                            inline_styles, publish, trim_markup_indent, validate, verify_live)
 
 
 LOCALIZED_PAGES = {
@@ -76,6 +76,13 @@ class DeploymentTests(unittest.TestCase):
                 self.assertEqual(flags[0], src)
                 self.assertEqual(flags.count(src), 2)
                 self.assertEqual(sum("assets/flag-" in url for url in flags), 8)
+
+    def test_markup_indent_preserves_separators_and_literal_content(self):
+        links = b'  <a>one</a>\n    <a>two</a>\n  text'
+        self.assertEqual(trim_markup_indent(links), b'<a>one</a>\n<a>two</a>\n  text')
+        for block in (b'<pre class="example">\n  <b>hi</b></pre>', b'<TEXTAREA>\n  <a></TEXTAREA>',
+                      b'<script>const html = `\n  <p>`</script>'):
+            self.assertEqual(trim_markup_indent(block), block)
 
     def test_packaged_pages_embed_styles_without_web_fonts(self):
         files = collect()

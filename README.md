@@ -3,7 +3,16 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.37`.
+Current release: `v20.7.38`.
+
+Version 20.7.38 uses the smaller illustration on connections reporting
+up to 4 Mbps and at least 150 ms round-trip time, up to 480 CSS pixels
+on phones and 1440 on desktop. Wider screens keep their normal candidates;
+the existing Data Saver, slow network and 2 Mbps rules still apply.
+This trades some image detail for fewer bytes. If the preferred preload
+fails before the hero arrives, a visible, online page without a fragment
+can preload the smaller same-theme image while HTML is still in flight.
+The packaged homepages also omit tag indentation while keeping line breaks.
 
 Version 20.7.37 starts the desktop illustration preload in the same
 early script as mobile. The browser selects one image for the saved

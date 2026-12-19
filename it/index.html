@@ -7,11 +7,13 @@
     let theme = "dusk";
     try { if (localStorage.getItem("portfolio-theme") === "day") theme = "day"; } catch {}
     const connection = navigator.connection;
-    const lightArt = connection?.saveData || (connection?.downlink > 0 && connection.downlink <= 2) ||
-      ["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
     const mobile = matchMedia("(max-width: 760px)").matches;
+    const constrained = connection?.rtt >= 150 && innerWidth <= (mobile ? 480 : 1440);
+    const lightArt = connection?.saveData || (connection?.downlink > 0 && connection.downlink <= (constrained ? 4 : 2)) ||
+      ["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
     const preload = document.createElement("link");
     let preloadStarted;
+    let recoveredArt;
     function preloadArt(srcset, sizes) {
       preload.rel = "preload";
       preload.as = "image";
@@ -19,6 +21,14 @@
       preload.fetchPriority = "high";
       preload.imageSrcset = lightArt ? srcset.split(",")[0] : srcset;
       preload.imageSizes = sizes;
+      if (!lightArt) preload.onerror = () => {
+        if (document.querySelector(".hero-scene") || document.hidden || !navigator.onLine || location.hash) return;
+        if (matchMedia("(max-width: 760px)").matches !== mobile) return;
+        const fallback = preload.cloneNode();
+        fallback.imageSrcset = srcset.split(",")[0];
+        fallback.onload = () => { recoveredArt = fallback.imageSrcset; };
+        document.head.append(fallback);
+      };
       preloadStarted = performance.now();
       document.head.append(preload);
     }
@@ -35,7 +45,7 @@
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("enhancing"));
     document.documentElement.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.7.37" />
+  <meta name="build-version" content="20.7.38" />
   <meta name="description" content="Sviluppo integrazioni in Python, dashboard e strumenti di monitoraggio per chi controlla i dati a mano. Lavoro da Salonicco, in greco e in inglese." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -139,7 +149,12 @@
               for (const source of sources) source.srcset = source.srcset.split(",")[0];
             }
           }
-          document.currentScript.before(scene.cloneNode(true));
+          const picture = scene.cloneNode(true);
+          if (recoveredArt) {
+            const source = picture.querySelector(mobile ? "source[type][media]" : "source[type]:not([media])");
+            source.srcset = recoveredArt;
+          }
+          document.currentScript.before(picture);
         </script>
         <script src="../assets/hero-v20734.js" defer></script>
         <noscript>
@@ -630,7 +645,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Aggiornato il 19 dicembre 2026 · v20.7.37</span>
+      <span>Aggiornato il 19 dicembre 2026 · v20.7.38</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Telefono: +1 989 863 7973</a>
