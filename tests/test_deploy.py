@@ -26,15 +26,24 @@ class DeploymentTests(unittest.TestCase):
         config = (ROOT / policy).read_text(encoding="utf-8")
         # Exercise the same request-line pattern that Apache applies before
         # DirectoryIndex resolves the canonical path to index.html.
-        pattern, = re.findall(r'expr=%\{THE_REQUEST\} =~ m#([^#]+)#', config)
+        rule = re.search(
+            r'<If "%\{THE_REQUEST\} =~ m#([^#]+)#">\n(.*?)</If>', config, re.S
+        )
+        self.assertIsNotNone(rule)
+        pattern, headers = rule.groups()
+        self.assertEqual(config.count("Header set "), 2)
+        self.assertEqual(re.findall(r'Header set ([\w-]+) "([^"]+)"', headers), [
+            ("Cache-Control", "public, max-age=300, stale-while-revalidate=60"),
+            ("CDN-Cache-Control", "public, max-age=300, stale-while-revalidate=900"),
+        ])
         cacheable = re.compile(pattern)
         for _, route in PUBLIC_PAGES.values():
             for method in ("GET", "HEAD"):
                 self.assertRegex(f"{method} /{route} HTTP/2.0", cacheable)
-                for suffix in ("?deploy=abc", "?preview", "index.html", "extra/"):
+                for suffix in ("?deploy=abc", "?preview", "?utm_source=test", "index.html", "extra/"):
                     self.assertNotRegex(f"{method} /{route}{suffix} HTTP/1.1", cacheable)
             self.assertNotRegex(f"POST /{route} HTTP/1.1", cacheable)
-        for path in ("/demo/", "/private/", "/it", "/release.json", "/assets/", "/en/"):
+        for path in ("/demo/", "/demos/", "/private/", "/it", "/VERSION", "/release.json", "/assets/", "/en/"):
             self.assertNotRegex(f"GET {path} HTTP/1.1", cacheable)
 
     def test_allowlist(self):
