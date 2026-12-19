@@ -215,6 +215,22 @@ async function checkRateReport(page, route, width) {
   assert.ok(await page.locator('.rate-report caption').isVisible())
 }
 
+async function checkWorkflowReview(page, route, width) {
+  assert.equal(await page.locator('#process .steps > li').count(), 4)
+  const button = page.locator('#process .steps + .workflow-review a.button-primary')
+  assert.equal(await button.getAttribute('href'), '#contact')
+  if (width === 390) await button.click()
+  else await button.press('Enter')
+  const target = new URL(page.url())
+  assert.equal(target.pathname + target.hash, route + '#contact')
+  await page.locator('#contact:target #contact-title').waitFor({ state: 'visible' })
+  assert.ok(await page.locator('#contact-title').evaluate(title => {
+    const box = title.getBoundingClientRect()
+    return box.top >= document.querySelector('.site-header').getBoundingClientRect().bottom &&
+      box.bottom <= innerHeight
+  }), route + ' missed the contact heading at ' + width + 'px')
+}
+
 async function checkUpdates(page, route) {
   const updates = page.locator('#updates')
   const qa = page.locator('#browser-qa')
@@ -395,6 +411,7 @@ async function checkSite(playwrightModule) {
           } else {
             await checkHeaderOrder(page, route, width)
             await checkRateReport(page, route, width)
+            await checkWorkflowReview(page, route, width)
             const [id, slug] = width === 390 ? ['plex', 'plex-open'] : ['folio', 'folio']
             const preview = page.locator('#' + id + ' .preview')
             assert.equal(await preview.getAttribute('href'), slug + '/')

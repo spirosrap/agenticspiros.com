@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.32`.
+Current release: `v20.7.33`.
+
+Version 20.7.33 adds a paid workflow review after the four Process steps
+on all nine homepages. Each offer links to the same page's contact
+section. The room-rate report remains an example with synthetic data.
 
 Version 20.7.32 also uses the smaller illustration when the browser
 reports an effective connection of 3G or slower. The packaged homepage
