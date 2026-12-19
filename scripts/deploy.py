@@ -41,7 +41,7 @@ SITE = "https://agenticspiros.com/"
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="(?:\.\./)?(assets/site-v[0-9]+\.css)" />')
 SCRIPT = re.compile(r'<script src="(?:\.\./)?(?P<asset>assets/site-v[0-9]+\.js)" defer fetchpriority="high"></script>')
 HERO_SCRIPT = re.compile(
-    r'<script>(?P<setup>document\.currentScript\.before\([^<]+\);)</script>\s*'
+    r'<script>\s*(?P<setup>const scene = [^<]+document\.currentScript\.before\([^<]+\);)\s*</script>\s*'
     r'<script src="(?:\.\./)?(?P<asset>assets/hero-v[0-9]+\.js)" defer></script>'
 )
 SCROLL_SCRIPT = re.compile(r'<script src="(?:\.\./){0,2}(?P<asset>assets/scroll-v[0-9]+\.js)" defer></script>')

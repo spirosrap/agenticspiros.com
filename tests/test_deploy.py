@@ -146,23 +146,29 @@ class DeploymentTests(unittest.TestCase):
                 self.assertRegex(html, r'<button class="theme-toggle"[^>]+data-day="[^"]+" data-dusk="[^"]+"')
                 self.assertRegex(html, r'(?s)<noscript>\s*<picture.*?<img src="[^"]+\.webp".*?</noscript>')
 
-    def test_mobile_preload_precedes_templates_and_matches_both_themes(self):
+    def test_early_preloads_match_both_themes_at_both_breakpoints(self):
         files = collect()
         for filename in ("index.html", *LOCALIZED_PAGES):
             with self.subTest(filename=filename):
                 html = files[filename].decode()
-                head = html[:html.index("<template")]
+                head = html[:html.index("</head>")]
+                self.assertNotIn("<template", head)
+                self.assertEqual(head.count("<script>"), 1)
                 self.assertIn('if (mobile)', head)
                 self.assertIn('document.head.append(preload)', head)
-                self.assertIn('</script>', head)
-                for theme in ("day", "dusk"):
+                preloads = re.findall(
+                    r'preloadArt\(theme === "day"\s*\? "([^"]+)"\s*: "([^"]+)", "([^"]+)"\);', head
+                )
+                self.assertEqual(len(preloads), 2)
+                for index, theme in enumerate(("day", "dusk")):
                     scene = re.search(rf'<template id="{theme}">(.*?)</template>', html, re.S)[1]
-                    media, srcset, sizes = re.search(
-                        r'<source type="image/avif" media="([^"]+)" srcset="([^"]+)" sizes="([^"]+)"', scene
-                    ).groups()
-                    self.assertIn(f'matchMedia("{media}")', head)
-                    self.assertIn(f'"{srcset}"', head)
-                    self.assertIn(f'"{sizes}"', head)
+                    sources = re.findall(
+                        r'<source type="image/avif"(?: media="([^"]+)")? srcset="([^"]+)" sizes="([^"]+)"', scene
+                    )
+                    self.assertEqual(len(sources), 2)
+                    self.assertIn(f'matchMedia("{sources[0][0]}")', head)
+                    for preload, (_, srcset, sizes) in zip(preloads, sources):
+                        self.assertEqual((preload[index], preload[2]), (srcset, sizes))
 
     def test_responsive_image_budgets(self):
         files = collect()

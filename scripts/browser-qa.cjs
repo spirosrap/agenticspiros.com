@@ -546,6 +546,9 @@ async function checkSite(playwrightModule) {
     await checkHeroBudget(context, origin, '/zh/', 760, { downlink: 10 }, 768, 'day')
     await checkHeroBudget(context, origin, '/de/', 600, { saveData: true }, 480, 'day')
     await checkHeroBudget(context, origin, '/fr/', 761, undefined, 1120, 'day')
+    await checkHeroBudget(context, origin, '/ja/', 1440, { downlink: 10 }, 1560, 'day')
+    await checkHeroBudget(context, origin, '/es/', 1920, { downlink: 10 }, 1920, 'day')
+    await checkHeroBudget(context, origin, '/el/', 1920, { saveData: true }, 1120, 'day')
     await checkHeroBudget(context, origin, '/', 1440, undefined, 1560)
     await checkHeroBudget(context, origin, '/', 600, { downlink: 0 }, 768)
     // Run the real-time retries before the stall tests pause the shared context's clock.

@@ -3,7 +3,15 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.36`.
+Current release: `v20.7.37`.
+
+Version 20.7.37 starts the desktop illustration preload in the same
+early script as mobile. The browser selects one image for the saved
+theme, viewport and data-saving settings before parsing the picture
+templates. Those templates now sit with the hero, where picture
+insertion and recovery still run together. The recovery timer still
+counts from the preload. When changing the artwork, keep both sets
+of preload candidates and sizes in sync with the templates.
 
 Version 20.7.36 packages picture insertion and recovery in one inline
 script before the heading. The preload and fallback deadlines are

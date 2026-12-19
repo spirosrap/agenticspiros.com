@@ -26,42 +26,16 @@
       preloadArt(theme === "day"
         ? "../assets/thessaloniki-mobile-v2011-480.avif 480w, ../assets/thessaloniki-mobile-v2011-768.avif 768w"
         : "../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w", "100vw");
+    } else {
+      preloadArt(theme === "day"
+        ? "../assets/thessaloniki-v2011-1120.avif 1120w, ../assets/thessaloniki-v2011-1560.avif 1560w, ../assets/thessaloniki-v2011-1920.avif 1920w"
+        : "../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w", "(min-width: 1900px) 1760px, 94vw");
     }
-  </script>
-  <template id="dusk">
-    <picture aria-hidden="true">
-      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
-      <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
-      <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
-      <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
-    </picture>
-  </template>
-  <template id="day">
-    <picture aria-hidden="true">
-      <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-mobile-v2011-480.avif 480w, ../assets/thessaloniki-mobile-v2011-768.avif 768w" sizes="100vw" />
-      <source media="(max-width: 760px)" srcset="../assets/thessaloniki-v18-mobile.webp" />
-      <source type="image/avif" srcset="../assets/thessaloniki-v2011-1120.avif 1120w, ../assets/thessaloniki-v2011-1560.avif 1560w, ../assets/thessaloniki-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
-      <img src="../assets/thessaloniki-v18-2061.webp" width="2061" height="763" alt="" fetchpriority="high" />
-    </picture>
-  </template>
-  <script>
     document.documentElement.classList.add("enhancing");
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("enhancing"));
     document.documentElement.dataset.theme = theme;
-    const scene = document.getElementById(theme).content;
-    if (!mobile) {
-      const art = scene.querySelector("source[type]:not([media])");
-      preloadArt(art.srcset, art.sizes);
-    }
-    // Keep both pictures in sync with the preload, including after a theme switch.
-    if (lightArt) {
-      for (const id of ["dusk", "day"]) {
-        const sources = document.getElementById(id).content.querySelectorAll('source[type="image/avif"]');
-        for (const source of sources) source.srcset = source.srcset.split(",")[0];
-      }
-    }
   </script>
-  <meta name="build-version" content="20.7.36" />
+  <meta name="build-version" content="20.7.37" />
   <meta name="description" content="Ich entwickle Python-Schnittstellen, Dashboards und Überwachungstools für Teams, die Daten von Hand abgleichen. Ich arbeite in Thessaloniki auf Griechisch und Englisch." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -140,7 +114,33 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-scene">
-        <script>document.currentScript.before(scene.cloneNode(true));</script>
+        <template id="dusk">
+          <picture aria-hidden="true">
+            <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
+            <source media="(max-width: 760px)" srcset="../assets/thermaic-v19-mobile.webp" />
+            <source type="image/avif" srcset="../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
+            <img src="../assets/thermaic-v19-1560.webp" width="1560" height="589" alt="" fetchpriority="high" />
+          </picture>
+        </template>
+        <template id="day">
+          <picture aria-hidden="true">
+            <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thessaloniki-mobile-v2011-480.avif 480w, ../assets/thessaloniki-mobile-v2011-768.avif 768w" sizes="100vw" />
+            <source media="(max-width: 760px)" srcset="../assets/thessaloniki-v18-mobile.webp" />
+            <source type="image/avif" srcset="../assets/thessaloniki-v2011-1120.avif 1120w, ../assets/thessaloniki-v2011-1560.avif 1560w, ../assets/thessaloniki-v2011-1920.avif 1920w" sizes="(min-width: 1900px) 1760px, 94vw" />
+            <img src="../assets/thessaloniki-v18-2061.webp" width="2061" height="763" alt="" fetchpriority="high" />
+          </picture>
+        </template>
+        <script>
+          const scene = document.getElementById(theme).content;
+          // Keep both pictures in sync with the preload, including after a theme switch.
+          if (lightArt) {
+            for (const id of ["dusk", "day"]) {
+              const sources = document.getElementById(id).content.querySelectorAll('source[type="image/avif"]');
+              for (const source of sources) source.srcset = source.srcset.split(",")[0];
+            }
+          }
+          document.currentScript.before(scene.cloneNode(true));
+        </script>
         <script src="../assets/hero-v20734.js" defer></script>
         <noscript>
           <picture aria-hidden="true">
@@ -630,7 +630,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Aktualisiert am 19. Dezember 2026 · v20.7.36</span>
+      <span>Aktualisiert am 19. Dezember 2026 · v20.7.37</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Telefon +1 989 863 7973</a>
