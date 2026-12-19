@@ -384,6 +384,44 @@ async function checkInterruptedHero(context, origin, persistent) {
   }
 }
 
+async function checkLanguageIntent(context, origin) {
+  const page = await context.newPage()
+  try {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'connection', { value: { effectiveType: '4g', downlink: 10 } })
+    })
+    await page.goto(origin)
+    const menu = page.locator('.language-menu')
+    const marked = menu.locator('a[data-prefetch]')
+    await menu.locator('summary').focus()
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Tab')
+    await page.waitForTimeout(320)
+    assert.equal(await marked.count(), 0, 'Current language should not be prefetched')
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+    await marked.waitFor({ timeout: 2500 })
+    assert.equal(await marked.count(), 1)
+    assert.equal(await marked.getAttribute('hreflang'), 'it')
+    await page.keyboard.press('Escape')
+    assert.equal(await marked.count(), 0, 'Leaving the menu should clear the hint')
+    await page.evaluate(() => { navigator.connection.saveData = true })
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+    await page.waitForTimeout(320)
+    assert.equal(await page.evaluate(() => document.activeElement.hreflang), 'el')
+    assert.equal(await marked.count(), 0, 'Data Saver should suppress keyboard prefetch')
+    await page.evaluate(() => Object.assign(navigator.connection, { saveData: false, downlink: 2 }))
+    await page.keyboard.press('Tab')
+    await page.waitForTimeout(320)
+    assert.equal(await page.evaluate(() => document.activeElement.hreflang), 'it')
+    assert.equal(await marked.count(), 0, 'Slow links should suppress keyboard prefetch')
+  } finally {
+    await page.close()
+  }
+}
+
 async function checkSite(playwrightModule) {
   const browser = await launchBrowser(playwrightModule)
   try {
@@ -492,6 +530,7 @@ async function checkSite(playwrightModule) {
       }
       await page.close()
     }
+    await checkLanguageIntent(context, origin)
     await checkHeroBudget(context, origin, '/ko/', 1440, { downlink: 1 }, 1120)
     await checkHeroBudget(context, origin, '/el/', 1440, { downlink: 2 }, 1120)
     await checkHeroBudget(context, origin, '/ja/', 600, { downlink: 1.5 }, 480)

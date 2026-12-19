@@ -127,9 +127,15 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(len(blocks), 1)
                 rules = json.loads(blocks[0])
                 self.assertEqual(list(rules), ["prefetch"])
-                rule, *returns = rules["prefetch"]
+                rule, keyboard, *returns = rules["prefetch"]
                 self.assertEqual(rule["eagerness"], "moderate")
                 self.assertEqual(rule["where"], {"selector_matches": ".language-menu a[hreflang]:not([aria-current])"})
+                self.assertEqual(keyboard, {
+                    "eagerness": "immediate",
+                    "where": {"selector_matches":
+                              ".language-menu[open] a[hreflang][data-prefetch]:not([aria-current]):focus-visible"},
+                })
+                self.assertEqual(html.count("link.dataset.prefetch ="), 1)
                 url = SITE + route
                 page = self.pages[url]
                 targets = [urljoin(url, a["href"]) for a in page.anchors if "hreflang" in a and "aria-current" not in a]

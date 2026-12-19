@@ -39,9 +39,12 @@ REQUIRED_PUBLIC_FILES = {"VERSION", "robots.txt", "sitemap.xml", ".htaccess", *P
 ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".woff2", ".css", ".js"}
 SITE = "https://agenticspiros.com/"
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="(?:\.\./)?(assets/site-v[0-9]+\.css)" />')
-SCRIPT = re.compile(r'<script src="(?:\.\./)?(assets/site-v[0-9]+\.js)" defer fetchpriority="high"></script>')
-HERO_SCRIPT = re.compile(r'<script src="(?:\.\./)?(assets/hero-v[0-9]+\.js)" defer></script>')
-SCROLL_SCRIPT = re.compile(r'<script src="(?:\.\./){0,2}(assets/scroll-v[0-9]+\.js)" defer></script>')
+SCRIPT = re.compile(r'<script src="(?:\.\./)?(?P<asset>assets/site-v[0-9]+\.js)" defer fetchpriority="high"></script>')
+HERO_SCRIPT = re.compile(
+    r'<script>(?P<setup>document\.currentScript\.before\([^<]+\);)</script>\s*'
+    r'<script src="(?:\.\./)?(?P<asset>assets/hero-v[0-9]+\.js)" defer></script>'
+)
+SCROLL_SCRIPT = re.compile(r'<script src="(?:\.\./){0,2}(?P<asset>assets/scroll-v[0-9]+\.js)" defer></script>')
 CURRENT_FLAG = re.compile(r'<summary [^>]+><img class="language-flag" src="((?:\.\./)?(assets/flag-[a-z]+-v[0-9]+\.png))"')
 
 
@@ -74,22 +77,28 @@ def collect(root=ROOT):
             raise ValueError(f"Missing portfolio page: {filename}")
         source = inline_current_flag(files[filename].decode(), files)
         page, projects = render_projects(source, lang, homes, template, copy[lang])
-        page = inline_script(inline_styles(page, files), files, HERO_SCRIPT, in_place=True)
+        page = inline_script(inline_styles(page, files), files, HERO_SCRIPT)
         files[filename] = inline_script(page, files)
         for slug, study in projects.items():
             files[f"{route}{slug}/index.html"] = inline_styles(study, files)
+    intent = (root / "scripts/language-intent.js").read_bytes()
+    if b"</script" in intent.lower():
+        raise ValueError("Unexpected closing script tag in language hints")
     for filename in PUBLIC_PAGES:
         page = inline_script(files[filename], files, SCROLL_SCRIPT)
-        files[filename] = add_navigation_hints(page, project=filename in PROJECT_PAGES)
+        files[filename] = add_navigation_hints(page, intent, project=filename in PROJECT_PAGES)
     validate(files)
     return files
 
 
-def add_navigation_hints(page, *, project):
+def add_navigation_hints(page, intent, *, project):
     """Hint only document navigations, never project previews that open a dialog."""
     rules = {"prefetch": [{
         "where": {"selector_matches": ".language-menu a[hreflang]:not([aria-current])"},
         "eagerness": "moderate",
+    }, {
+        "where": {"selector_matches": ".language-menu[open] a[hreflang][data-prefetch]:not([aria-current]):focus-visible"},
+        "eagerness": "immediate",
     }]}
     if project:
         # The parent is the same-language homepage, including links to sections.
@@ -98,7 +107,8 @@ def add_navigation_hints(page, *, project):
             "eagerness": "conservative",
         })
     payload = json.dumps(rules, separators=(",", ":")).encode()
-    return page.replace(b"</body>", b'<script type="speculationrules">' + payload + b"</script>\n</body>")
+    hints = b'<script type="speculationrules">' + payload + b"</script>\n<script>" + intent + b"</script>\n"
+    return page.replace(b"</body>", hints + b"</body>")
 
 
 def inline_current_flag(source, files):
@@ -129,14 +139,14 @@ def inline_styles(page, files):
     return (html[:link.start()] + "<style>" + css + "</style>" + html[link.end():]).encode()
 
 
-def inline_script(page, files, pattern=SCRIPT, *, in_place=False):
+def inline_script(page, files, pattern=SCRIPT):
     """Inline classic scripts after the markup they need; inline defer is ignored."""
     html = page.decode()
     scripts = list(pattern.finditer(html))
-    if len(scripts) != 1 or scripts[0][1] not in files:
+    if len(scripts) != 1 or scripts[0]["asset"] not in files:
         raise ValueError("Expected one tracked portfolio script")
     script = scripts[0]
-    js = files[script[1]].decode()
+    js = files[script["asset"]].decode()
     if "</script" in js.lower():
         raise ValueError("Unexpected closing script tag in portfolio script")
     # Preserve line breaks for automatic semicolons. Leave scripts with
@@ -144,8 +154,9 @@ def inline_script(page, files, pattern=SCRIPT, *, in_place=False):
     if not any(marker in js for marker in ("`", "\\\n", "/*")):
         js = re.sub(r"^[ \t]*//[ \t].*\n", "", js, flags=re.M)
         js = re.sub(r"^[ \t]+", "", js, flags=re.M)
-    if in_place:
-        return (html[:script.start()] + "<script>" + js + "</script>" + html[script.end():]).encode()
+    if setup := script.groupdict().get("setup"):
+        # Insert the picture and start watching it in one parser pause.
+        return (html[:script.start()] + "<script>" + setup + "\n" + js + "</script>" + html[script.end():]).encode()
     before, closing, after = html[script.end():].rpartition("</body>")
     if not closing:
         raise ValueError("Expected closing body tag after portfolio script")

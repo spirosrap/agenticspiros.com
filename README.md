@@ -3,7 +3,15 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.35`.
+Current release: `v20.7.36`.
+
+Version 20.7.36 packages picture insertion and recovery in one inline
+script before the heading. The preload and fallback deadlines are
+unchanged. In supporting browsers, pausing on another language with
+the keyboard for 250 ms also hints that one destination. The new
+hint skips hidden tabs, offline visits,
+Data Saver and reported slow connections. It does not affect the
+initial connection to the site.
 
 Version 20.7.35 starts the mobile illustration preload immediately after
 the viewport declaration, before the two picture templates. The preload
