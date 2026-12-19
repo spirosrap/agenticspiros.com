@@ -40,6 +40,7 @@ ASSET_SUFFIXES = {".avif", ".webp", ".png", ".jpg", ".jpeg", ".ico", ".svg", ".w
 SITE = "https://agenticspiros.com/"
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="(?:\.\./)?(assets/site-v[0-9]+\.css)" />')
 SCRIPT = re.compile(r'<script src="(?:\.\./)?(assets/site-v[0-9]+\.js)" defer fetchpriority="high"></script>')
+HERO_SCRIPT = re.compile(r'<script src="(?:\.\./)?(assets/hero-v[0-9]+\.js)" defer></script>')
 SCROLL_SCRIPT = re.compile(r'<script src="(?:\.\./){0,2}(assets/scroll-v[0-9]+\.js)" defer></script>')
 CURRENT_FLAG = re.compile(r'<summary [^>]+><img class="language-flag" src="((?:\.\./)?(assets/flag-[a-z]+-v[0-9]+\.png))"')
 
@@ -73,7 +74,8 @@ def collect(root=ROOT):
             raise ValueError(f"Missing portfolio page: {filename}")
         source = inline_current_flag(files[filename].decode(), files)
         page, projects = render_projects(source, lang, homes, template, copy[lang])
-        files[filename] = inline_script(inline_styles(page, files), files)
+        page = inline_script(inline_styles(page, files), files, HERO_SCRIPT, in_place=True)
+        files[filename] = inline_script(page, files)
         for slug, study in projects.items():
             files[f"{route}{slug}/index.html"] = inline_styles(study, files)
     for filename in PUBLIC_PAGES:
@@ -127,8 +129,8 @@ def inline_styles(page, files):
     return (html[:link.start()] + "<style>" + css + "</style>" + html[link.end():]).encode()
 
 
-def inline_script(page, files, pattern=SCRIPT):
-    """An inline classic script ignores defer, so run it after the portfolio markup."""
+def inline_script(page, files, pattern=SCRIPT, *, in_place=False):
+    """Inline classic scripts after the markup they need; inline defer is ignored."""
     html = page.decode()
     scripts = list(pattern.finditer(html))
     if len(scripts) != 1 or scripts[0][1] not in files:
@@ -142,6 +144,8 @@ def inline_script(page, files, pattern=SCRIPT):
     if not any(marker in js for marker in ("`", "\\\n", "/*")):
         js = re.sub(r"^[ \t]*//[ \t].*\n", "", js, flags=re.M)
         js = re.sub(r"^[ \t]+", "", js, flags=re.M)
+    if in_place:
+        return (html[:script.start()] + "<script>" + js + "</script>" + html[script.end():]).encode()
     before, closing, after = html[script.end():].rpartition("</body>")
     if not closing:
         raise ValueError("Expected closing body tag after portfolio script")

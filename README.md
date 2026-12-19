@@ -3,7 +3,15 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.31`.
+Current release: `v20.7.32`.
+
+Version 20.7.32 also uses the smaller illustration when the browser
+reports an effective connection of 3G or slower. The packaged homepage
+starts watching the picture as soon as it is inserted. The recovery
+deadline is measured from preload: 600 ms for connections reporting
+over 2 Mbps and a round trip of at most 200 ms, otherwise one second.
+Small-image and Data Saver visits still make no extra request. This
+cannot recover a connection that stalls before the HTML arrives.
 
 Version 20.7.31 lets supporting browsers start fetching the localized
 homepage when someone presses a link back from a case study. This

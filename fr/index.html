@@ -28,7 +28,8 @@
 
     // Limit both themes before preloading so the picture uses the same candidate.
     const connection = navigator.connection;
-    const lightArt = connection?.saveData || (connection?.downlink > 0 && connection.downlink <= 2);
+    const lightArt = connection?.saveData || (connection?.downlink > 0 && connection.downlink <= 2) ||
+      ["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
     if (lightArt) {
       for (const id of ["dusk", "day"]) {
         const sources = document.getElementById(id).content.querySelectorAll('source[type="image/avif"]');
@@ -47,9 +48,10 @@
     preload.fetchPriority = "high";
     preload.imageSrcset = art.srcset;
     preload.imageSizes = art.sizes;
+    const preloadStarted = performance.now();
     document.head.append(preload);
   </script>
-  <meta name="build-version" content="20.7.31" />
+  <meta name="build-version" content="20.7.32" />
   <meta name="description" content="Je crée des intégrations Python, des tableaux de bord et des outils de suivi pour les équipes qui comparent des données à la main. Je travaille à Thessalonique en grec et en anglais." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -86,7 +88,7 @@
   <title>Spiros Raptis | Automatisation Python, API et outils internes</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../assets/site-v20729.css" />
-  <script src="../assets/site-v20730.js" defer fetchpriority="high"></script>
+  <script src="../assets/site-v20732.js" defer fetchpriority="high"></script>
   <script src="../assets/scroll-v20716.js" defer></script>
 </head>
 <body>
@@ -129,6 +131,7 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-scene">
         <script>document.currentScript.before(scene.cloneNode(true));</script>
+        <script src="../assets/hero-v20732.js" defer></script>
         <noscript>
           <picture aria-hidden="true">
             <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
@@ -606,7 +609,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Mis à jour le 17 décembre 2026 · v20.7.31</span>
+      <span>Mis à jour le 19 décembre 2026 · v20.7.32</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Téléphone +1 989 863 7973</a>

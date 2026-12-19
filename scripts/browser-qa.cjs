@@ -131,11 +131,13 @@ async function checkHeroBudget(context, origin, route, width, connection, expect
   }
 }
 
-async function checkStalledHero(context, origin, width, preferred, fallback) {
+async function checkStalledHero(context, origin, width, preferred, fallback, connection, deadline) {
   const page = await context.newPage()
   try {
     await page.setViewportSize({ width, height: 844 })
-    await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { downlink: 10 } }))
+    await page.addInitScript(value => Object.defineProperty(navigator, 'connection', { value }), connection)
+    await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
+    await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
     let stalled
     // Leave the preferred request pending until the page closes.
     await page.route('**/*-' + preferred + '.avif', route => { stalled = route.request().url() })
@@ -148,10 +150,17 @@ async function checkStalledHero(context, origin, width, preferred, fallback) {
         Object.defineProperty(image, 'naturalWidth', { get: () => image.complete ? read.call(image) : 600 })
       })
     }
+    const expected = stalled.replace('-' + preferred + '.avif', '-' + fallback + '.avif')
+    await page.clock.fastForward(deadline - 1)
+    assert.equal(await page.evaluate(() => performance.getEntriesByType('resource')
+      .filter(r => r.name.endsWith('.avif')).length), 0)
+    const backup = page.waitForRequest(expected, { timeout: 3000 })
+    await page.clock.fastForward(1)
+    await backup
     await page.waitForFunction(expected => {
       const image = document.querySelector('.hero-scene img')
       return image.currentSrc === expected && image.complete && image.naturalWidth > 0
-    }, stalled.replace('-' + preferred + '.avif', '-' + fallback + '.avif'), { timeout: 8000 })
+    }, expected, { timeout: 8000 })
   } finally {
     await page.close()
   }
@@ -423,13 +432,20 @@ async function checkSite(playwrightModule) {
     await checkHeroBudget(context, origin, '/el/', 1440, { downlink: 2 }, 1120)
     await checkHeroBudget(context, origin, '/ja/', 600, { downlink: 1.5 }, 480)
     await checkHeroBudget(context, origin, '/zh/', 1440, { downlink: 2.1 }, 1560)
+    await checkHeroBudget(context, origin, '/', 1440, { downlink: 3, effectiveType: '3g' }, 1120)
+    await checkHeroBudget(context, origin, '/es/', 600, { downlink: 3, effectiveType: '3g' }, 480)
+    await checkHeroBudget(context, origin, '/fr/', 600, { effectiveType: '2g' }, 480)
+    await checkHeroBudget(context, origin, '/ja/', 600, { effectiveType: 'slow-2g' }, 480)
+    await checkHeroBudget(context, origin, '/it/', 600, { downlink: 3, effectiveType: '4g' }, 768)
     await checkHeroBudget(context, origin, '/de/', 1440, { saveData: true, downlink: 10 }, 1120)
     await checkHeroBudget(context, origin, '/it/', 600, { downlink: 0.5 }, 480)
     await checkHeroBudget(context, origin, '/fr/', 600, { saveData: true }, 480)
     await checkHeroBudget(context, origin, '/', 1440, undefined, 1560)
     await checkHeroBudget(context, origin, '/', 600, { downlink: 0 }, 768)
-    await checkStalledHero(context, origin, 600, 768, 480)
-    await checkStalledHero(context, origin, 1440, 1560, 1120)
+    await checkStalledHero(context, origin, 600, 768, 480, { downlink: 10, rtt: 150 }, 600)
+    await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 5, rtt: 200 }, 600)
+    await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 10, rtt: 300 }, 1000)
+    await checkStalledHero(context, origin, 600, 768, 480, undefined, 1000)
     await checkFailedHero(context, origin)
     assert.deepEqual(errors, [])
     console.log('Passed ' + checked + ' layouts across ' + Object.keys(files.pages).length + ' pages in Chromium ' + browser.version())
