@@ -26,25 +26,28 @@ class DeploymentTests(unittest.TestCase):
         config = (ROOT / policy).read_text(encoding="utf-8")
         # Exercise the same request-line pattern that Apache applies before
         # DirectoryIndex resolves the canonical path to index.html.
-        rule = re.search(
+        rules = re.findall(
             r'<If "%\{THE_REQUEST\} =~ m#([^#]+)#">\n(.*?)</If>', config, re.S
         )
-        self.assertIsNotNone(rule)
-        pattern, headers = rule.groups()
-        self.assertEqual(config.count("Header set "), 2)
-        self.assertEqual(re.findall(r'Header set ([\w-]+) "([^"]+)"', headers), [
-            ("Cache-Control", "public, max-age=360"),
-            ("CDN-Cache-Control", "public, max-age=300, stale-while-revalidate=900"),
-        ])
-        cacheable = re.compile(pattern)
-        for _, route in PUBLIC_PAGES.values():
+        self.assertEqual(len(rules), 2)
+        self.assertEqual(config.count("Header set "), 4)
+
+        def overrides(request):
+            return [header for pattern, headers in rules if re.search(pattern, request)
+                    for header in re.findall(r'Header set ([\w-]+) "([^"]+)"', headers)]
+
+        for filename, (_, route) in PUBLIC_PAGES.items():
+            ttl = 360 if filename in PROJECT_PAGES else 1200
             for method in ("GET", "HEAD"):
-                self.assertRegex(f"{method} /{route} HTTP/2.0", cacheable)
+                self.assertEqual(overrides(f"{method} /{route} HTTP/2.0"), [
+                    ("Cache-Control", f"public, max-age={ttl}"),
+                    ("CDN-Cache-Control", "public, max-age=300, stale-while-revalidate=900"),
+                ])
                 for suffix in ("?deploy=abc", "?preview", "?utm_source=test", "index.html", "extra/"):
-                    self.assertNotRegex(f"{method} /{route}{suffix} HTTP/1.1", cacheable)
-            self.assertNotRegex(f"POST /{route} HTTP/1.1", cacheable)
+                    self.assertEqual(overrides(f"{method} /{route}{suffix} HTTP/1.1"), [])
+            self.assertEqual(overrides(f"POST /{route} HTTP/1.1"), [])
         for path in ("/demo/", "/demos/", "/private/", "/it", "/VERSION", "/release.json", "/assets/", "/en/"):
-            self.assertNotRegex(f"GET {path} HTTP/1.1", cacheable)
+            self.assertEqual(overrides(f"GET {path} HTTP/1.1"), [])
 
     def test_allowlist(self):
         for path in ("index.html", *LOCALIZED_PAGES, "VERSION", "robots.txt", "sitemap.xml",
@@ -162,29 +165,32 @@ class DeploymentTests(unittest.TestCase):
                 self.assertRegex(html, r'<button class="theme-toggle"[^>]+data-day="[^"]+" data-dusk="[^"]+"')
                 self.assertRegex(html, r'(?s)<noscript>\s*<picture.*?<img src="[^"]+\.webp".*?</noscript>')
 
-    def test_early_preloads_match_both_themes_at_both_breakpoints(self):
+    def test_early_preloads_are_consistent_across_languages(self):
         files = collect()
+        english = files["index.html"].decode().split("</script>", 1)[0].split("<script>", 1)[1]
         for filename in ("index.html", *LOCALIZED_PAGES):
             with self.subTest(filename=filename):
                 html = files[filename].decode()
                 head = html[:html.index("</head>")]
                 self.assertNotIn("<template", head)
                 self.assertEqual(head.count("<script>"), 1)
-                self.assertIn('if (mobile)', head)
                 self.assertIn('document.head.append(preload)', head)
-                preloads = re.findall(
-                    r'preloadArt\(theme === "day"\s*\? "([^"]+)"\s*: "([^"]+)", "([^"]+)"\);', head
-                )
-                self.assertEqual(len(preloads), 2)
-                for index, theme in enumerate(("day", "dusk")):
+                # Browser QA compares the computed srcset and sizes with the actual picture.
+                base = "assets/" if filename == "index.html" else "../assets/"
+                script = head.split("<script>", 1)[1].split("</script>", 1)[0]
+                self.assertEqual(script, english.replace('"assets/"', f'"{base}"'))
+                for theme, name in (("day", "thessaloniki"), ("dusk", "thermaic")):
                     scene = re.search(rf'<template id="{theme}">(.*?)</template>', html, re.S)[1]
                     sources = re.findall(
                         r'<source type="image/avif"(?: media="([^"]+)")? srcset="([^"]+)" sizes="([^"]+)"', scene
                     )
                     self.assertEqual(len(sources), 2)
                     self.assertIn(f'matchMedia("{sources[0][0]}")', head)
-                    for preload, (_, srcset, sizes) in zip(preloads, sources):
-                        self.assertEqual((preload[index], preload[2]), (srcset, sizes))
+                    for media, srcset, sizes in sources:
+                        prefix = base + name + ("-mobile-" if media else "-") + "v2011-"
+                        widths = [480, 768] if media else [1120, 1560, 1920]
+                        self.assertEqual(srcset, ", ".join(f"{prefix}{w}.avif {w}w" for w in widths))
+                        self.assertIn(f'"{sizes}"', script)
 
     def test_responsive_image_budgets(self):
         files = collect()

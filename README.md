@@ -3,7 +3,15 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.40`.
+Current release: `v20.7.41`.
+
+Version 20.7.41 builds the illustration preload from the shared artwork
+names and widths instead of repeating ten URLs in the head. The shorter
+script can run sooner when the HTML arrives in small chunks. It uses
+media queries for the screen thresholds without reading layout width.
+Keep the paths, widths and sizes in sync with both picture templates.
+The accompanying Apache change extends browser caching to 20 minutes
+for the nine homepages only. It must be applied separately on the VPS.
 
 Version 20.7.40 starts with the lighter hero when the document's first byte
 takes at least one second from fetch start. This applies through 480 CSS
@@ -536,22 +544,19 @@ when bumping releases; deployment does not silently create version commits.
 [`ops/portfolio-cache.conf`](ops/portfolio-cache.conf) is an Apache snippet,
 not uploaded by the site workflow. It applies only to GET and HEAD for the
 36 canonical HTML pages. It keeps the CDN policy at five minutes fresh
-plus 15 minutes of stale-while-revalidate. The proposed browser header uses
-all six minutes for fresh responses instead of five minutes fresh plus one
-minute of stale-while-revalidate. This avoids a blocking check on navigations
-when Cloudflare serves a page aged 300 to 359 seconds during a refresh.
+plus 15 minutes of stale-while-revalidate. Browser freshness is 20 minutes
+for the nine homepages and six minutes for the 27 project pages.
 The browser counts the response's `Age` at Cloudflare against its own
-freshness limit. For example, a page served with `Age: 120` can be reused
-for about four more minutes without checking the network.
+freshness limit. For example, a homepage served with `Age: 800` during a
+refresh can be reused for about 400 seconds without checking the network.
 
 This helps repeat visits, not a first connection. A Cloudflare purge does
-not clear a visitor's browser cache. A previous release may remain fresh
-there for up to six minutes. This is one extra minute of guaranteed freshness,
-not an increase in the combined fresh and stale-while-revalidate window.
+not clear a visitor's browser cache. A previous homepage release may remain
+fresh there for up to 20 minutes.
 
 In the portfolio HTTPS vhost's `<Files "index.html">` block, keep the
-default `Cache-Control` header and replace only the conditional block
-with the snippet below that default. Validate
+default `Cache-Control` header and replace only the canonical page rules
+with both conditional blocks from the snippet. Validate
 Apache before a graceful reload. Purge the canonical URLs and confirm
 both headers on normal GETs. Requests with `?deploy=<sha>` should retain
 the one-minute default and no canonical CDN override.
@@ -570,8 +575,8 @@ the failure and run the deployment workflow again on the latest `main`.
 python3 -c 'from scripts.deploy import PUBLIC_PAGES, SITE; print(*(SITE + route for _, route in PUBLIC_PAGES.values()), sep="\n")'
 ```
 
-To roll back the browser change, restore `public, max-age=300, stale-while-revalidate=60`
-inside the snippet's `<If>` block, leaving the CDN header and the vhost's
+To roll back the browser change, restore `public, max-age=360`
+inside the homepage `<If>` block, leaving the CDN header and the vhost's
 default header in place. Validate and reload Apache, then purge
 the same URLs. Do not purge the entire zone.
 

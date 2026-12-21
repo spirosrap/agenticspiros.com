@@ -128,6 +128,13 @@ async function checkHeroBudget(context, origin, route, width, connection, expect
       if (!images.length) {
         const initiator = await page.evaluate(url => performance.getEntriesByName(url)[0]?.initiatorType, image)
         assert.equal(initiator, 'link', 'Expected the matching image to be preloaded on ' + route)
+        const [preload, displayed] = await page.evaluate(() => {
+          const link = document.querySelector('link[rel="preload"][as="image"]')
+          const source = Array.from(document.querySelectorAll('.hero-scene picture source[type="image/avif"]'))
+            .find(candidate => !candidate.media || matchMedia(candidate.media).matches)
+          return [[link.imageSrcset, link.imageSizes], [source.srcset, source.sizes]]
+        })
+        assert.deepEqual(preload, displayed, 'Hero preload differs from picture on ' + route + ' at ' + width)
       }
       images.push(image)
       assert.deepEqual(requests, images, 'Unexpected hero request on ' + route)

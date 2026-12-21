@@ -7,8 +7,9 @@
     let theme = "dusk";
     try { if (localStorage.getItem("portfolio-theme") === "day") theme = "day"; } catch {}
     const connection = navigator.connection;
-    const mobile = matchMedia("(max-width: 760px)").matches;
-    const compactArt = innerWidth <= (mobile ? 480 : 1440);
+    const artMedia = matchMedia("(max-width: 760px)");
+    const mobile = artMedia.matches;
+    const compactArt = matchMedia(mobile ? "(max-width: 480px)" : "(max-width: 1440px)").matches;
     const constrained = connection?.rtt >= 150 && compactArt;
     const lightArt = connection?.saveData || (connection?.downlink > 0 && connection.downlink <= (constrained ? 4 : 2)) ||
       ["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
@@ -19,44 +20,33 @@
     if (compactArt && !lightArt && !slowStart) {
       try { preferSmall = Number(sessionStorage.getItem(artKey)) > Date.now(); } catch {}
     }
+    const artBase = "../assets/" + (theme === "day" ? "thessaloniki" : "thermaic") + (mobile ? "-mobile-v2011-" : "-v2011-");
+    const sources = (mobile ? [480, 768] : [1120, 1560, 1920]).map(w => artBase + w + ".avif " + w + "w");
+    const alternateArt = sources[preferSmall ? 1 : 0];
     const preload = document.createElement("link");
-    let alternateArt;
-    let preloadStarted;
+    preload.rel = "preload";
+    preload.as = "image";
+    preload.type = "image/avif";
+    preload.fetchPriority = "high";
+    preload.imageSrcset = lightArt || preferSmall ? sources[0] : sources.join(", ");
+    preload.imageSizes = mobile ? "100vw" : "(min-width: 1900px) 1760px, 94vw";
     let recoveredArt;
-    function preloadArt(srcset, sizes) {
-      preload.rel = "preload";
-      preload.as = "image";
-      preload.type = "image/avif";
-      preload.fetchPriority = "high";
-      const [small, regular] = srcset.split(", ");
-      alternateArt = preferSmall ? regular : small;
-      preload.imageSrcset = lightArt || preferSmall ? small : srcset;
-      preload.imageSizes = sizes;
-      if (!lightArt) preload.onerror = () => {
-        if (document.querySelector(".hero-scene") || document.hidden || !navigator.onLine || location.hash) return;
-        if (matchMedia("(max-width: 760px)").matches !== mobile) return;
-        const fallback = preload.cloneNode();
-        fallback.imageSrcset = alternateArt;
-        fallback.onload = () => { recoveredArt = fallback.imageSrcset; };
-        document.head.append(fallback);
-      };
-      preloadStarted = performance.now();
-      document.head.append(preload);
-    }
-    if (mobile) {
-      preloadArt(theme === "day"
-        ? "../assets/thessaloniki-mobile-v2011-480.avif 480w, ../assets/thessaloniki-mobile-v2011-768.avif 768w"
-        : "../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w", "100vw");
-    } else {
-      preloadArt(theme === "day"
-        ? "../assets/thessaloniki-v2011-1120.avif 1120w, ../assets/thessaloniki-v2011-1560.avif 1560w, ../assets/thessaloniki-v2011-1920.avif 1920w"
-        : "../assets/thermaic-v2011-1120.avif 1120w, ../assets/thermaic-v2011-1560.avif 1560w, ../assets/thermaic-v2011-1920.avif 1920w", "(min-width: 1900px) 1760px, 94vw");
-    }
-    document.documentElement.classList.add("enhancing");
-    document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("enhancing"));
-    document.documentElement.dataset.theme = theme;
+    if (!lightArt) preload.onerror = () => {
+      if (document.querySelector(".hero-scene") || document.hidden || !navigator.onLine || location.hash) return;
+      if (artMedia.matches !== mobile) return;
+      const fallback = preload.cloneNode();
+      fallback.imageSrcset = alternateArt;
+      fallback.onload = () => { recoveredArt = fallback.imageSrcset; };
+      document.head.append(fallback);
+    };
+    const preloadStarted = performance.now();
+    document.head.append(preload);
+    const root = document.documentElement;
+    root.classList.add("enhancing");
+    document.addEventListener("DOMContentLoaded", () => root.classList.remove("enhancing"));
+    root.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.7.40" />
+  <meta name="build-version" content="20.7.41" />
   <meta name="description" content="Je crée des intégrations Python, des tableaux de bord et des outils de suivi pour les équipes qui comparent des données à la main. Je travaille à Thessalonique en grec et en anglais." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -665,7 +655,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Mis à jour le 21 décembre 2026 · v20.7.40</span>
+      <span>Mis à jour le 21 décembre 2026 · v20.7.41</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Téléphone +1 989 863 7973</a>
