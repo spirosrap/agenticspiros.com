@@ -2,8 +2,8 @@
   "en": {
     "link": "Project & updates",
     "folio": {
-      "title": "Stock portfolio tracker for Mac and web",
-      "description": "Track holdings, daily gains and price alerts in Folio. This self-hosted portfolio dashboard runs in a browser or as a Mac app, without a broker connection.",
+      "title": "Stock portfolio tracker for web, Mac, Android and iPhone",
+      "description": "Track holdings and daily changes in a self-hosted dashboard. Pair the Android or iPhone app with Folio on your computer and check totals from a widget.",
       "heading": "One dashboard, two ways to run it",
       "decision": "I wanted native price alerts on the Mac without maintaining two sets of portfolio calculations. The Mac app runs the same Python server and dashboard as the web version. If the bundled files differ from the originals, the build stops.",
       "question": "Does Folio need a brokerage connection or Claude?",
@@ -15,7 +15,7 @@
       "heading": "An incident isn’t always an alert",
       "decision": "A crash report can outlive the problem that caused it. I separated the incident history from the current health check so you can still investigate yesterday’s crash without getting a new alert on your phone today.",
       "question": "Did last night’s backup run?",
-      "answer": "On Android, Fleetlight puts failed jobs first. Open the backup job to see when it last succeeded, when it’s due to run again and, if available, why it failed. The phone is read-only. You can investigate the failure without giving the phone permission to change the server."
+      "answer": "On Android, failed jobs appear first. Open the backup job to see the last successful run, the next scheduled run and, when available, why it failed. You can check this without granting permission to make changes."
     },
     "plex-open": {
       "title": "Self-hosted media for web, Android and iOS",
@@ -29,8 +29,8 @@
   "el": {
     "link": "Το έργο και οι ενημερώσεις του",
     "folio": {
-      "title": "Παρακολούθηση μετοχών σε Mac και web",
-      "description": "Δείτε την αξία του χαρτοφυλακίου σας, τις ημερήσιες μεταβολές και τις ειδοποιήσεις τιμών με το Folio, σε Mac ή στον browser, χωρίς σύνδεση με χρηματιστηριακή.",
+      "title": "Παρακολούθηση χαρτοφυλακίου σε web, Mac, Android και iPhone",
+      "description": "Παρακολουθήστε τις θέσεις σας και την ημερήσια μεταβολή. Συνδέστε το Android ή το iPhone με το Folio του υπολογιστή σας και δείτε το σύνολο στην αρχική οθόνη.",
       "heading": "Μία εφαρμογή, δύο τρόποι χρήσης",
       "decision": "Ήθελα οι ειδοποιήσεις τιμών να εμφανίζονται απευθείας στο Mac, χωρίς να συντηρώ δύο εκδοχές των υπολογισμών. Η εφαρμογή για Mac χρησιμοποιεί τον ίδιο διακομιστή Python και τον ίδιο πίνακα με την έκδοση ιστού. Αν τα αρχεία διαφέρουν από τα πρωτότυπα, η δημιουργία της εφαρμογής σταματά.",
       "question": "Χρειάζεται το Folio σύνδεση με χρηματιστηριακή εταιρεία ή με το Claude;",
@@ -42,7 +42,7 @@
       "heading": "Πότε χρειάζεται ειδοποίηση;",
       "decision": "Μια αναφορά σφάλματος παραμένει στον υπολογιστή ακόμη κι όταν το πρόβλημα έχει λυθεί. Ξεχώρισα το ιστορικό συμβάντων από τον έλεγχο της τρέχουσας κατάστασης. Έτσι μπορείτε να διερευνήσετε ένα χθεσινό σφάλμα χωρίς να λάβετε σήμερα νέα ειδοποίηση στο κινητό.",
       "question": "Έγινε το χθεσινό βραδινό αντίγραφο ασφαλείας;",
-      "answer": "Στο Android, το Fleetlight εμφανίζει πρώτες τις εργασίες που απέτυχαν. Ανοίξτε την εργασία για να δείτε πότε ολοκληρώθηκε τελευταία φορά με επιτυχία, πότε θα εκτελεστεί ξανά και, αν είναι γνωστή, την αιτία της αποτυχίας. Από το κινητό μπορείτε να ελέγξετε τι συνέβη χωρίς να έχετε δικαίωμα αλλαγών στον διακομιστή."
+      "answer": "Στο Android εμφανίζονται πρώτες οι εργασίες που απέτυχαν. Ανοίξτε την εργασία αντιγράφων ασφαλείας για να δείτε την τελευταία επιτυχή εκτέλεση, την επόμενη προγραμματισμένη και, αν είναι γνωστή, την αιτία της αποτυχίας. Δεν χρειάζεστε δικαίωμα αλλαγών στον διακομιστή."
     },
     "plex-open": {
       "title": "Ταινίες και σειρές σε web, Android και iOS",
@@ -56,8 +56,8 @@
   "it": {
     "link": "Progetto e aggiornamenti",
     "folio": {
-      "title": "Portafoglio azionario su Mac e web",
-      "description": "Con Folio segui il valore dei titoli, le variazioni giornaliere e gli avvisi di prezzo dal Mac o dal browser. I dati restano sul tuo server, senza accesso al broker.",
+      "title": "Portafoglio azionario su web, Mac, Android e iPhone",
+      "description": "Segui le posizioni e le variazioni giornaliere sul tuo server. Abbina Android o iPhone a Folio sul computer e consulta il totale dal widget.",
       "heading": "Un solo motore di calcolo",
       "decision": "Volevo ricevere gli avvisi di prezzo nelle notifiche del Mac senza dover mantenere due versioni dei calcoli. L’app usa lo stesso server Python e la stessa interfaccia della versione web. Se i file inclusi non coincidono con gli originali, la compilazione si interrompe.",
       "question": "Per usare Folio servono Claude o un collegamento al broker?",
@@ -69,7 +69,7 @@
       "heading": "Un evento passato non è un allarme",
       "decision": "Il resoconto di un arresto anomalo può restare sul computer anche dopo la risoluzione del problema. Ho separato la cronologia degli eventi dal controllo dello stato attuale: puoi indagare sul guasto di ieri senza ricevere oggi un nuovo avviso sul telefono.",
       "question": "Il backup di stanotte è riuscito?",
-      "answer": "Su Android, Fleetlight mostra per prime le attività non riuscite. Apri il backup per vedere l’ultima esecuzione riuscita, la prossima prevista e, se disponibile, la causa dell’errore. L’app è di sola lettura: puoi capire cosa è successo senza autorizzare il telefono a modificare il server."
+      "answer": "Su Android le attività non riuscite compaiono per prime. Apri il backup per vedere l’ultima esecuzione riuscita, la prossima in programma e, se disponibile, il motivo dell’errore. Puoi farlo senza autorizzare modifiche al server."
     },
     "plex-open": {
       "title": "Libreria multimediale per web, Android e iOS",
@@ -83,8 +83,8 @@
   "de": {
     "link": "Projekt und Änderungen",
     "folio": {
-      "title": "Depotübersicht für Mac und Web",
-      "description": "Mit Folio behalten Sie Aktienkurse, Tagesgewinne und Verluste im Blick. Das Dashboard läuft auf Ihrem Mac oder im Browser, ohne Verbindung zum Broker.",
+      "title": "Aktienportfolio im Web, auf Mac, Android und iPhone",
+      "description": "Verfolgen Sie Positionen und Tagesänderungen auf Ihrem eigenen Server. Koppeln Sie Android oder iPhone mit Folio und lesen Sie den Depotwert im Widget ab.",
       "heading": "Eine gemeinsame Berechnungsgrundlage",
       "decision": "Ich wollte Kursmeldungen direkt auf dem Mac anzeigen, ohne die Berechnungen doppelt zu pflegen. Die Mac-App verwendet denselben Python-Server und dasselbe Dashboard wie die Webversion. Weichen die eingebundenen Dateien vom Original ab, bricht der Build ab.",
       "question": "Brauche ich für Folio einen Brokerzugang oder Claude?",
@@ -96,7 +96,7 @@
       "heading": "Wann ist eine Warnung noch aktuell?",
       "decision": "Ein Absturzbericht bleibt oft auf dem Rechner, wenn das Problem längst behoben ist. Ich habe deshalb die Ereignishistorie von der aktuellen Zustandsprüfung getrennt. So lässt sich der Absturz von gestern untersuchen, ohne dass er heute erneut eine Warnung auf dem Smartphone auslöst.",
       "question": "Ist das Backup letzte Nacht gelaufen?",
-      "answer": "Auf Android zeigt Fleetlight fehlgeschlagene Aufgaben zuerst an. Öffnen Sie den Backup-Auftrag, um den letzten erfolgreichen Lauf, den nächsten Termin und, falls bekannt, die Fehlerursache zu sehen. Die App hat nur Lesezugriff. So können Sie den Fehler untersuchen, ohne dem Smartphone Schreibrechte auf dem Server zu geben."
+      "answer": "Unter Android stehen fehlgeschlagene Aufträge an erster Stelle. Öffnen Sie den Backup-Auftrag, um den letzten erfolgreichen Lauf, den nächsten Termin und, falls bekannt, die Fehlerursache zu sehen. Dafür sind keine Schreibrechte auf dem Server nötig."
     },
     "plex-open": {
       "title": "Eigene Mediathek für Web, Android und iOS",
@@ -110,8 +110,8 @@
   "fr": {
     "link": "Projet et mises à jour",
     "folio": {
-      "title": "Suivi de portefeuille boursier sur Mac et web",
-      "description": "Suivez vos actions, leurs variations du jour et vos alertes de cours avec Folio, un tableau de bord sur Mac ou navigateur, sans connexion à votre courtier.",
+      "title": "Suivi de portefeuille sur le web, Mac, Android et iPhone",
+      "description": "Suivez vos positions et leur variation quotidienne sur votre propre serveur. Associez Android ou iPhone à Folio et consultez le total dans un widget.",
       "heading": "Les mêmes calculs sur Mac et sur le web",
       "decision": "Je voulais recevoir les alertes de cours dans les notifications du Mac sans maintenir deux versions des calculs. L’application Mac intègre le même serveur Python et la même interface que la version web. Si les fichiers intégrés diffèrent des originaux, la compilation s’arrête.",
       "question": "Faut-il relier Folio à un courtier ou utiliser Claude ?",
@@ -123,7 +123,7 @@
       "heading": "Un incident passé n’est pas une alerte",
       "decision": "Un rapport de plantage peut rester sur le disque longtemps après la résolution du problème. J’ai séparé l’historique des incidents du contrôle de l’état actuel. Vous pouvez ainsi analyser la panne d’hier sans recevoir une nouvelle alerte sur votre téléphone aujourd’hui.",
       "question": "La sauvegarde de cette nuit a-t-elle abouti ?",
-      "answer": "Sur Android, Fleetlight affiche d’abord les tâches qui ont échoué. Ouvrez la sauvegarde pour voir la dernière exécution réussie, la prochaine échéance et, si elle est connue, la cause de l’échec. L’application fonctionne en lecture seule : vous pouvez vérifier ce qui s’est passé sans autoriser le téléphone à modifier le serveur."
+      "answer": "Sur Android, les tâches en échec apparaissent en premier. Ouvrez la sauvegarde pour voir la dernière exécution réussie, la prochaine échéance et, si elle est connue, la cause de l’échec. Aucun droit de modification du serveur n’est nécessaire."
     },
     "plex-open": {
       "title": "Médiathèque pour le web, Android et iOS",
@@ -137,8 +137,8 @@
   "es": {
     "link": "Proyecto y novedades",
     "folio": {
-      "title": "Seguimiento de carteras de acciones para Mac y web",
-      "description": "Consulta tus posiciones, las ganancias del día y las alertas de precios con Folio. Se ejecuta en tu servidor o en tu Mac sin conectarse a tu bróker.",
+      "title": "Cartera de acciones en la web, Mac, Android y iPhone",
+      "description": "Sigue tus posiciones y la variación diaria desde tu propio servidor. Vincula Android o iPhone con Folio en el ordenador y consulta el total en un widget.",
       "heading": "Un panel, dos formas de usarlo",
       "decision": "Quería recibir alertas de precios nativas en el Mac sin mantener dos versiones de los cálculos de la cartera. La aplicación para Mac ejecuta el mismo servidor Python y el mismo panel que la versión web. Si los archivos incluidos difieren de los originales, la compilación se detiene.",
       "question": "¿Necesito conectar Folio a un bróker o usar Claude?",
@@ -150,7 +150,7 @@
       "heading": "No todos los incidentes requieren una alerta",
       "decision": "Un informe de error puede seguir ahí mucho después de que se haya resuelto el problema. Separé el historial de incidentes de la comprobación del estado actual para que puedas investigar el fallo de ayer sin recibir hoy otra alerta en el móvil.",
       "question": "¿Se completó la copia de seguridad de anoche?",
-      "answer": "En Android, Fleetlight muestra primero las tareas fallidas. Abre la tarea para ver cuándo se completó por última vez, cuándo se volverá a ejecutar y, si se conoce, la causa del fallo. La aplicación es de solo lectura: puedes investigar el problema sin dar al móvil permiso para modificar el servidor."
+      "answer": "En Android, las tareas fallidas aparecen primero. Abre la copia de seguridad para ver la última ejecución correcta, la próxima prevista y, si se conoce, la causa del fallo. No necesitas permiso para modificar el servidor."
     },
     "plex-open": {
       "title": "Biblioteca multimedia para web, Android e iOS",
@@ -164,8 +164,8 @@
   "ja": {
     "link": "プロジェクトと更新履歴",
     "folio": {
-      "title": "Macとブラウザで使える株式ポートフォリオ管理",
-      "description": "Folioは保有株の評価額や当日の損益を確認できる、自分の環境で動かすダッシュボードです。証券口座に接続する必要はなく、Macでは株価の通知も受け取れます。",
+      "title": "Web・Mac・Android・iPhoneでの株式ポートフォリオ管理",
+      "description": "自分のサーバーで保有銘柄と当日の増減を確認できます。パソコンのFolioにAndroid端末やiPhoneをペアリングすると、ウィジェットに評価額の合計が表示されます。",
       "heading": "Mac版とWeb版で計算処理を共有",
       "decision": "計算処理を二重に管理せずに、株価のアラートをMacの通知として届けたいと考えました。そこでMac版にはWeb版と同じPythonサーバーと画面を組み込みました。同梱するファイルが元のファイルと異なる場合はビルドが止まります。",
       "question": "Folioには証券口座との連携やClaudeが必要ですか？",
@@ -177,7 +177,7 @@
       "heading": "過去の障害と現在の状態を区別する",
       "decision": "問題が解消しても、クラッシュレポートは端末に残ります。そこで障害の履歴と現在の稼働状況の判定を分けました。昨日のクラッシュを後から調べられる一方で、同じ記録を理由に今日またスマートフォンに通知が届くことはありません。",
       "question": "昨夜のバックアップは成功しましたか？",
-      "answer": "Android版のFleetlightでは、失敗したジョブが先頭に並びます。バックアップのジョブを開くと、最後に成功した日時と次回の実行予定がわかります。失敗の原因も、記録があれば表示されます。アプリは読み取り専用なので、スマートフォンにサーバーの変更権限を与えずに調べられます。"
+      "answer": "Android版では失敗したジョブが先頭に表示されます。バックアップのジョブを開くと、最後に成功した日時、次回の予定、記録があれば失敗の原因も確認できます。サーバーを変更する権限は必要ありません。"
     },
     "plex-open": {
       "title": "Web・Android・iOS向けの動画ライブラリ",
@@ -191,8 +191,8 @@
   "ko": {
     "link": "프로젝트 및 업데이트 내역",
     "folio": {
-      "title": "Mac과 웹에서 쓰는 주식 포트폴리오 관리 도구",
-      "description": "Folio에서 보유 주식의 평가액과 당일 손익을 확인하고 Mac으로 주가 알림을 받아 보세요. 증권 계좌에 연결하지 않고 내 컴퓨터나 서버에서 실행할 수 있습니다.",
+      "title": "웹, Mac, Android 및 iPhone에서 주식 포트폴리오 관리",
+      "description": "직접 운영하는 서버에서 보유 종목과 당일 변동을 확인하세요. 컴퓨터의 Folio와 Android 휴대폰이나 iPhone을 연결하면 위젯에서 총평가액을 볼 수 있습니다.",
       "heading": "Mac 앱과 웹의 계산 방식은 하나로",
       "decision": "계산 코드를 두 벌로 관리하지 않고도 Mac에서 주가 알림을 받을 수 있게 하고 싶었습니다. 그래서 Mac 앱에 웹 버전과 같은 Python 서버와 대시보드를 넣었습니다. 앱에 포함된 파일이 원본과 다르면 빌드가 중단됩니다.",
       "question": "Folio를 쓰려면 증권 계좌를 연결하거나 Claude를 사용해야 하나요?",
@@ -204,7 +204,7 @@
       "heading": "지난 장애 기록과 현재 상태 구분하기",
       "decision": "문제가 해결된 뒤에도 컴퓨터에는 충돌 보고서가 남아 있을 수 있습니다. 그래서 장애 이력과 현재 상태를 판단하는 과정을 분리했습니다. 어제 발생한 충돌을 나중에 조사할 수 있지만 그 기록 때문에 오늘 휴대폰으로 다시 알림이 오지는 않습니다.",
       "question": "어젯밤 백업은 성공했나요?",
-      "answer": "Android용 Fleetlight는 실패한 작업을 먼저 보여 줍니다. 백업 작업을 열면 마지막으로 성공한 시각과 다음 실행 예정 시각을 확인할 수 있습니다. 실패 원인이 기록돼 있다면 함께 표시됩니다. 앱은 읽기 전용이므로 휴대폰에 서버 변경 권한을 주지 않고도 문제를 파악할 수 있습니다."
+      "answer": "Android에서는 실패한 작업이 먼저 표시됩니다. 백업 작업을 열면 마지막 성공 시각과 다음 실행 예정 시각을 볼 수 있고, 원인이 기록돼 있다면 함께 확인할 수 있습니다. 서버 변경 권한은 필요하지 않습니다."
     },
     "plex-open": {
       "title": "웹, Android, iOS용 미디어 라이브러리",
@@ -218,8 +218,8 @@
   "zh": {
     "link": "项目与更新",
     "folio": {
-      "title": "适用于 Mac 和网页的股票投资组合跟踪工具",
-      "description": "用 Folio 查看持仓、每日盈亏和价格提醒。这款自托管的投资组合仪表板既可在浏览器中使用，也能作为 Mac 应用运行，无需连接券商账户。",
+      "title": "在网页、Mac、Android 和 iPhone 上跟踪股票投资组合",
+      "description": "在自己的服务器上查看持仓和当日变动。将 Android 手机或 iPhone 与电脑上的 Folio 配对后，就能在主屏幕小组件中查看持仓总市值。",
       "heading": "同一个仪表板，两种使用方式",
       "decision": "我希望在 Mac 上收到系统原生的价格提醒，又不想维护两套投资组合计算逻辑。于是我让 Mac 应用运行与网页版相同的 Python 服务器和仪表板。如果打包的文件与原始文件不一致，构建就会停止。",
       "question": "使用 Folio 必须关联券商账户或使用 Claude 吗？",
@@ -231,7 +231,7 @@
       "heading": "有故障记录，不一定要发出警报",
       "decision": "故障排除后，崩溃报告可能还会保留很长时间。我把历史事件和当前状态检查分开，这样你仍然可以追查昨天的崩溃，今天却不会再为同一件事收到手机提醒。",
       "question": "昨晚的备份成功了吗？",
-      "answer": "Android 版 Fleetlight 会把失败的任务排在最前面。打开备份任务，就能看到上次成功的时间和下次计划执行的时间。如果日志里有失败原因，也会一并显示。手机端只有读取权限，无需授予它修改服务器的权限就能排查问题。"
+      "answer": "Android 版会优先显示失败的任务。打开备份任务即可查看上次成功的时间、下次计划执行的时间，以及日志中记录的失败原因（如有）。查看这些信息不需要修改服务器的权限。"
     },
     "plex-open": {
       "title": "适用于网页、Android 和 iOS 的自托管媒体库",

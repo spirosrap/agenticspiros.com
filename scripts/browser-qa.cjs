@@ -240,15 +240,22 @@ async function checkWorkflowReview(page, route, width) {
 async function checkUpdates(page, route) {
   const updates = page.locator('#updates')
   const qa = page.locator('#browser-qa')
+  const stories = updates.locator('.notes-list > .note .note-detail')
+  assert.equal(await stories.count(), 4)
   assert.equal(await updates.locator('.note-detail[open]').count(), 0)
   assert.ok(await qa.evaluate(el => !el.open))
-  const story = updates.locator('.note-detail').filter({ has: page.locator('a[href="#browser-qa"]') })
-  await story.locator('summary').press('Enter')
-  assert.ok(await story.locator('p').isVisible(), route + ' release notes failed to open')
-  await story.locator('a[href="#browser-qa"]').press('Enter')
+  for (const story of await stories.all()) {
+    const summary = story.locator('summary')
+    await summary.press('Enter')
+    assert.ok(await story.locator('p').isVisible(), route + ' release notes failed to open')
+    await summary.press('Enter')
+  }
+  const archive = updates.locator('.earlier')
+  await archive.locator('summary').press('Enter')
+  await archive.locator('a[href="#browser-qa"]').first().press('Enter')
   await qa.locator('.qa-links a').first().waitFor({ state: 'visible' })
   await qa.locator('summary').press('Enter')
-  await story.locator('summary').press('Enter')
+  await archive.locator('summary').press('Enter')
 }
 
 async function checkProjectServices(page) {

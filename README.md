@@ -3,7 +3,13 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.38`.
+Current release: `v20.7.39`.
+
+Version 20.7.39 updates Folio 18.1 and Fleetlight for Linux 0.17.0,
+links both Folio phone apps, and adds Interview Scope and Window Drag
+to the project index in all nine languages. Four December 21 notes
+appear in What's changed. Earlier work includes three new December 19
+entries and retains the previous timeline.
 
 Version 20.7.38 uses the smaller illustration on connections reporting
 up to 4 Mbps and at least 150 ms round-trip time, up to 480 CSS pixels
