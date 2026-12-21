@@ -33,7 +33,7 @@ class DeploymentTests(unittest.TestCase):
         pattern, headers = rule.groups()
         self.assertEqual(config.count("Header set "), 2)
         self.assertEqual(re.findall(r'Header set ([\w-]+) "([^"]+)"', headers), [
-            ("Cache-Control", "public, max-age=300, stale-while-revalidate=60"),
+            ("Cache-Control", "public, max-age=360"),
             ("CDN-Cache-Control", "public, max-age=300, stale-while-revalidate=900"),
         ])
         cacheable = re.compile(pattern)

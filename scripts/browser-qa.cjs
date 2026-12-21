@@ -137,6 +137,65 @@ async function checkHeroBudget(context, origin, route, width, connection, expect
   }
 }
 
+async function checkDelayedHero(context, origin, mobile) {
+  const page = await context.newPage()
+  const small = mobile ? 480 : 1120
+  const regular = mobile ? 768 : 1560
+  const theme = mobile ? 'day' : 'dusk'
+  const requests = []
+  try {
+    await page.setViewportSize({ width: mobile ? 390 : 1440, height: 844 })
+    await page.addInitScript(theme => {
+      if (location.protocol === 'about:') return
+      localStorage.setItem('portfolio-theme', theme)
+      Object.defineProperty(navigator, 'connection', { value: { downlink: 10, rtt: 0 } })
+      // Simulate the first-byte delay without holding up every QA run.
+      const get = performance.getEntriesByType.bind(performance)
+      const params = new URL(location.href).searchParams
+      const delay = Number(params.get('delay'))
+      performance.getEntriesByType = type => type === 'navigation'
+        ? [{ fetchStart: 50, responseStart: 50 + delay }] : get(type)
+      if (params.has('blocked')) {
+        Object.defineProperty(window, 'sessionStorage', { get() { throw new Error('Blocked') } })
+      }
+    }, theme)
+    page.on('request', r => {
+      if (r.url().endsWith('.avif')) requests.push(r.url().split('-').pop())
+    })
+    const visit = async (url, expected, sizes = [expected]) => {
+      requests.length = 0
+      await page.goto(origin + url)
+      await page.waitForFunction(end => {
+        const img = document.querySelector('.hero-scene img')
+        return img?.complete && img.naturalWidth && img.currentSrc.endsWith(end)
+      }, '-' + expected + '.avif', { timeout: 3000 })
+      assert.deepEqual(requests, sizes.map(n => n + '.avif'), url)
+    }
+    await visit('/zh/?delay=999', regular)
+    await visit('/zh/?delay=1000', small)
+    const until = () => page.evaluate(() => Number(sessionStorage.getItem(artKey)))
+    const expiry = await until()
+    assert.ok(expiry > 0)
+    await visit('/fr/', small)
+    assert.equal(await until(), expiry, 'Repeat visits must not keep extending the hint')
+    await page.evaluate(() => sessionStorage.setItem(artKey, Date.now() - 1))
+    await visit('/it/', regular)
+    await visit('/de/?delay=1200&blocked', small)
+    await visit('/es/?blocked', regular)
+    // Avoid counting the previous document's responsive image on resize.
+    await page.goto('about:blank')
+    await page.setViewportSize({ width: mobile ? 600 : 1920, height: 844 })
+    await visit('/ko/?delay=1100', mobile ? 768 : 1920)
+    await page.goto('about:blank')
+    await page.setViewportSize({ width: mobile ? 390 : 1440, height: 844 })
+    await page.route('**/*-' + small + '.avif', r => r.abort('failed'))
+    await visit('/ja/?delay=1100', regular, [small, regular])
+    assert.equal(await until(), 0)
+  } finally {
+    await page.close()
+  }
+}
+
 async function checkStalledHero(context, origin, width, preferred, fallback, connection, deadline) {
   const page = await context.newPage()
   try {
@@ -605,7 +664,9 @@ async function checkSite(playwrightModule) {
     await retina.route('**/*', serve)
     await checkHeroBudget(retina, origin, '/es/', 390, { downlink: 3, rtt: 200 }, 480)
     await checkHeroBudget(retina, origin, '/zh/', 390, { downlink: 3, rtt: 100 }, 768, 'day')
+    await checkDelayedHero(retina, origin, true)
     await retina.close()
+    await checkDelayedHero(context, origin, false)
     await checkHeroBudget(context, origin, '/de/', 1440, { saveData: true, downlink: 10 }, 1120)
     await checkHeroBudget(context, origin, '/it/', 600, { downlink: 0.5 }, 480)
     await checkHeroBudget(context, origin, '/fr/', 600, { saveData: true }, 480)

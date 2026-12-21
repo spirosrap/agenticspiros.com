@@ -3,7 +3,20 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.39`.
+Current release: `v20.7.40`.
+
+Version 20.7.40 starts with the lighter hero when the document's first byte
+takes at least one second from fetch start. This applies through 480 CSS
+pixels on phones and 1440 on desktop. The smaller image trades resolution
+for fewer bytes. A failed request can switch to the regular image immediately;
+a pending request gets one second before the alternate starts. Existing
+Data Saver and constrained-network choices take precedence.
+
+After a successful small image on a delayed start or recovery, a two-minute
+hint in session storage lets the same tab reuse it across languages. The hint
+is scoped to the theme and screen type, does not renew on ordinary cache hits
+and is optional if storage is blocked. Nothing in the page can repair a
+connection that times out before HTML arrives.
 
 Version 20.7.39 updates Folio 18.1 and Fleetlight for Linux 0.17.0,
 links both Folio phone apps, and adds Interview Scope and Window Drag
@@ -523,20 +536,22 @@ when bumping releases; deployment does not silently create version commits.
 [`ops/portfolio-cache.conf`](ops/portfolio-cache.conf) is an Apache snippet,
 not uploaded by the site workflow. It applies only to GET and HEAD for the
 36 canonical HTML pages. It keeps the CDN policy at five minutes fresh
-plus 15 minutes of stale-while-revalidate. Browsers get five minutes
-fresh plus one minute of stale-while-revalidate, instead of one plus five.
+plus 15 minutes of stale-while-revalidate. The proposed browser header uses
+all six minutes for fresh responses instead of five minutes fresh plus one
+minute of stale-while-revalidate. This avoids a blocking check on navigations
+when Cloudflare serves a page aged 300 to 359 seconds during a refresh.
 The browser counts the response's `Age` at Cloudflare against its own
 freshness limit. For example, a page served with `Age: 120` can be reused
-for about three more minutes without checking the network.
+for about four more minutes without checking the network.
 
 This helps repeat visits, not a first connection. A Cloudflare purge does
 not clear a visitor's browser cache. A previous release may remain fresh
-there for up to five minutes, with another minute of stale reuse possible
-in clients that support background revalidation.
+there for up to six minutes. This is one extra minute of guaranteed freshness,
+not an increase in the combined fresh and stale-while-revalidate window.
 
 In the portfolio HTTPS vhost's `<Files "index.html">` block, keep the
-default `Cache-Control` header and replace the conditional
-`CDN-Cache-Control` line with the snippet below that default. Validate
+default `Cache-Control` header and replace only the conditional block
+with the snippet below that default. Validate
 Apache before a graceful reload. Purge the canonical URLs and confirm
 both headers on normal GETs. Requests with `?deploy=<sha>` should retain
 the one-minute default and no canonical CDN override.
@@ -555,9 +570,9 @@ the failure and run the deployment workflow again on the latest `main`.
 python3 -c 'from scripts.deploy import PUBLIC_PAGES, SITE; print(*(SITE + route for _, route in PUBLIC_PAGES.values()), sep="\n")'
 ```
 
-To roll back the browser change, remove only the `Header set Cache-Control`
-line inside the snippet's `<If>` block, leaving the CDN header and the
-vhost's default header in place. Validate and reload Apache, then purge
+To roll back the browser change, restore `public, max-age=300, stale-while-revalidate=60`
+inside the snippet's `<If>` block, leaving the CDN header and the vhost's
+default header in place. Validate and reload Apache, then purge
 the same URLs. Do not purge the entire zone.
 
 Local checks: `python3 -m unittest discover -s tests -v` and

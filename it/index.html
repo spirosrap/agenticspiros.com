@@ -8,10 +8,19 @@
     try { if (localStorage.getItem("portfolio-theme") === "day") theme = "day"; } catch {}
     const connection = navigator.connection;
     const mobile = matchMedia("(max-width: 760px)").matches;
-    const constrained = connection?.rtt >= 150 && innerWidth <= (mobile ? 480 : 1440);
+    const compactArt = innerWidth <= (mobile ? 480 : 1440);
+    const constrained = connection?.rtt >= 150 && compactArt;
     const lightArt = connection?.saveData || (connection?.downlink > 0 && connection.downlink <= (constrained ? 4 : 2)) ||
       ["slow-2g", "2g", "3g"].includes(connection?.effectiveType);
+    const artKey = "portfolio-small-" + theme + (mobile ? "-phone" : "-desktop");
+    const pageTiming = performance.getEntriesByType("navigation")[0];
+    const slowStart = !!pageTiming && pageTiming.responseStart - pageTiming.fetchStart >= 1000;
+    let preferSmall = compactArt && !lightArt && slowStart;
+    if (compactArt && !lightArt && !slowStart) {
+      try { preferSmall = Number(sessionStorage.getItem(artKey)) > Date.now(); } catch {}
+    }
     const preload = document.createElement("link");
+    let alternateArt;
     let preloadStarted;
     let recoveredArt;
     function preloadArt(srcset, sizes) {
@@ -19,13 +28,15 @@
       preload.as = "image";
       preload.type = "image/avif";
       preload.fetchPriority = "high";
-      preload.imageSrcset = lightArt ? srcset.split(",")[0] : srcset;
+      const [small, regular] = srcset.split(", ");
+      alternateArt = preferSmall ? regular : small;
+      preload.imageSrcset = lightArt || preferSmall ? small : srcset;
       preload.imageSizes = sizes;
       if (!lightArt) preload.onerror = () => {
         if (document.querySelector(".hero-scene") || document.hidden || !navigator.onLine || location.hash) return;
         if (matchMedia("(max-width: 760px)").matches !== mobile) return;
         const fallback = preload.cloneNode();
-        fallback.imageSrcset = srcset.split(",")[0];
+        fallback.imageSrcset = alternateArt;
         fallback.onload = () => { recoveredArt = fallback.imageSrcset; };
         document.head.append(fallback);
       };
@@ -45,7 +56,7 @@
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("enhancing"));
     document.documentElement.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.7.39" />
+  <meta name="build-version" content="20.7.40" />
   <meta name="description" content="Sviluppo integrazioni in Python, dashboard e strumenti di monitoraggio per chi controlla i dati a mano. Lavoro da Salonicco, in greco e in inglese." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -150,13 +161,13 @@
             }
           }
           const picture = scene.cloneNode(true);
-          if (recoveredArt) {
+          if (recoveredArt || preferSmall) {
             const source = picture.querySelector(mobile ? "source[type][media]" : "source[type]:not([media])");
-            source.srcset = recoveredArt;
+            source.srcset = recoveredArt || preload.imageSrcset;
           }
           document.currentScript.before(picture);
         </script>
-        <script src="../assets/hero-v20734.js" defer></script>
+        <script src="../assets/hero-v20740.js" defer></script>
         <noscript>
           <picture aria-hidden="true">
             <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
@@ -654,7 +665,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Aggiornato il 21 dicembre 2026 · v20.7.39</span>
+      <span>Aggiornato il 21 dicembre 2026 · v20.7.40</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Telefono: +1 989 863 7973</a>
