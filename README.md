@@ -3,7 +3,15 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.41`.
+Current release: `v20.7.42`.
+
+Version 20.7.42 adds two visible research updates and two permanent research
+project links across all nine localized homepages: AI-assisted Greek epigraphy
+(816 documented investigations, eight unverified candidate readings and one
+potential catalogue correction) and the finite-field prime-pair proof audit
+(machine-checked restricted steps, a separate unverified 6,561 draft, and
+the unresolved full count). No new mathematical or epigraphic discovery
+is claimed. Existing services, product releases and site navigation remain.
 
 Version 20.7.41 builds the illustration preload from the shared artwork
 names and widths instead of repeating ten URLs in the head. The shorter

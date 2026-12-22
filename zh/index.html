@@ -46,7 +46,7 @@
     document.addEventListener("DOMContentLoaded", () => root.classList.remove("enhancing"));
     root.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.7.41" />
+  <meta name="build-version" content="20.7.42" />
   <meta name="description" content="我用 Python 对接系统，为需要手动核对数据的团队开发仪表盘和监控工具。我在希腊塞萨洛尼基工作，可以直接用英语或希腊语与您沟通。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -454,8 +454,10 @@
     </section>
     <section class="section section-alt" id="updates" aria-labelledby="updates-title">
       <div class="wrap notes-layout">
-        <div class="notes-intro" data-reveal><p class="eyebrow">04 / 近期工作</p><h2 id="updates-title">最近更新</h2><p>看看最近发布了哪些版本，遇到了什么问题，以及我如何通过修改代码解决它们。</p></div>
+        <div class="notes-intro" data-reveal><p class="eyebrow">04 / 近期工作</p><h2 id="updates-title">最近更新</h2><p>近期发布、研究工作以及支持结果的证据。</p></div>
         <div class="notes-list">
+          <article class="note" id="epigraphy-research"><time datetime="2026-12-22">2026年12月22日</time><div><span class="note-tag">独立研究</span><div class="note-detail research-summary"><h3>AI 能帮助复原破损的古希腊铭文吗？</h3><p>我从 Ithaca 复原模型入手，再通过可复现的检索和学术校勘版本进行比较。截至12月22日，已记录816项铭文调查和51个检索脚本。8项可能的新释读及1项疑似重复的目录记录有待专家评估。尚未验证任何新的释读成果。</p><a class="text-link" href="https://github.com/spirosrap/ai-assisted-greek-epigraphy">阅读研究笔记 <span aria-hidden="true">↗</span></a></div></div></article>
+          <article class="note" id="prime-pair-research"><time datetime="2026-12-22">2026年12月22日</time><div><span class="note-tag">独立研究</span><div class="note-detail research-summary"><h3>多项式 P 和 P + 1 有多大概率同时不可约？</h3><p>我借助 AI 和 Lean 4 探索孪生素数问题的多项式版本。在729元有限域上，部分代数步骤及一个受限的多项式族已通过机器验证；完整的计数问题在本研究中仍未解决。关于6,561元有限域的另一份证明草稿有待独立审查。我也对近期预印本中的二阶矩估计提出了一个具体问题。</p><a class="text-link" href="https://github.com/spirosrap/affine-prime-pairs">阅读研究笔记 <span aria-hidden="true">↗</span></a></div></div></article>
           <article class="note"><time datetime="2026-12-21">2026年12月21日</time><div><span class="note-tag">Folio 18.1</span><details class="note-detail"><summary><h3>手机和电脑共用一份投资组合。</h3></summary><p>将 Android 手机或 iPhone 与电脑上的 Folio 配对，主屏幕小组件就能显示持仓总市值和当日变动。即使连不上电脑，应用里也能查看上次获取的数据。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/eb07272215ea6f77e0288394bfd10e4068e5f630">查看改动 <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note"><time datetime="2026-12-21">2026年12月21日</time><div><span class="note-tag">Fleetlight</span><details class="note-detail"><summary><h3>哪些电脑需要我手动更新？</h3></summary><p>Fleetlight 会区分自动安装的更新和需要手动处理的更新。在 Android 手机或 iPhone 上就能查看哪些电脑需要处理，以及是否需要重启。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/7dff19e7381fb16a3ab0f7a34b895bd1385136d4">查看改动 <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note"><time datetime="2026-12-21">2026年12月21日</time><div><span class="note-tag">Window Drag 1.4.0</span><details class="note-detail"><summary><h3>指针能动，菜单栏却卡住了。</h3></summary><p>开启自动恢复后，如果菜单栏连续三次响应超时，Window Drag 会先确认“访达”仍能响应，再试一次。如果菜单栏仍无响应，它会请求 macOS 重启菜单栏进程。其他应用会保持打开状态。</p><a class="text-link" href="https://github.com/spirosrap/window-drag/commit/798c8391c5106ec753ab0b10f4f57c6717e39161">查看改动 <span aria-hidden="true">↗</span></a></details></div></article>
@@ -530,8 +532,10 @@
       </div>
     </section>
     <section class="section wrap" id="systems" aria-labelledby="systems-title">
-      <div class="section-heading" data-reveal><div><p class="eyebrow">05 / 项目索引</p><h2 id="systems-title">更多项目</h2></div><p>这里还有一些用于学习语言、演奏音乐和监控系统的工具。</p></div>
+      <div class="section-heading" data-reveal><div><p class="eyebrow">05 / 项目索引</p><h2 id="systems-title">更多项目</h2></div><p>日常工作、学习和音乐工具，以及开放的研究项目。</p></div>
       <div class="project-index">
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z"/><path d="M7 8h10M7 12h8M7 16h6"/></svg></span><div class="index-title"><h3>希腊铭文学</h3><span>Ithaca · Python · 研究</span></div><p>对破损古希腊铭文进行可复现的调查，明确区分候选释读、已知成果与目录不一致。</p><a class="text-link" href="https://github.com/spirosrap/ai-assisted-greek-epigraphy">研究仓库 <span aria-hidden="true">↗</span></a></article>
+        <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l-6 8 6 8H7M4 20h16"/></svg></span><div class="index-title"><h3>有限域上的不可约多项式对</h3><span>Lean 4 · AI 辅助数学</span></div><p>探索孪生素数问题的多项式版本：形式验证、证明审查及未解决的估计，而非完整证明。</p><a class="text-link" href="https://github.com/spirosrap/affine-prime-pairs">研究仓库 <span aria-hidden="true">↗</span></a></article>
         <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><div class="index-title"><h3>Interview Scope</h3><span>macOS · Web</span></div><p>在希腊语或英语访谈中定位引语，回听前后内容，并导出附有来源的核查报告。</p><a class="text-link" href="https://github.com/spirosrap/interview-scope" aria-label="Interview Scope: 源代码">源代码 <span aria-hidden="true">↗</span></a></article>
         <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg></span><div class="index-title"><h3>Window Drag</h3><span>Swift · macOS</span></div><p>Mac 窗口的标题栏没有响应时，仍可移动窗口。还可选择在菜单栏卡住时自动恢复。</p><a class="text-link" href="https://github.com/spirosrap/window-drag" aria-label="Window Drag: 源代码">源代码 <span aria-hidden="true">↗</span></a></article>
         <article class="index-row" data-reveal><span class="index-mark" aria-hidden="true"><svg aria-hidden="true" class="lucide lucide-workflow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></svg></span><div class="index-title"><h3>智能体技能</h3><span>Codex · OpenClaw</span></div><p>九项可供编程智能体共用的技能，每项都附有工作流程和使用条件。</p><a class="text-link" href="https://github.com/spirosrap/agent-skills" aria-label="智能体技能源代码">源代码 <span aria-hidden="true">↗</span></a></article>
@@ -655,7 +659,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 斯皮罗斯·拉普蒂斯</span>
-      <span>更新于 2026 年 12 月 21 日 · v20.7.41</span>
+      <span>更新于 2026 年 12 月 22 日 · v20.7.42</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">电话：+1 989 863 7973</a>

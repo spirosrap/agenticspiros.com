@@ -306,8 +306,20 @@ async function checkWorkflowReview(page, route, width) {
 async function checkUpdates(page, route) {
   const updates = page.locator('#updates')
   const qa = page.locator('#browser-qa')
-  const stories = updates.locator('.notes-list > .note .note-detail')
+  const stories = updates.locator('.notes-list > .note details.note-detail')
   assert.equal(await stories.count(), 4)
+  for (const [id, href] of [
+    ['epigraphy-research', 'https://github.com/spirosrap/ai-assisted-greek-epigraphy'],
+    ['prime-pair-research', 'https://github.com/spirosrap/affine-prime-pairs'],
+  ]) {
+    const note = updates.locator('#' + id)
+    assert.equal(await note.count(), 1, route + ' missing research note ' + id)
+    await note.locator('p').scrollIntoViewIfNeeded()
+    await note.locator('p').waitFor({ state: 'visible' })
+    assert.ok(await note.locator('p').isVisible(), route + ' research summary hidden')
+    assert.equal(await note.locator('a').getAttribute('href'), href)
+    assert.equal(await page.locator('#systems .project-index a[href="' + href + '"]').count(), 1)
+  }
   assert.equal(await updates.locator('.note-detail[open]').count(), 0)
   assert.ok(await qa.evaluate(el => !el.open))
   for (const story of await stories.all()) {

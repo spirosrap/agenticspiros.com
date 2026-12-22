@@ -206,6 +206,21 @@ class SearchTests(unittest.TestCase):
                     self.assertIn(service["url"], [urljoin(project, a["href"])
                                                    for a in self.pages[project].anchors])
 
+    def test_research_updates_and_permanent_links_are_localized(self):
+        for filename, (_, route) in PORTFOLIO_PAGES.items():
+            with self.subTest(route=route):
+                page = self.pages[SITE + route]
+                for anchor, repo in (("epigraphy-research", "ai-assisted-greek-epigraphy"),
+                                     ("prime-pair-research", "affine-prime-pairs")):
+                    self.assertIn(anchor, page.ids)
+                    href = "https://github.com/spirosrap/" + repo
+                    self.assertGreaterEqual(sum(link["href"] == href for link in page.anchors), 2)
+                html = self.files[filename].decode()
+                notes = html.split('<div class="notes-list">', 1)[1].split('<details class="earlier">', 1)[0]
+                self.assertIn("816", notes)
+                self.assertIn("729", notes)
+                self.assertIn("51", notes)
+
     def test_snippets_skip_archived_homepage_notes_but_not_project_history(self):
         for filename, (_, route) in PUBLIC_PAGES.items():
             with self.subTest(route=route):
