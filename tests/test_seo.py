@@ -217,9 +217,26 @@ class SearchTests(unittest.TestCase):
                     self.assertGreaterEqual(sum(link["href"] == href for link in page.anchors), 2)
                 html = self.files[filename].decode()
                 notes = html.split('<div class="notes-list">', 1)[1].split('<details class="earlier">', 1)[0]
-                self.assertIn("816", notes)
-                self.assertIn("729", notes)
-                self.assertIn("51", notes)
+                # Accept locale-specific thousands separators, but require the
+                # independently verified milestones in every current summary.
+                math_note = notes.split('id="prime-pair-research"', 1)[1].split('</article>', 1)[0]
+                epigraphy_note = notes.split('id="epigraphy-research"', 1)[1].split('</article>', 1)[0]
+                self.assertIn('datetime="2026-12-24"', math_note)
+                self.assertIn('datetime="2026-12-23"', epigraphy_note)
+                self.assertRegex(math_note, r"2[,.\s]224")
+                self.assertIn("v0.6.0", math_note)
+                self.assertIn("729", math_note)
+                self.assertIn("P + 1", math_note)
+                self.assertIn("du-shen-wang-v060-replay.md", math_note)
+                self.assertIn("issues/2#issuecomment-7984464876", math_note)
+                self.assertRegex(epigraphy_note, r"2[,.\s]616")
+                self.assertIn("102", epigraphy_note)
+                self.assertIn("Wendel", epigraphy_note)
+                self.assertIn("delphi-cid-v-296-photo.md", epigraphy_note)
+                self.assertIn('id="fleetlight-alert-hold"', notes)
+                self.assertIn("Linux 0.18.0", html)
+                self.assertIn("1.21.0", notes)
+                self.assertIn("1.2.0", notes)
 
     def test_snippets_skip_archived_homepage_notes_but_not_project_history(self):
         for filename, (_, route) in PUBLIC_PAGES.items():

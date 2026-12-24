@@ -307,7 +307,7 @@ async function checkUpdates(page, route) {
   const updates = page.locator('#updates')
   const qa = page.locator('#browser-qa')
   const stories = updates.locator('.notes-list > .note details.note-detail')
-  assert.equal(await stories.count(), 4)
+  assert.equal(await stories.count(), 5)
   for (const [id, href] of [
     ['epigraphy-research', 'https://github.com/spirosrap/ai-assisted-greek-epigraphy'],
     ['prime-pair-research', 'https://github.com/spirosrap/affine-prime-pairs'],
@@ -317,7 +317,7 @@ async function checkUpdates(page, route) {
     await note.locator('p').scrollIntoViewIfNeeded()
     await note.locator('p').waitFor({ state: 'visible' })
     assert.ok(await note.locator('p').isVisible(), route + ' research summary hidden')
-    assert.equal(await note.locator('a').getAttribute('href'), href)
+    assert.equal(await note.locator('a[href="' + href + '"]').count(), 1)
     assert.equal(await page.locator('#systems .project-index a[href="' + href + '"]').count(), 1)
   }
   assert.equal(await updates.locator('.note-detail[open]').count(), 0)

@@ -3,7 +3,21 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.42`.
+Current release: `v20.7.43`.
+
+Version 20.7.43 updates both independent research summaries and permanent
+project index entries in all nine languages. The Du–Shen–Wang v0.6.0
+formal theorem was independently replayed (2,224 source modules, 24
+supplemental modules, exported kernel check, no nonstandard axioms). The
+reported Lemma 3.2 issue was acknowledged and corrected by the authors.
+The epigraphy project documents 2,616 investigations and 102 scripts;
+the Delphi restoration is a confirmed rediscovery of Wendel’s published
+reading, leaving ten tentative loci and two possible catalogue corrections.
+Links identify the verification record, author response and Delphi case.
+No theorem authorship or novel decipherment is claimed. Fleetlight’s latest
+Linux 0.18.0, Android 1.21.0 and iPhone 1.2.0 source updates are also
+documented: persistent-problem alerts, connection retries and brief
+incident history.
 
 Version 20.7.42 adds two visible research updates and two permanent research
 project links across all nine localized homepages: AI-assisted Greek epigraphy
