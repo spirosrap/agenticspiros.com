@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.8.0`.
+Current release: `v20.8.1`.
+
+Version 20.8.1 gives the call-to-action buttons asymmetric corners and
+echoes the harbor mark on primary and header actions. The details use
+the shared stylesheet and existing icons, with no new asset requests.
 
 Version 20.8.0 highlights dashboard design and shows the three featured app
 interfaces before their captions in all nine languages. On an ordinary

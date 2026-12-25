@@ -652,6 +652,11 @@ async function checkSite(playwrightModule) {
           return document.documentElement.scrollWidth - innerWidth
         })
         assert.ok(overflow <= 1, route + ' overflows at ' + width + 'px')
+        // Clipping the decorative corners must not hide a translated label.
+        const clipped = await page.locator('.button:visible, .nav-contact:visible').evaluateAll(links =>
+          links.filter(a => a.scrollWidth > a.clientWidth + 1 || a.scrollHeight > a.clientHeight + 1)
+            .map(a => a.textContent.trim()))
+        assert.deepEqual(clipped, [], route + ' clipped button at ' + width + 'px')
         if (!project) {
           const covers = await page.locator('.preview').evaluateAll(links => links.map(link => {
             const box = selector => link.querySelector(selector).getBoundingClientRect()
