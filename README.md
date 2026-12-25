@@ -3,7 +3,20 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.8.2`.
+Current release: `v20.8.3`.
+
+Version 20.8.3 replaces the room-rate example in Process across all nine
+languages. The paid offer covers diagnosis and a targeted repair for one
+recurring workflow, with acceptance checks and handover. Ongoing support
+is optional and agreed separately.
+
+The nightly backup is a [Fleetlight for Linux test case](https://github.com/spirosrap/fleetlight-linux/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/tests/test_jobs.py#L97-L143),
+not a client incident. Its two failures and `rsync: connection refused` come
+from the fixture. [Alert timing](https://github.com/spirosrap/fleetlight-linux/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/fleetlight/monitor.py#L372-L426)
+and [retry handling](https://github.com/spirosrap/fleetlight-linux/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/fleetlight/jobs.py#L216-L239)
+explain why a quiet alert isn't proof of recovery. Check the same job's
+[completed result and end time](https://github.com/spirosrap/fleetlight-linux/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/fleetlight/probe.py#L612-L648).
+Verifying the files requires a separate restore test.
 
 Version 20.8.2 animates the paper plane once along its dotted trail in
 the hero and on direct navigation to Contact where the plane is visible.

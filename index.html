@@ -46,7 +46,7 @@
     document.addEventListener("DOMContentLoaded", () => root.classList.remove("enhancing"));
     root.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.8.2" />
+  <meta name="build-version" content="20.8.3" />
   <meta name="description" content="Spiros Raptis, independent software engineer in Thessaloniki. Python automation, API integrations and internal tools for teams that check records by hand." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -82,7 +82,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>Spiros Raptis | Python Automation, API Integrations &amp; Internal Tools</title>
   <link rel="icon" href="assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/site-v2082.css" />
+  <link rel="stylesheet" href="assets/site-v2083.css" />
   <script src="assets/site-v2080.js" defer fetchpriority="high"></script>
   <script src="assets/scroll-v20716.js" defer></script>
 </head>
@@ -188,7 +188,7 @@
       <div class="work-heading">
         <h2 id="work-title">Selected work</h2>
         <div class="work-links">
-          <a class="text-link" href="#process">Room-rate report <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+          <a class="text-link" href="#process">Backup monitoring <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
           <a class="text-link" href="#systems">All projects <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
         </div>
       </div>
@@ -416,37 +416,34 @@
     </section>
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="wrap">
-        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / Process</p><h2 id="process-title">How I’d check room rates</h2></div>
-          <p>Compare each room for the same date and rate plan. In this example, the sales channel adds 15% to the booking system’s rate.</p>
-          <div class="rate-report">
+        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / Process</p><h2 id="process-title">When a nightly backup fails</h2></div>
+          <p>I built Fleetlight to monitor scheduled jobs. In this test, the backup server refuses the connection. If the team has to restore an older copy, it could lose recent work.</p>
+          <div class="job-report">
             <table>
-              <caption>Example report · Synthetic data</caption>
-              <thead><tr><th scope="col">Room</th><th scope="col">101</th><th scope="col">102</th></tr></thead>
+              <caption>Fleetlight for Linux · Test case</caption>
               <tbody>
-                <tr><th scope="row">Booking system</th><td>€100</td><td>€120</td></tr>
-                <tr><th scope="row">Expected (+15%)</th><td>€115</td><td>€138</td></tr>
-                <tr><th scope="row">Sales channel</th><td>€115</td><td>€145</td></tr>
-                <tr><th scope="row">Difference from expected</th><td>€0</td><td>+€7</td></tr>
+                <tr><th scope="row">Scheduled job</th><td>Nightly backup</td></tr>
+                <tr><th scope="row">Consecutive failures</th><td>2</td></tr>
+                <tr><th scope="row">Log entry</th><td><samp lang="en">rsync: connection refused</samp></td></tr>
               </tbody>
             </table>
-            <p><strong>Room 101 matches.</strong> The €15 difference is the 15% markup.</p>
-            <p><strong>Check room 102.</strong> The channel shows €7 more than expected.</p>
+            <p><strong>Restore check:</strong> A successful job doesn’t prove the files are usable. I’d verify that with a separate restore test.</p>
           </div>
         </div>
         <ol class="steps">
-          <li class="step" data-reveal><h3>Agree on the rules</h3><p>We match the room, date and rate plan. You show me which markups apply. We agree on the scope and price of a first test.</p></li>
-          <li class="step" data-reveal><h3>Compare two sources</h3><p>I build a read-only report from two exports or APIs. It separates expected differences from pricing errors and flags missing data.</p></li>
-          <li class="step" data-reveal><h3>Test real examples</h3><p>We compare the report with your manual checks. We look for missed errors and false alarms, and measure how much time the review takes.</p></li>
-          <li class="step" data-reveal><h3>Choose the next step</h3><p>You get the report, a walkthrough and a short guide. You decide which changes need approval and whether you want ongoing monitoring.</p></li>
+          <li class="step" data-reveal><h3>Check the run history</h3><p>I find the last successful backup and count the failures since then. The schedule alone can’t tell me how recent the copy is.</p></li>
+          <li class="step" data-reveal><h3>Flag a persistent failure</h3><p>With alerts enabled, Fleetlight names the failed job if the problem persists beyond the configured delay.</p></li>
+          <li class="step" data-reveal><h3>Follow the error to its source</h3><p>Fleetlight shows the relevant log line when available. Here I’d check whether the backup service is accepting connections.</p></li>
+          <li class="step" data-reveal><h3>Verify the next run</h3><p>An alert can disappear while a retry is still running. I check the finish time and result to confirm the same job succeeded after the failure.</p></li>
         </ol>
         <div class="workflow-review">
           <div>
             <h3>Start with one workflow</h3>
-            <p>If your team compares two systems by hand, I offer a paid review of one recurring check.</p>
+            <p>I offer a paid diagnostic and a targeted repair for one recurring workflow.</p>
           </div>
           <div class="workflow-scope">
-            <p>We agree on the rules, scope and price before I start. Using two sample exports, I build a read-only report that shows which differences are expected, which records are missing and which discrepancies need attention. No live system access is needed.</p>
-            <p>You get the report, a walkthrough and a short guide. If the report is useful, we can scope a live integration or ongoing monitoring separately.</p>
+            <p>We agree on scope, price and acceptance checks before I start. For example: the daily file must arrive by an agreed time, and a missed deadline must trigger an alert.</p>
+            <p>I hand over the fix, test results and a short recovery guide. By separate agreement, I can take responsibility for ongoing monitoring and repairs.</p>
           </div>
           <a class="button button-primary" href="#contact">Discuss your workflow <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
@@ -468,8 +465,8 @@
             <div data-nosnippet>
             <article class="note"><time datetime="2026-12-19">19 DEC 2026</time><div><span class="note-tag">Interview Scope 1.1</span><h3>What did the speaker say before that quote?</h3><p>Open a Greek or English interview from a file, X or YouTube. Jump from a claim to the original recording, replay the surrounding audio and export a review with sources.</p><a class="text-link" href="https://github.com/spirosrap/interview-scope/commit/4125d960196e30af85903691a609ffb369f264ae">View changes <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-19">19 DEC 2026</time><div><span class="note-tag">Performance</span><h3>A second chance for a failed image.</h3><p>If the main illustration fails before the page finishes arriving, the browser can start fetching a smaller one right away. I tested that recovery in Chromium and WebKit across all nine languages.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/58cd08b454ea16d32dbdcc02c6e8df83595ae6a0">View changes <span aria-hidden="true">↗</span></a></div></article>
-            <article class="note"><time datetime="2026-12-19">19 DEC 2026</time><div><span class="note-tag">Workflow review</span><h3>One recurring check, two sample exports.</h3><p>For teams comparing two systems by hand, I offer a paid review of one workflow. The report separates expected differences from missing records and discrepancies, without access to live systems.</p><a class="text-link" href="#process">See the process <span aria-hidden="true">→</span></a></div></article>
-            <article class="note"><time datetime="2026-12-16">16 DEC 2026</time><div><span class="note-tag">Room rates</span><h3>Why a €15 difference is fine but €7 needs a check.</h3><p>In this report with synthetic data, a 15% markup takes room 101 from €100 to €115. Room 102 should cost €138, but the channel lists it at €145. Only the second room needs review.</p><a class="text-link" href="#process">See the sample report <span aria-hidden="true">→</span></a></div></article>
+            <article class="note"><time datetime="2026-12-19">19 DEC 2026</time><div><span class="note-tag">Workflow review</span><h3>One recurring check, two sample exports.</h3><p>I outlined a paid review using two sample exports, without access to live systems.</p><a class="text-link" href="#process">See the process <span aria-hidden="true">→</span></a></div></article>
+            <article class="note"><time datetime="2026-12-16">16 DEC 2026</time><div><span class="note-tag">Process</span><h3>Which differences need attention?</h3><p>I added a worked example to distinguish expected differences from errors worth investigating.</p><a class="text-link" href="#process">See the current example <span aria-hidden="true">→</span></a></div></article>
             <article class="note"><time datetime="2026-12-16">16 DEC 2026</time><div><span class="note-tag">Folio 17.3</span><h3>What did exchange rates change?</h3><p>Overview shows the return in dollars or converts it to euros at today’s rate. To see how exchange rates affected the result, Journey and Learn use the rate on the date of each deposit and withdrawal.</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/cbff4442c0f1e252f85f3e9603998179b5602c0b">View changes <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-16">16 DEC 2026</time><div><span class="note-tag">Performance</span><h3>The page was visible. Why did the test time out?</h3><p>I reproduced a 15-second timeout on the Spanish homepage by withholding two font files. All nine languages now use installed fonts. If the main image stalls for 1.5 seconds, the page tries a smaller one.</p><a class="text-link" href="#browser-qa">See a sample of my browser tests <span aria-hidden="true">→</span></a></div></article>
             <article class="note"><time datetime="2026-12-16">16 DEC 2026</time><div><span class="note-tag">Research</span><h3>Where the Lean proof stops.</h3><p>I used Lean 4 to check a proof about pairs of irreducible polynomials over a field with 729 elements. It covers compositions of quadratics. At that stage, the broader count for all monic polynomials was still unresolved in this project.</p><a class="text-link" href="https://github.com/spirosrap/affine-prime-pairs">Read the research notes <span aria-hidden="true">↗</span></a></div></article>
@@ -660,7 +657,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Updated 25 December 2026 · v20.8.2</span>
+      <span>Updated 25 December 2026 · v20.8.3</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Phone: +1 989 863 7973</a>

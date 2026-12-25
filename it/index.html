@@ -46,7 +46,7 @@
     document.addEventListener("DOMContentLoaded", () => root.classList.remove("enhancing"));
     root.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.8.2" />
+  <meta name="build-version" content="20.8.3" />
   <meta name="description" content="Sviluppo integrazioni in Python, dashboard e strumenti di monitoraggio per chi controlla i dati a mano. Lavoro da Salonicco, in greco e in inglese." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -82,7 +82,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>Spiros Raptis | Automazione con Python, API e strumenti interni</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/site-v2082.css" />
+  <link rel="stylesheet" href="../assets/site-v2083.css" />
   <script src="../assets/site-v2080.js" defer fetchpriority="high"></script>
   <script src="../assets/scroll-v20716.js" defer></script>
 </head>
@@ -188,7 +188,7 @@
       <div class="work-heading">
         <h2 id="work-title">Progetti selezionati</h2>
         <div class="work-links">
-          <a class="text-link" href="#process">Report sulle tariffe <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
+          <a class="text-link" href="#process">Controllo dei backup <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
           <a class="text-link" href="#systems">Tutti i progetti <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a>
         </div>
       </div>
@@ -416,37 +416,34 @@
     </section>
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="wrap">
-        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / Metodo</p><h2 id="process-title">Come verificherei le tariffe delle camere</h2></div>
-          <p>Per ogni camera confrontiamo la stessa data e lo stesso piano tariffario. Il portale applica un ricarico del 15% alla tariffa del gestionale.</p>
-          <div class="rate-report">
+        <div class="section-heading" data-reveal><div><p class="eyebrow">03 / Metodo</p><h2 id="process-title">Quando il backup notturno fallisce</h2></div>
+          <p>Ho creato Fleetlight per monitorare le attività pianificate. In questo test il server di backup rifiuta la connessione. Se il team deve ripristinare una copia precedente, rischia di perdere le ultime modifiche.</p>
+          <div class="job-report">
             <table>
-              <caption>Report di esempio · Dati sintetici</caption>
-              <thead><tr><th scope="col">Camera</th><th scope="col">101</th><th scope="col">102</th></tr></thead>
+              <caption>Fleetlight per Linux · Caso di test</caption>
               <tbody>
-                <tr><th scope="row">Gestionale</th><td>100 €</td><td>120 €</td></tr>
-                <tr><th scope="row">Tariffa attesa (+15%)</th><td>115 €</td><td>138 €</td></tr>
-                <tr><th scope="row">Portale</th><td>115 €</td><td>145 €</td></tr>
-                <tr><th scope="row">Scarto rispetto al previsto</th><td>0 €</td><td>+7 €</td></tr>
+                <tr><th scope="row">Attività pianificata</th><td>Backup notturno</td></tr>
+                <tr><th scope="row">Tentativi falliti di seguito</th><td>2</td></tr>
+                <tr><th scope="row">Riga del log</th><td><samp lang="en">rsync: connection refused</samp></td></tr>
               </tbody>
             </table>
-            <p><strong>Camera 101: tariffa corretta.</strong> I 15 € in più corrispondono al ricarico.</p>
-            <p><strong>Camera 102: da verificare.</strong> Il portale mostra 7 € in più del previsto.</p>
+            <p><strong>Prova di ripristino:</strong> Il successo del processo non garantisce che i file siano utilizzabili. Lo verificherei con una prova di ripristino separata.</p>
           </div>
         </div>
         <ol class="steps">
-          <li class="step" data-reveal><h3>Definiamo le regole</h3><p>Verifichiamo che camera, data e piano tariffario coincidano. Mi spieghi le maggiorazioni e concordiamo cosa includere nella prima prova e quanto costerà.</p></li>
-          <li class="step" data-reveal><h3>Collego le fonti</h3><p>Creo un report in sola lettura da due file o API. Distinguo le differenze previste dagli errori di prezzo e segnalo i dati mancanti.</p></li>
-          <li class="step" data-reveal><h3>Proviamo casi reali</h3><p>Confrontiamo il report con i controlli manuali. Cerchiamo errori sfuggiti e falsi allarmi e misuriamo quanto tempo richiede la verifica.</p></li>
-          <li class="step" data-reveal><h3>Decidi come procedere</h3><p>Ti consegno il report con una breve guida e ti mostro come usarlo. Decidi quali modifiche richiedono approvazione e se vuoi un monitoraggio continuo.</p></li>
+          <li class="step" data-reveal><h3>Controllo la cronologia</h3><p>Cerco l’ultimo backup riuscito e conto i tentativi falliti da allora. La pianificazione da sola non dice quanto sia recente la copia.</p></li>
+          <li class="step" data-reveal><h3>Segnalo i problemi persistenti</h3><p>Se gli avvisi sono attivi e il problema dura oltre il tempo di attesa impostato, Fleetlight indica quale attività è fallita.</p></li>
+          <li class="step" data-reveal><h3>Risalgo alla causa</h3><p>Fleetlight mostra la riga pertinente del log, se disponibile. Qui controllerei se il servizio di backup accetta connessioni.</p></li>
+          <li class="step" data-reveal><h3>Verifico l’esecuzione successiva</h3><p>Controllo che la stessa attività si sia conclusa con successo dopo l’errore. L’avviso può sparire mentre il nuovo tentativo è ancora in corso.</p></li>
         </ol>
         <div class="workflow-review">
           <div>
             <h3>Partiamo da un solo flusso di lavoro</h3>
-            <p>Se il tuo team confronta a mano i dati di due sistemi, offro una revisione a pagamento di un singolo controllo periodico.</p>
+            <p>Offro un intervento a pagamento per diagnosticare e correggere un problema specifico in un solo flusso di lavoro ricorrente.</p>
           </div>
           <div class="workflow-scope">
-            <p>Prima di iniziare, concordiamo le regole, l’ambito del controllo e il prezzo. Da due file di esempio esportati dai sistemi creo un report in sola lettura che mostra quali differenze sono previste, quali record mancano e quali discrepanze richiedono attenzione. Non mi serve l’accesso ai sistemi in produzione.</p>
-            <p>Ti consegno il report e una breve guida e ti mostro come usarlo. Se il report ti è utile, possiamo definire a parte l’ambito di un’integrazione con i sistemi in produzione o di un monitoraggio continuo.</p>
+            <p>Prima di iniziare concordiamo ambito, prezzo e criteri di accettazione. Per esempio, il file giornaliero deve arrivare entro l’ora stabilita. In caso di ritardo deve partire un avviso.</p>
+            <p>Ti consegno la correzione, i risultati dei test e una breve guida al ripristino. Con un accordo separato posso occuparmi anche del monitoraggio e degli interventi successivi.</p>
           </div>
           <a class="button button-primary" href="#contact">Parliamo del tuo flusso di lavoro <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
@@ -468,8 +465,8 @@
             <div data-nosnippet>
             <article class="note"><time datetime="2026-12-19">19 dic 2026</time><div><span class="note-tag">Interview Scope 1.1</span><h3>Che cosa ha detto prima di quella frase?</h3><p>Apri un’intervista in greco o in inglese da un file, da X o da YouTube. Da un’affermazione puoi tornare alla registrazione originale, ascoltare il contesto ed esportare l’analisi con le fonti.</p><a class="text-link" href="https://github.com/spirosrap/interview-scope/commit/4125d960196e30af85903691a609ffb369f264ae">Vedi le modifiche <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-19">19 dic 2026</time><div><span class="note-tag">Prestazioni</span><h3>Se l’immagine principale non si carica.</h3><p>Se il download fallisce prima che arrivi tutta la pagina, il browser può iniziare subito a scaricare un’immagine più piccola. Ho verificato il recupero in Chromium e WebKit in tutte e nove le lingue.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/58cd08b454ea16d32dbdcc02c6e8df83595ae6a0">Vedi le modifiche <span aria-hidden="true">↗</span></a></div></article>
-            <article class="note"><time datetime="2026-12-19">19 dic 2026</time><div><span class="note-tag">Revisione del flusso</span><h3>Un controllo ricorrente, due esportazioni di esempio.</h3><p>Per i team che confrontano due sistemi a mano, offro una revisione a pagamento di un singolo flusso di lavoro. Il report distingue le differenze previste dai dati mancanti e dalle anomalie, senza accedere ai sistemi in produzione.</p><a class="text-link" href="#process">Vedi il processo <span aria-hidden="true">→</span></a></div></article>
-            <article class="note"><time datetime="2026-12-16">16 dic 2026</time><div><span class="note-tag">Tariffe delle camere</span><h3>Perché controllare 7 € di differenza e non 15 €?</h3><p>Nel report di esempio, basato su dati sintetici, la maggiorazione del 15% porta la tariffa della camera 101 da 100 € a 115 €. Per la 102 sono previsti 138 €, ma il canale di vendita indica 145 €. Solo la seconda tariffa va verificata.</p><a class="text-link" href="#process">Vedi il report di esempio <span aria-hidden="true">→</span></a></div></article>
+            <article class="note"><time datetime="2026-12-19">19 dic 2026</time><div><span class="note-tag">Revisione del flusso</span><h3>Un controllo ricorrente, due esportazioni di esempio.</h3><p>Ho presentato una verifica a pagamento basata su due esportazioni di esempio, senza accesso ai sistemi di produzione.</p><a class="text-link" href="#process">Vedi il processo <span aria-hidden="true">→</span></a></div></article>
+            <article class="note"><time datetime="2026-12-16">16 dic 2026</time><div><span class="note-tag">Metodo</span><h3>Quali differenze meritano attenzione?</h3><p>Ho aggiunto un esempio pratico per distinguere le differenze previste dagli errori da approfondire.</p><a class="text-link" href="#process">Vedi l’esempio attuale <span aria-hidden="true">→</span></a></div></article>
             <article class="note"><time datetime="2026-12-16">16 dic 2026</time><div><span class="note-tag">Folio 17.3</span><h3>Quanto ha inciso il cambio sul rendimento?</h3><p>Overview mostra il rendimento in dollari o lo converte in euro al cambio di oggi. Per mostrare l’effetto delle variazioni del cambio, Journey e Learn usano il tasso in vigore alla data di ogni versamento e prelievo.</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/cbff4442c0f1e252f85f3e9603998179b5602c0b">Vedi le modifiche <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-16">16 dic 2026</time><div><span class="note-tag">Prestazioni</span><h3>La pagina era visibile. Perché il test è scaduto?</h3><p>Ho riprodotto il timeout di 15 secondi sulla pagina iniziale in spagnolo lasciando in sospeso due richieste di font. Ora tutte e nove le lingue usano i font del dispositivo. Se l’immagine principale non si carica entro 1,5 secondi, la pagina prova a caricarne una più piccola.</p><a class="text-link" href="#browser-qa">Vedi un esempio dei test nel browser <span aria-hidden="true">→</span></a></div></article>
             <article class="note"><time datetime="2026-12-16">16 dic 2026</time><div><span class="note-tag">Ricerca</span><h3>Fin dove arriva la dimostrazione in Lean?</h3><p>Con Lean 4 ho verificato una dimostrazione sulle coppie di polinomi irriducibili su un campo di 729 elementi. Riguarda le composizioni di polinomi quadratici. In quella fase, il problema generale di conteggio per tutti i polinomi monici restava aperto in questo progetto.</p><a class="text-link" href="https://github.com/spirosrap/affine-prime-pairs">Leggi le note di ricerca <span aria-hidden="true">↗</span></a></div></article>
@@ -660,7 +657,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Aggiornato il 25 dicembre 2026 · v20.8.2</span>
+      <span>Aggiornato il 25 dicembre 2026 · v20.8.3</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Telefono: +1 989 863 7973</a>

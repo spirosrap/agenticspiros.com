@@ -339,15 +339,21 @@ async function checkShowcase(page, route) {
   assert.ok(retained, route + ' moved focus after closing the preview')
 }
 
-async function checkRateReport(page, route, width) {
+async function checkBackupExample(page, route, width) {
   await page.locator('.work-links a[href="#process"]').press('Enter')
   await checkAnchor(page, 'process', route, width)
   await page.waitForFunction(() => document.querySelector('.nav-links a[aria-current]')?.hash === '#process')
-  const rows = await page.locator('.rate-report tbody tr').evaluateAll(rows =>
-    rows.map(row => Array.from(row.querySelectorAll('td'), cell => Number(cell.textContent.replace(/[^0-9+-]/g, ''))))
-  )
-  assert.deepEqual(rows, [[100, 120], [115, 138], [115, 145], [0, 7]], route + ' incorrect example rates')
-  assert.ok(await page.locator('.rate-report caption').isVisible())
+  const report = page.locator('#process .job-report')
+  const caption = await report.locator('caption').innerText()
+  assert.ok(caption.includes('Fleetlight') && caption.includes('Linux'), route + ' missing test case label')
+  assert.equal(await report.locator('th[scope="row"]').count(), 3)
+  // Fleetlight's test_systemd_jobs_end_to_end fixture, not a customer incident.
+  assert.equal(await report.locator('tr:nth-child(2) td').innerText(), '2')
+  assert.equal(await report.locator('samp[lang="en"]').innerText(), 'rsync: connection refused')
+  const fits = await report.evaluate(el => [el, ...el.querySelectorAll('th,td')].every(
+    cell => cell.scrollWidth <= cell.clientWidth + 1
+  ))
+  assert.ok(fits, route + ' clipped backup example at ' + width + 'px')
 }
 
 async function checkWorkflowReview(page, route, width) {
@@ -706,7 +712,7 @@ async function checkSite(playwrightModule) {
             await page.locator('.theme-toggle').click()
           } else {
             await checkHeaderOrder(page, route, width)
-            await checkRateReport(page, route, width)
+            await checkBackupExample(page, route, width)
             await checkWorkflowReview(page, route, width)
             const [id, slug] = width === 390 ? ['plex', 'plex-open'] : ['folio', 'folio']
             const preview = page.locator('#' + id + ' .preview')
