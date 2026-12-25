@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.8.1`.
+Current release: `v20.8.2`.
+
+Version 20.8.2 animates the paper plane once along its dotted trail in
+the hero and on direct navigation to Contact where the plane is visible.
+The existing illustration stays still with reduced motion.
 
 Version 20.8.1 gives the call-to-action buttons asymmetric corners and
 echoes the harbor mark on primary and header actions. The details use

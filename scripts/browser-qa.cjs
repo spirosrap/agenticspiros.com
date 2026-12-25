@@ -107,6 +107,38 @@ async function checkOffscreenCover(page, width) {
   await page.evaluate(() => window.scrollTo(0, 0))
 }
 
+async function checkFlight(context, origin) {
+  const page = await context.newPage()
+  try {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(origin + '/#contact', { waitUntil: 'domcontentloaded' })
+    const animations = () => page.evaluate(() => ['.hero-meta', '.contact-links'].map(selector =>
+      ['::before', '::after'].map(part => getComputedStyle(document.querySelector(selector), part).animationName)))
+    const still = ['none', 'none']
+    const moving = ['trail', 'flight']
+    assert.deepEqual(await animations(), [moving, moving])
+    await page.setViewportSize({ width: 390, height: 844 })
+    assert.deepEqual(await animations(), [moving, still], 'Hidden contact artwork must not animate')
+    const flight = await page.locator('.hero-meta').evaluate(el => {
+      const animation = document.getAnimations().find(a => a.effect.target === el && a.animationName === 'flight')
+      const { duration, delay, iterations } = animation.effect.getTiming()
+      animation.pause()
+      animation.currentTime = delay + duration / 2
+      const transform = () => getComputedStyle(el, '::after').transform
+      const mid = transform()
+      animation.finish()
+      return iterations === 1 && delay + duration <= 5000 && mid !== 'none' && transform() === 'none'
+    })
+    assert.ok(flight, 'The plane must fly once and return to its original position')
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    assert.deepEqual(await animations(), [still, still])
+  } finally {
+    await page.close()
+  }
+}
+
 async function checkCoverPriority(context, origin) {
   const page = await context.newPage()
   try {
@@ -746,6 +778,7 @@ async function checkSite(playwrightModule) {
     await checkEarlyHeroFailure(context, origin, files.pages['/zh/'].html)
     await checkInterruptedHero(context, origin, false)
     await checkInterruptedHero(context, origin, true)
+    await checkFlight(context, origin)
     await checkCoverPriority(context, origin)
     await checkStalledHero(context, origin, 600, 768, 480, { downlink: 10, rtt: 150 }, 450)
     await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 5, rtt: 0 }, 450)
