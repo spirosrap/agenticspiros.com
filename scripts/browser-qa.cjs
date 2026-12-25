@@ -89,9 +89,14 @@ async function checkOffscreenCover(page, width) {
   await page.setViewportSize({ width, height: 844 })
   await page.evaluate(() => document.fonts.ready)
   const cover = page.locator('#folio .preview-image')
+  // Crossing the short-screen breakpoint changes the hero padding.
+  // Measure again at the new height so the cover really is offscreen.
   const height = Math.floor((await cover.boundingBox()).y) - 8
   await page.setViewportSize({ width, height })
+  const adjusted = Math.floor((await cover.boundingBox()).y) - 8
+  if (adjusted < height) await page.setViewportSize({ width, height: adjusted })
   await page.reload({ waitUntil: 'networkidle' })
+  assert.ok((await cover.boundingBox()).y > page.viewportSize().height, 'Cover is already visible')
   const initial = await page.evaluate(() => ({
     hero: document.querySelector('.hero img').currentSrc,
     images: performance.getEntriesByType('resource').filter(r => /\.(avif|webp)$/.test(r.name)).map(r => r.name)
@@ -100,6 +105,32 @@ async function checkOffscreenCover(page, width) {
   await cover.scrollIntoViewIfNeeded()
   await page.waitForFunction(() => document.querySelector('#folio .preview-image img').naturalWidth > 0)
   await page.evaluate(() => window.scrollTo(0, 0))
+}
+
+async function checkCoverPriority(context, origin) {
+  const page = await context.newPage()
+  try {
+    await page.setViewportSize({ width: 1440, height: 1050 })
+    await page.clock.install()
+    await page.clock.pauseAt(new Date(Date.now() + 1000))
+    await page.route(/\/(thermaic|thessaloniki)-/, () => {}) // Stall both sizes.
+    const covers = page.locator('.preview-image img')
+    for (const scroll of [false, true]) {
+      await page.goto(origin, { waitUntil: 'domcontentloaded' })
+      await page.clock.runFor(100)
+      assert.ok((await page.locator('.preview-image').first().boundingBox()).y < 1050, 'Expected covers in view')
+      assert.ok(await covers.evaluateAll(images => images.every(img => !img.currentSrc)),
+        'Project screenshots competed with the pending hero')
+      if (scroll) await page.evaluate(() => window.scrollBy(0, 50))
+      await page.clock.runFor(scroll ? 100 : 1500)
+      await page.waitForFunction(() => {
+        const images = document.querySelectorAll('.preview-image img')
+        return images.length === 3 && Array.from(images).every(img => img.complete && img.naturalWidth)
+      }, null, { polling: 20, timeout: 3000 })
+    }
+  } finally {
+    await page.close()
+  }
 }
 
 async function checkHeroBudget(context, origin, route, width, connection, expected, initial = 'dusk') {
@@ -167,7 +198,7 @@ async function checkDelayedHero(context, origin, mobile) {
       }
     }, theme)
     page.on('request', r => {
-      if (r.url().endsWith('.avif')) requests.push(r.url().split('-').pop())
+      if (/\/(thermaic|thessaloniki)-/.test(r.url())) requests.push(r.url().split('-').pop())
     })
     const visit = async (url, expected, sizes = [expected]) => {
       requests.length = 0
@@ -421,7 +452,7 @@ async function checkEarlyHeroFailure(context, origin, html) {
     })
     const requests = []
     page.on('request', request => {
-      if (request.url().endsWith('.avif')) requests.push(new URL(request.url()).pathname)
+      if (/\/(thermaic|thessaloniki)-/.test(request.url())) requests.push(new URL(request.url()).pathname)
     })
     await page.route('**/*-1560.avif', route => route.abort('failed'))
     const small = '/assets/thermaic-v2011-1120.avif'
@@ -621,6 +652,15 @@ async function checkSite(playwrightModule) {
           return document.documentElement.scrollWidth - innerWidth
         })
         assert.ok(overflow <= 1, route + ' overflows at ' + width + 'px')
+        if (!project) {
+          const covers = await page.locator('.preview').evaluateAll(links => links.map(link => {
+            const box = selector => link.querySelector(selector).getBoundingClientRect()
+            const image = box('.preview-image')
+            return image.height > 0 && box('.preview-label').bottom <= image.top + 1 &&
+              image.bottom <= box('.preview-benefit').top + 1
+          }))
+          assert.deepEqual(covers, [true, true, true], route + ' project cover layout at ' + width + 'px')
+        }
         if (project && width === 320) await checkProjectServices(page)
         if (width === 390 || width === 1440) {
           assert.ok((await page.screenshot()).length > 0)
@@ -701,6 +741,7 @@ async function checkSite(playwrightModule) {
     await checkEarlyHeroFailure(context, origin, files.pages['/zh/'].html)
     await checkInterruptedHero(context, origin, false)
     await checkInterruptedHero(context, origin, true)
+    await checkCoverPriority(context, origin)
     await checkStalledHero(context, origin, 600, 768, 480, { downlink: 10, rtt: 150 }, 450)
     await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 5, rtt: 0 }, 450)
     await checkStalledHero(context, origin, 600, 768, 480, { downlink: 3, rtt: 100 }, 600)

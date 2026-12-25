@@ -3,7 +3,13 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.7.43`.
+Current release: `v20.8.0`.
+
+Version 20.8.0 highlights dashboard design and shows the three featured app
+interfaces before their captions in all nine languages. On an ordinary
+homepage visit, visible covers wait for the waterfront image, a scroll or
+1.5 seconds, whichever comes first. Existing artwork, responsive image
+selection, recovery and system fonts are retained.
 
 Version 20.7.43 updates both independent research summaries and permanent
 project index entries in all nine languages. The Du–Shen–Wang v0.6.0
