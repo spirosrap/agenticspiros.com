@@ -376,7 +376,9 @@ async function checkUpdates(page, route) {
   const updates = page.locator('#updates')
   const qa = page.locator('#browser-qa')
   const stories = updates.locator('.notes-list > .note details.note-detail')
-  assert.equal(await stories.count(), 5)
+  assert.equal(await stories.count(), 8)
+  const process = updates.locator('#workflow-repair a[href="#process"]')
+  assert.equal(await process.count(), 1, route + ' missing workflow example link')
   for (const [id, href] of [
     ['epigraphy-research', 'https://github.com/spirosrap/ai-assisted-greek-epigraphy'],
     ['prime-pair-research', 'https://github.com/spirosrap/affine-prime-pairs'],
@@ -399,6 +401,7 @@ async function checkUpdates(page, route) {
   }
   const archive = updates.locator('.earlier')
   await archive.locator('summary').press('Enter')
+  assert.equal(await archive.locator('time[datetime="2026-12-21"]:visible').count(), 4)
   await archive.locator('a[href="#browser-qa"]').first().press('Enter')
   await qa.locator('.qa-links a').first().waitFor({ state: 'visible' })
   await qa.locator('summary').press('Enter')

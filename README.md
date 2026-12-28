@@ -3,7 +3,14 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.8.3`.
+Current release: `v20.8.4`.
+
+Version 20.8.4 updates “What’s changed” through 28 December in all nine
+languages. The new notes cover CHIMERA voices, the unresolved Agora XV 21
+reading, the marked ARIADNE tiling model, the Fleetlight backup example,
+Fleetlight for Linux 0.19.0, the waterfront design and Folio 19.0.
+The December 21 entries remain under Earlier work. The Folio and Fleetlight
+histories use the same notes as their localized homepages.
 
 Version 20.8.3 replaces the room-rate example in Process across all nine
 languages. The paid offer covers diagnosis and a targeted repair for one
@@ -530,9 +537,9 @@ continues with a services section, three case studies with facts, stack and
 expandable release notes, a four-step process, a dated activity timeline, the
 project index, and an about section with working principles and toolbox.
 
-Featured versions: Fleetlight for Linux 0.16.6, Folio 17.3, Plex Open Web
+Featured versions: Fleetlight for Linux 0.19.0, Folio 19.0, Plex Open Web
 0.26.2, Android 0.23.0 and iOS 1.2.0. The timeline covers work through
-16 December 2026. Older entries sit behind a native disclosure.
+28 December 2026. Older entries sit behind a native disclosure.
 Markets tooling stays explicitly labeled as earlier work.
 
 The site uses installed fonts, responsive local images, and
