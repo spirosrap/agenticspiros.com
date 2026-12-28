@@ -216,9 +216,9 @@ class SearchTests(unittest.TestCase):
                     href = "https://github.com/spirosrap/" + repo
                     self.assertGreaterEqual(sum(link["href"] == href for link in page.anchors), 2)
                 html = self.files[filename].decode()
-                notes = html.split('<div class="notes-list">', 1)[1].split('<details class="earlier">', 1)[0]
+                notes = html.split('<details class="earlier">', 1)[1].split('</details>', 1)[0]
                 # Accept locale-specific thousands separators, but require the
-                # independently verified milestones in every current summary.
+                # independently verified milestones in every archived summary.
                 math_note = notes.split('id="prime-pair-research"', 1)[1].split('</article>', 1)[0]
                 epigraphy_note = notes.split('id="epigraphy-research"', 1)[1].split('</article>', 1)[0]
                 self.assertIn('datetime="2026-12-24"', math_note)
@@ -245,7 +245,9 @@ class SearchTests(unittest.TestCase):
                 if filename in PORTFOLIO_PAGES:
                     expected.extend([("span", "local-time"), ("div", None)])
                     html = self.files[filename].decode()
-                    archive = html.split('<details class="earlier">', 1)[1].split("</details>", 1)[0].strip()
+                    recent, earlier = html.split('<div class="notes-list">', 1)[1].split('<details class="earlier">', 1)
+                    self.assertEqual(recent.count('<article class="note"'), 4)
+                    archive = earlier.split("</details>", 1)[0].strip()
                     self.assertRegex(archive, r'^<summary>[^<]+</summary>\s*<div data-nosnippet>\s*<article')
                     self.assertRegex(archive, r'</article>\s*</div>$')
                 self.assertCountEqual(self.pages[SITE + route].snippet_exclusions, expected)

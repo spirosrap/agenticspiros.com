@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.8.4`.
+Current release: `v20.8.5`.
+
+Version 20.8.5 restores the four newest headlines in “What’s changed” on
+all nine homepages. Keep later additions to four visible entries by moving
+older notes into “Earlier work” with their IDs, dates and links intact.
 
 Version 20.8.4 updates “What’s changed” through 28 December in all nine
 languages. The new notes cover CHIMERA voices, the unresolved Agora XV 21
