@@ -266,13 +266,19 @@ async function checkDelayedHero(context, origin, mobile) {
   }
 }
 
-async function checkStalledHero(context, origin, width, preferred, fallback, connection, deadline) {
+async function checkStalledHero(context, origin, width, preferred, fallback, connection, deadline, wait = 160) {
   const page = await context.newPage()
   try {
     await page.setViewportSize({ width, height: 844 })
-    await page.addInitScript(value => Object.defineProperty(navigator, 'connection', { value }), connection)
+    // Install the clock before supplying navigation timing: it replaces performance.
     await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') })
     await page.clock.pauseAt(new Date('2026-01-01T00:01:00Z'))
+    await page.addInitScript(({ connection, wait }) => {
+      Object.defineProperty(navigator, 'connection', { value: connection })
+      const get = performance.getEntriesByType.bind(performance)
+      performance.getEntriesByType = type => type === 'navigation'
+        ? [{ fetchStart: 10, requestStart: 50, responseStart: 50 + wait }] : get(type)
+    }, { connection, wait })
     let stalled
     // Leave the preferred request pending until the page closes.
     await page.route('**/*-' + preferred + '.avif', route => { stalled = route.request().url() })
@@ -296,6 +302,10 @@ async function checkStalledHero(context, origin, width, preferred, fallback, con
       const image = document.querySelector('.hero-scene img')
       return image.currentSrc === expected && image.complete && image.naturalWidth > 0
     }, expected, { timeout: 8000 })
+    if (fallback > preferred) {
+      assert.equal(await page.evaluate(() => sessionStorage.getItem(artKey)), null,
+        'A larger backup should not set the small-image hint')
+    }
   } finally {
     await page.close()
   }
@@ -524,10 +534,10 @@ async function checkEarlyHeroFailure(context, origin, html) {
   }
 }
 
-async function checkFailedHero(context, origin) {
+async function checkFailedHero(context, origin, width, preferred, fallback) {
   const page = await context.newPage()
   try {
-    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.setViewportSize({ width, height: 900 })
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'connection', { value: { downlink: 10 } })
       localStorage.setItem('portfolio-theme', 'day')
@@ -539,13 +549,15 @@ async function checkFailedHero(context, origin) {
     page.on('request', request => {
       if (/\/(thermaic|thessaloniki)-/.test(request.url())) requests.push(new URL(request.url()).pathname)
     })
-    await page.route('**/*-1560.avif', route => route.abort('failed'))
+    await page.route('**/*-' + preferred + '.avif', route => route.abort('failed'))
+    const prefix = width <= 760 ? '/assets/thessaloniki-mobile-v2011-' : '/assets/thessaloniki-v2011-'
+    const expected = prefix + fallback + '.avif'
     await page.goto(origin + '/es/')
-    await page.waitForFunction(() => {
+    await page.waitForFunction(expected => {
       const hero = document.querySelector('.hero-scene img')
-      return hero.complete && hero.naturalWidth > 0 && hero.currentSrc.endsWith('-1120.avif')
-    }, null, { timeout: 5000 })
-    assert.deepEqual(requests, ['/assets/thessaloniki-v2011-1560.avif', '/assets/thessaloniki-v2011-1120.avif'])
+      return hero.complete && hero.naturalWidth > 0 && hero.currentSrc.endsWith(expected)
+    }, expected, { timeout: 5000 })
+    assert.deepEqual(requests, [prefix + preferred + '.avif', expected])
   } finally {
     await page.close()
   }
@@ -773,6 +785,7 @@ async function checkSite(playwrightModule) {
     await checkHeroBudget(retina, origin, '/es/', 390, { downlink: 3, rtt: 200 }, 480)
     await checkHeroBudget(retina, origin, '/zh/', 390, { downlink: 3, rtt: 100 }, 768, 'day')
     await checkDelayedHero(retina, origin, true)
+    await checkStalledHero(retina, origin, 390, 768, 480, { downlink: 10, rtt: 150 }, 300)
     await retina.close()
     await checkDelayedHero(context, origin, false)
     await checkHeroBudget(context, origin, '/de/', 1440, { saveData: true, downlink: 10 }, 1120)
@@ -793,12 +806,18 @@ async function checkSite(playwrightModule) {
     await checkFlight(context, origin)
     await checkCoverPriority(context, origin)
     await checkStalledHero(context, origin, 600, 768, 480, { downlink: 10, rtt: 150 }, 450)
-    await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 5, rtt: 0 }, 450)
+    await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 5, rtt: 0 }, 300, 200)
+    await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 5, rtt: 0 }, 450, 201)
+    await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 5, rtt: 0 }, 450, 0)
+    await checkStalledHero(context, origin, 390, 480, 768, { downlink: 10, rtt: 0 }, 1000)
+    await checkStalledHero(context, origin, 1024, 1120, 1560, { downlink: 10, rtt: 0 }, 1000)
     await checkStalledHero(context, origin, 600, 768, 480, { downlink: 3, rtt: 100 }, 600)
     await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 5, rtt: 200 }, 600)
     await checkStalledHero(context, origin, 1440, 1560, 1120, { downlink: 10, rtt: 300 }, 1000)
     await checkStalledHero(context, origin, 600, 768, 480, undefined, 1000)
-    await checkFailedHero(context, origin)
+    await checkFailedHero(context, origin, 1440, 1560, 1120)
+    await checkFailedHero(context, origin, 390, 480, 768)
+    await checkFailedHero(context, origin, 1024, 1120, 1560)
     assert.deepEqual(errors, [])
     console.log('Passed ' + checked + ' layouts across ' + Object.keys(files.pages).length + ' pages in Chromium ' + browser.version())
   } finally {

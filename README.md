@@ -3,7 +3,20 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.8.5`.
+Current release: `v20.8.6`.
+
+Version 20.8.6 starts a same-theme backup after 300 ms instead of 450 ms
+on phones up to 480 CSS pixels and desktops up to 1440 when the browser
+reports at least 5 Mbps, at most 150 ms RTT and a positive document
+request-to-first-byte time of at most 200 ms. The original can still win.
+This can add a request on a borderline delay or show a lower-resolution
+image when the backup wins.
+
+When responsive selection already calls for the smallest file, recovery
+uses the next size up instead of requesting the stalled file again.
+It waits a full second before spending those extra bytes, but explicit
+errors still trigger immediate recovery. Data Saver and constrained
+connections using the single lightweight image do not race a second file.
 
 Version 20.8.5 restores the four newest headlines in “What’s changed” on
 all nine homepages. Keep later additions to four visible entries by moving

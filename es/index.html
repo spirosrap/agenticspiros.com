@@ -21,8 +21,12 @@
       try { preferSmall = Number(sessionStorage.getItem(artKey)) > Date.now(); } catch {}
     }
     const artBase = "../assets/" + (theme === "day" ? "thessaloniki" : "thermaic") + (mobile ? "-mobile-v2011-" : "-v2011-");
-    const sources = (mobile ? [480, 768] : [1120, 1560, 1920]).map(w => artBase + w + ".avif " + w + "w");
-    const alternateArt = sources[preferSmall ? 1 : 0];
+    const widths = mobile ? [480, 768] : [1120, 1560, 1920];
+    const sources = widths.map(w => artBase + w + ".avif " + w + "w");
+    // Match imageSizes when the browser hasn't exposed the pending image URL yet.
+    const slotWidth = mobile ? innerWidth : innerWidth >= 1900 ? 1760 : innerWidth * 0.94;
+    const smallFirst = preferSmall || slotWidth * devicePixelRatio <= widths[0];
+    const alternateArt = sources[smallFirst ? 1 : 0];
     const preload = document.createElement("link");
     preload.rel = "preload";
     preload.as = "image";
@@ -46,7 +50,7 @@
     document.addEventListener("DOMContentLoaded", () => root.classList.remove("enhancing"));
     root.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.8.5" />
+  <meta name="build-version" content="20.8.6" />
   <meta name="description" content="Desarrollo integraciones en Python, paneles e instrumentos de supervisión para equipos que cotejan datos a mano. Trabajo desde Salónica en griego e inglés." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -157,7 +161,7 @@
           }
           document.currentScript.before(picture);
         </script>
-        <script src="../assets/hero-v20740.js" defer></script>
+        <script src="../assets/hero-v2086.js" defer></script>
         <noscript>
           <picture aria-hidden="true">
             <source type="image/avif" media="(max-width: 760px)" srcset="../assets/thermaic-mobile-v2011-480.avif 480w, ../assets/thermaic-mobile-v2011-768.avif 768w" sizes="100vw" />
@@ -664,7 +668,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 Spiros Raptis</span>
-      <span>Actualizado el 28 de diciembre de 2026 · v20.8.5</span>
+      <span>Actualizado el 28 de diciembre de 2026 · v20.8.6</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">Teléfono: +1 989 863 7973</a>
