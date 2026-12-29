@@ -50,7 +50,7 @@
     document.addEventListener("DOMContentLoaded", () => root.classList.remove("enhancing"));
     root.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.9.0" />
+  <meta name="build-version" content="20.9.1" />
   <meta name="description" content="システム間のデータ照合を自動化し、ダッシュボードや監視ツールを開発します。ギリシャのテッサロニキを拠点に、英語とギリシャ語で直接対応します。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -86,8 +86,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>スピロス・ラプティス｜Pythonによる業務自動化・API連携・社内ツール開発</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/site-v2090.css" />
-  <script src="../assets/site-v2090.js" defer fetchpriority="high"></script>
+  <link rel="stylesheet" href="../assets/site-v2091.css" />
+  <script src="../assets/site-v2091.js" defer fetchpriority="high"></script>
   <script src="../assets/scroll-v20716.js" defer></script>
 </head>
 <body>
@@ -457,13 +457,15 @@
       <div class="wrap notes-layout">
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / 最近の取り組み</p><h2 id="updates-title">最近の変更点</h2><p>最近のリリース、研究の取り組み、結果の根拠を紹介します。</p></div>
         <div class="notes-list">
+          <article class="note" id="living-harbour"><time datetime="2026-12-29">2026年12月29日</time><div><span class="note-tag">このサイト</span><details class="note-detail"><summary><h3>Living Harbour：昼と夕暮れを切り替え。</h3></summary><p>テッサロニキの空に浮かぶ太陽を押すと、昼と夕暮れが切り替わります。水面に触れると波紋が広がり、パソコンではお問い合わせ欄が画面に入ると紙飛行機が一度だけ飛びます。動きを減らす設定では、どちらも動きません。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/d750655dc604d77577fcdeb228e5e85917b97d25">変更内容を見る <span aria-hidden="true">↗</span></a></details></div></article>
+          <article class="note" id="skyline-recovery"><time datetime="2026-12-28">2026年12月28日</time><div><span class="note-tag">表示速度</span><details class="note-detail"><summary><h3>街並みの画像の読み込みが止まったら？</h3></summary><p>ダウンロードが滞った場合、最初のリクエストを取り消さずに、同じイラストを別の解像度でも取得できます。選んだテーマを維持したまま、先に読み込めた画像を表示します。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/a0bc8be54f46781e9b7677f82eefa6cf94f37b93">変更内容を見る <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note" id="chimera-voices"><time datetime="2026-12-28">2026年12月28日</time><div><span class="note-tag">CHIMERA</span><details class="note-detail"><summary><h3>音声プリセットとカリフォルニア英語に対応。</h3></summary><p>開発元の音声プリセットとカリフォルニア英語を取り込みました。新しい発音には独自のリズムを使い、標準の音声は従来のままにしました。</p><a class="text-link" href="https://github.com/spirosrap/chimera-song-mouth/blob/3aa522b3860c3d595333403e5d081bb0ef5d90b0/UPSTREAM.md#latest-synchronization">統合の記録 <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note" id="agora-roster"><time datetime="2026-12-28">2026年12月28日</time><div><span class="note-tag">独立研究</span><details class="note-detail"><summary><h3>アテナイの碑文の欠損箇所に合う二つの名前。</h3></summary><p>史料と公刊された「Agora XV 21」の写真を照合しました。どちらの名前とも断定できないため、翻刻では欠損箇所をそのまま残しました。</p><a class="text-link" href="https://github.com/spirosrap/ai-assisted-greek-epigraphy/blob/834c681dd1bbf4be0db99395ad643d36f68d0f1e/cases/batch-attic-rosters.md#ar05--lamptrai-list-exact-five-letter-gap-candidate-230892">調査記録を読む <span aria-hidden="true">↗</span></a></details></div></article>
-          <article class="note" id="ariadne-tilings"><time datetime="2026-12-26">2026年12月26日</time><div><span class="note-tag">ARIADNE</span><details class="note-detail"><summary><h3>平行移動の周期を持たないタイリング。</h3></summary><p>印を付けた4次元のタイルで固定格子を敷き詰められ、条件を満たすどの敷き詰め方にもゼロでない平行移動周期がないことを Lean で検証しました。印と格子が前提であり、形だけで同じ結果が得られると示したわけではありません。</p><a class="text-link" href="https://github.com/spirosrap/aperiodic-tilings/blob/b76728eb8fc3b15c0eeb440861579b689cb0f796/lean/F129/FINAL-THEOREM.md">定理と適用範囲 <span aria-hidden="true">↗</span></a></details></div></article>
-          <article class="note" id="workflow-repair"><time datetime="2026-12-25">2026年12月25日</time><div><span class="note-tag">進め方</span><details class="note-detail"><summary><h3>通知が消えたら、バックアップは完了？</h3></summary><p>Fleetlight のテストでは、再試行中に通知が消える場合があります。定期業務を一つに絞った有償の修正についても、事前に決める確認項目と復旧手順書を含めて説明しています。</p><a class="text-link" href="#process">進め方を見る <span aria-hidden="true">→</span></a></details></div></article>
           <details class="earlier">
             <summary>以前の取り組み</summary>
             <div data-nosnippet>
+            <article class="note" id="ariadne-tilings"><time datetime="2026-12-26">2026年12月26日</time><div><span class="note-tag">ARIADNE</span><h3>平行移動の周期を持たないタイリング。</h3><p>印を付けた4次元のタイルで固定格子を敷き詰められ、条件を満たすどの敷き詰め方にもゼロでない平行移動周期がないことを Lean で検証しました。印と格子が前提であり、形だけで同じ結果が得られると示したわけではありません。</p><a class="text-link" href="https://github.com/spirosrap/aperiodic-tilings/blob/b76728eb8fc3b15c0eeb440861579b689cb0f796/lean/F129/FINAL-THEOREM.md">定理と適用範囲 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note" id="workflow-repair"><time datetime="2026-12-25">2026年12月25日</time><div><span class="note-tag">進め方</span><h3>通知が消えたら、バックアップは完了？</h3><p>Fleetlight のテストでは、再試行中に通知が消える場合があります。定期業務を一つに絞った有償の修正についても、事前に決める確認項目と復旧手順書を含めて説明しています。</p><a class="text-link" href="#process">進め方を見る <span aria-hidden="true">→</span></a></div></article>
             <article class="note" id="fleetlight-queue"><time datetime="2026-12-25">2026年12月25日</time><div><span class="note-tag">Fleetlight 0.19.0</span><h3>キューの一時停止と障害を区別。</h3><p>Linux 版 Fleetlight で選択中のサーバーとキューの状態を確認できます。意図的な一時停止では警告を出さず、情報が古い場合や状態の確認に失敗した場合には警告します。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
             <article class="note" id="waterfront-design"><time datetime="2026-12-25">2026年12月25日</time><div><span class="note-tag">このサイト</span><h3>アプリの画面を主役に、港の風景を細部に。</h3><p>プロジェクトのカードで最初にアプリの画面が見えるようにしました。ボタンには港のロゴをあしらい、紙飛行機は点線に沿って一度だけ飛びます。動きを減らす設定では静止します。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/compare/3798efd8acee71d767ce8c7f30ef57c255056048...d0b971f2208b585dde05e256c90e412d255b4bfe">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
             <article class="note" id="folio-notifications"><time datetime="2026-12-25">2026年12月25日</time><div><span class="note-tag">Folio 19.0</span><h3>スマートフォンに届く Folio の通知を選択。</h3><p>ペアリングした端末ごとに、株価アラートのみ、受信箱の全メッセージ、通知なしのいずれかを選べます。スマートフォンとパソコンのどちらからでも変更できます。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/860e036b496a35fd49c6c6ae136c5d4257c58c46">変更内容を見る <span aria-hidden="true">↗</span></a></div></article>
@@ -669,7 +671,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 スピロス・ラプティス</span>
-      <span>最終更新 2026年12月29日 · v20.9.0</span>
+      <span>最終更新 2026年12月29日 · v20.9.1</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">電話 +1 989 863 7973</a>

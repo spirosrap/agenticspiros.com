@@ -107,6 +107,24 @@ async function checkOffscreenCover(page, width) {
   await page.evaluate(() => window.scrollTo(0, 0))
 }
 
+async function checkStarfield(page) {
+  const sky = page.locator('.skyfield')
+  await sky.waitFor()
+  const bounds = () => sky.locator('i').evaluateAll(stars => stars.map(star => {
+    const { x, y, width, height } = star.getBoundingClientRect()
+    return [x, y, width, height]
+  }))
+  const before = await bounds()
+  assert.ok(before.length > 0)
+  await page.mouse.move(1250, 180, { steps: 6 })
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  assert.deepEqual(await bounds(), before, 'Hover must not shift or resize the stars')
+  const fades = await sky.evaluate(el => el.getAnimations({ subtree: true }).map(animation =>
+    animation.effect.getKeyframes().map(frame => Number(frame.opacity))))
+  assert.ok(fades.length > 0 && fades.every(values => Math.max(...values) - Math.min(...values) <= 0.2),
+    'The stars should only change brightness subtly')
+}
+
 async function checkFlight(context, origin) {
   const page = await context.newPage()
   try {
@@ -138,7 +156,9 @@ async function checkFlight(context, origin) {
     await page.setViewportSize({ width: 1440, height: 900 })
 
     // A fresh document without a fragment must also fly on an ordinary scroll.
+    await page.evaluate(() => localStorage.setItem('portfolio-theme', 'dusk'))
     await page.goto(origin + '/?scroll')
+    await checkStarfield(page)
     assert.deepEqual((await animations())[1], still, 'The contact plane started offscreen')
     await page.locator('.contact-links').scrollIntoViewIfNeeded()
     await waitForContactFlight()
@@ -154,6 +174,7 @@ async function checkFlight(context, origin) {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.reload()
     assert.deepEqual(await animations(), [still, still])
+    assert.equal(await page.locator('.skyfield').evaluate(el => el.getAnimations({ subtree: true }).length), 0)
   } finally {
     await page.close()
   }

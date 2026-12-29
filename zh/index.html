@@ -50,7 +50,7 @@
     document.addEventListener("DOMContentLoaded", () => root.classList.remove("enhancing"));
     root.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.9.0" />
+  <meta name="build-version" content="20.9.1" />
   <meta name="description" content="我用 Python 对接系统，为需要手动核对数据的团队开发仪表盘和监控工具。我在希腊塞萨洛尼基工作，可以直接用英语或希腊语与您沟通。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -86,8 +86,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>斯皮罗斯·拉普蒂斯（Spiros Raptis）｜Python 自动化、API 集成与内部工具</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/site-v2090.css" />
-  <script src="../assets/site-v2090.js" defer fetchpriority="high"></script>
+  <link rel="stylesheet" href="../assets/site-v2091.css" />
+  <script src="../assets/site-v2091.js" defer fetchpriority="high"></script>
   <script src="../assets/scroll-v20716.js" defer></script>
 </head>
 <body>
@@ -457,13 +457,15 @@
       <div class="wrap notes-layout">
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / 近期工作</p><h2 id="updates-title">最近更新</h2><p>近期发布、研究工作以及支持结果的证据。</p></div>
         <div class="notes-list">
+          <article class="note" id="living-harbour"><time datetime="2026-12-29">2026年12月29日</time><div><span class="note-tag">本站</span><details class="note-detail"><summary><h3>Living Harbour：从白昼到黄昏</h3></summary><p>轻点塞萨洛尼基上空的太阳，就能在白昼和黄昏之间切换。触碰水面会泛起涟漪。在电脑上，当联系栏进入视野时，纸飞机会飞一次。开启“减少动态效果”后，水面和纸飞机都会保持静止。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/d750655dc604d77577fcdeb228e5e85917b97d25">查看改动 <span aria-hidden="true">↗</span></a></details></div></article>
+          <article class="note" id="skyline-recovery"><time datetime="2026-12-28">2026年12月28日</time><div><span class="note-tag">加载性能</span><details class="note-detail"><summary><h3>城市风景图加载到一半卡住了怎么办？</h3></summary><p>如果下载停滞，页面可以在保留原请求的同时，尝试加载同一幅插画的另一种分辨率版本。哪个版本先加载完成，就显示哪个，所选主题不变。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/a0bc8be54f46781e9b7677f82eefa6cf94f37b93">查看改动 <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note" id="chimera-voices"><time datetime="2026-12-28">2026年12月28日</time><div><span class="note-tag">CHIMERA</span><details class="note-detail"><summary><h3>新增预设人声和加州英语。</h3></summary><p>我整合了上游项目的预设人声和加州英语模式。新发音保留了自己的节奏，默认人声仍与之前相同。</p><a class="text-link" href="https://github.com/spirosrap/chimera-song-mouth/blob/3aa522b3860c3d595333403e5d081bb0ef5d90b0/UPSTREAM.md#latest-synchronization">查看整合记录 <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note" id="agora-roster"><time datetime="2026-12-28">2026年12月28日</time><div><span class="note-tag">独立研究</span><details class="note-detail"><summary><h3>雅典碑文的缺字处有两个可能的人名。</h3></summary><p>我对照了史料和已发表的 Agora XV 21 碑文照片。两个名字都无法确认，因此我在转录时保留了缺文。</p><a class="text-link" href="https://github.com/spirosrap/ai-assisted-greek-epigraphy/blob/834c681dd1bbf4be0db99395ad643d36f68d0f1e/cases/batch-attic-rosters.md#ar05--lamptrai-list-exact-five-letter-gap-candidate-230892">查看研究记录 <span aria-hidden="true">↗</span></a></details></div></article>
-          <article class="note" id="ariadne-tilings"><time datetime="2026-12-26">2026年12月26日</time><div><span class="note-tag">ARIADNE</span><details class="note-detail"><summary><h3>无法通过平移重复的铺砌。</h3></summary><p>Lean 验证了带标记的四维砖可以铺满固定网格，而且任何符合规则的铺砌都没有非零平移周期。证明依赖标记和网格，并未证明仅靠形状就能得到同样的结果。</p><a class="text-link" href="https://github.com/spirosrap/aperiodic-tilings/blob/b76728eb8fc3b15c0eeb440861579b689cb0f796/lean/F129/FINAL-THEOREM.md">查看定理和适用范围 <span aria-hidden="true">↗</span></a></details></div></article>
-          <article class="note" id="workflow-repair"><time datetime="2026-12-25">2026年12月25日</time><div><span class="note-tag">合作流程</span><details class="note-detail"><summary><h3>告警消失了，备份就完成了吗？</h3></summary><p>Fleetlight 的测试展示了为什么重试尚未完成，告警就可能消失。我也说明了付费修复的范围：聚焦一项重复执行的工作流程，事先约定验收标准，并交付恢复指南。</p><a class="text-link" href="#process">查看流程 <span aria-hidden="true">→</span></a></details></div></article>
           <details class="earlier">
             <summary>更早的工作</summary>
             <div data-nosnippet>
+            <article class="note" id="ariadne-tilings"><time datetime="2026-12-26">2026年12月26日</time><div><span class="note-tag">ARIADNE</span><h3>无法通过平移重复的铺砌。</h3><p>Lean 验证了带标记的四维砖可以铺满固定网格，而且任何符合规则的铺砌都没有非零平移周期。证明依赖标记和网格，并未证明仅靠形状就能得到同样的结果。</p><a class="text-link" href="https://github.com/spirosrap/aperiodic-tilings/blob/b76728eb8fc3b15c0eeb440861579b689cb0f796/lean/F129/FINAL-THEOREM.md">查看定理和适用范围 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note" id="workflow-repair"><time datetime="2026-12-25">2026年12月25日</time><div><span class="note-tag">合作流程</span><h3>告警消失了，备份就完成了吗？</h3><p>Fleetlight 的测试展示了为什么重试尚未完成，告警就可能消失。我也说明了付费修复的范围：聚焦一项重复执行的工作流程，事先约定验收标准，并交付恢复指南。</p><a class="text-link" href="#process">查看流程 <span aria-hidden="true">→</span></a></div></article>
             <article class="note" id="fleetlight-queue"><time datetime="2026-12-25">2026年12月25日</time><div><span class="note-tag">Fleetlight 0.19.0</span><h3>队列暂停不代表发生故障。</h3><p>Fleetlight Linux 版显示所选服务器和队列状态。主动暂停不会触发告警，但数据过期或状态检查失败时仍会发出警告。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0">查看变更 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note" id="waterfront-design"><time datetime="2026-12-25">2026年12月25日</time><div><span class="note-tag">本站</span><h3>让应用界面更醒目，把海港融入细节。</h3><p>项目卡片优先展示应用界面，按钮呼应了海港标志。纸飞机沿虚线飞行一次；开启减少动态效果后，它会保持静止。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/compare/3798efd8acee71d767ce8c7f30ef57c255056048...d0b971f2208b585dde05e256c90e412d255b4bfe">查看变更 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note" id="folio-notifications"><time datetime="2026-12-25">2026年12月25日</time><div><span class="note-tag">Folio 19.0</span><h3>选择要在手机上接收的 Folio 通知。</h3><p>每部配对手机都能单独设置为只接收价格提醒、接收所有收件箱消息或关闭通知。在手机或电脑上都能更改此设置。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/860e036b496a35fd49c6c6ae136c5d4257c58c46">查看变更 <span aria-hidden="true">↗</span></a></div></article>
@@ -668,7 +670,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 斯皮罗斯·拉普蒂斯</span>
-      <span>更新于 2026 年 12 月 29 日 · v20.9.0</span>
+      <span>更新于 2026 年 12 月 29 日 · v20.9.1</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">电话：+1 989 863 7973</a>

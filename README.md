@@ -3,7 +3,13 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.9.0`.
+Current release: `v20.9.1`.
+
+Version 20.9.1 adds Living Harbour and the homepage image fallback to
+“What’s changed” in all nine languages. The four newest headlines remain
+visible. The ARIADNE tiling and Fleetlight backup notes are in Earlier work.
+The stars stay fixed when the pointer moves. Only the larger stars vary
+slightly in brightness, and only when motion is enabled.
 
 Version 20.9.0 brings Living Harbour to all nine homepages. The daylight
 and dusk illustrations double as theme controls. The hover shade and hit

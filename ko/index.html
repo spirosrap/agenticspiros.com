@@ -50,7 +50,7 @@
     document.addEventListener("DOMContentLoaded", () => root.classList.remove("enhancing"));
     root.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.9.0" />
+  <meta name="build-version" content="20.9.1" />
   <meta name="description" content="데이터를 직접 대조하는 팀을 위해 Python으로 시스템을 연동하고 대시보드와 모니터링 도구를 만듭니다. 그리스 테살로니키에서 영어와 그리스어로 직접 소통합니다." />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -86,8 +86,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <title>스피로스 랍티스 | Python 업무 자동화, API 연동, 사내 도구 개발</title>
   <link rel="icon" href="../assets/harbor-v20.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../assets/site-v2090.css" />
-  <script src="../assets/site-v2090.js" defer fetchpriority="high"></script>
+  <link rel="stylesheet" href="../assets/site-v2091.css" />
+  <script src="../assets/site-v2091.js" defer fetchpriority="high"></script>
   <script src="../assets/scroll-v20716.js" defer></script>
 </head>
 <body>
@@ -457,13 +457,15 @@
       <div class="wrap notes-layout">
         <div class="notes-intro" data-reveal><p class="eyebrow">04 / 최근 작업</p><h2 id="updates-title">달라진 점</h2><p>최근 릴리스와 연구 과정, 그리고 결과를 뒷받침하는 근거를 소개합니다.</p></div>
         <div class="notes-list">
+          <article class="note" id="living-harbour"><time datetime="2026-12-29">2026년 12월 29일</time><div><span class="note-tag">이 사이트</span><details class="note-detail"><summary><h3>Living Harbour: 한낮에서 해 질 녘으로</h3></summary><p>테살로니키 하늘의 해를 누르면 낮과 해 질 녘 풍경이 번갈아 나타납니다. 수면을 터치하면 물결이 퍼지고, 컴퓨터에서는 연락처 영역이 화면에 들어올 때 종이비행기가 한 번 날아갑니다. 동작 줄이기를 켜면 두 효과 모두 멈춥니다.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/d750655dc604d77577fcdeb228e5e85917b97d25">변경 내용 보기 <span aria-hidden="true">↗</span></a></details></div></article>
+          <article class="note" id="skyline-recovery"><time datetime="2026-12-28">2026년 12월 28일</time><div><span class="note-tag">로딩 속도</span><details class="note-detail"><summary><h3>도시 전경 이미지가 로딩 중에 멈추면?</h3></summary><p>다운로드가 지연되면 첫 요청을 취소하지 않고 같은 그림을 다른 해상도로도 요청할 수 있습니다. 선택한 테마는 그대로 유지하고 먼저 불러온 이미지를 표시합니다.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/a0bc8be54f46781e9b7677f82eefa6cf94f37b93">변경 내용 보기 <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note" id="chimera-voices"><time datetime="2026-12-28">2026년 12월 28일</time><div><span class="note-tag">CHIMERA</span><details class="note-detail"><summary><h3>음성 프리셋과 캘리포니아 영어를 추가했습니다.</h3></summary><p>원본 프로젝트의 음성 프리셋과 캘리포니아 영어를 통합했습니다. 새 발음은 고유한 리듬을 유지하고 기본 음성은 그대로입니다.</p><a class="text-link" href="https://github.com/spirosrap/chimera-song-mouth/blob/3aa522b3860c3d595333403e5d081bb0ef5d90b0/UPSTREAM.md#latest-synchronization">통합 기록 보기 <span aria-hidden="true">↗</span></a></details></div></article>
           <article class="note" id="agora-roster"><time datetime="2026-12-28">2026년 12월 28일</time><div><span class="note-tag">독립 연구</span><details class="note-detail"><summary><h3>아테네 비문의 빈자리에 들어맞는 두 이름.</h3></summary><p>두 이름을 사료와 출판된 Agora XV 21 사진에 대조했습니다. 어느 쪽도 확정할 수 없어 전사본에는 빈칸을 그대로 남겼습니다.</p><a class="text-link" href="https://github.com/spirosrap/ai-assisted-greek-epigraphy/blob/834c681dd1bbf4be0db99395ad643d36f68d0f1e/cases/batch-attic-rosters.md#ar05--lamptrai-list-exact-five-letter-gap-candidate-230892">조사 기록 보기 <span aria-hidden="true">↗</span></a></details></div></article>
-          <article class="note" id="ariadne-tilings"><time datetime="2026-12-26">2026년 12월 26일</time><div><span class="note-tag">ARIADNE</span><details class="note-detail"><summary><h3>평행 이동으로 반복되지 않는 타일링.</h3></summary><p>표시가 있는 4차원 타일로 고정 격자를 채울 수 있으며, 규칙에 맞는 어떤 배치도 영벡터가 아닌 평행 이동으로 반복되지 않음을 Lean으로 검증했습니다. 표시와 격자를 전제로 한 증명이며 모양만으로 충분하다는 뜻은 아닙니다.</p><a class="text-link" href="https://github.com/spirosrap/aperiodic-tilings/blob/b76728eb8fc3b15c0eeb440861579b689cb0f796/lean/F129/FINAL-THEOREM.md">정리와 한계 보기 <span aria-hidden="true">↗</span></a></details></div></article>
-          <article class="note" id="workflow-repair"><time datetime="2026-12-25">2026년 12월 25일</time><div><span class="note-tag">진행 방식</span><details class="note-detail"><summary><h3>알림이 사라지면 백업이 끝난 걸까요?</h3></summary><p>Fleetlight 테스트에서 재시도가 끝나기 전에 알림이 사라질 수 있는 이유를 보여 드립니다. 반복 업무 한 가지를 대상으로 한 유료 수정의 범위와 사전에 합의할 검수 기준, 복구 지침도 설명합니다.</p><a class="text-link" href="#process">진행 과정 보기 <span aria-hidden="true">→</span></a></details></div></article>
           <details class="earlier">
             <summary>이전 작업</summary>
             <div data-nosnippet>
+            <article class="note" id="ariadne-tilings"><time datetime="2026-12-26">2026년 12월 26일</time><div><span class="note-tag">ARIADNE</span><h3>평행 이동으로 반복되지 않는 타일링.</h3><p>표시가 있는 4차원 타일로 고정 격자를 채울 수 있으며, 규칙에 맞는 어떤 배치도 영벡터가 아닌 평행 이동으로 반복되지 않음을 Lean으로 검증했습니다. 표시와 격자를 전제로 한 증명이며 모양만으로 충분하다는 뜻은 아닙니다.</p><a class="text-link" href="https://github.com/spirosrap/aperiodic-tilings/blob/b76728eb8fc3b15c0eeb440861579b689cb0f796/lean/F129/FINAL-THEOREM.md">정리와 한계 보기 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note" id="workflow-repair"><time datetime="2026-12-25">2026년 12월 25일</time><div><span class="note-tag">진행 방식</span><h3>알림이 사라지면 백업이 끝난 걸까요?</h3><p>Fleetlight 테스트에서 재시도가 끝나기 전에 알림이 사라질 수 있는 이유를 보여 드립니다. 반복 업무 한 가지를 대상으로 한 유료 수정의 범위와 사전에 합의할 검수 기준, 복구 지침도 설명합니다.</p><a class="text-link" href="#process">진행 과정 보기 <span aria-hidden="true">→</span></a></div></article>
             <article class="note" id="fleetlight-queue"><time datetime="2026-12-25">2026년 12월 25일</time><div><span class="note-tag">Fleetlight 0.19.0</span><h3>대기열 일시 정지와 장애를 구분합니다.</h3><p>Linux용 Fleetlight에서 선택한 서버와 대기열 상태를 확인할 수 있습니다. 의도적으로 일시 정지하면 경고하지 않지만, 데이터가 오래됐거나 상태 확인에 실패하면 경고합니다.</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0">변경 사항 보기 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note" id="waterfront-design"><time datetime="2026-12-25">2026년 12월 25일</time><div><span class="note-tag">이 사이트</span><h3>앱 화면을 앞에 두고 항구의 모습을 담았습니다.</h3><p>프로젝트 카드에 앱 화면을 먼저 배치했습니다. 버튼에는 항구 로고를 반영했고 종이비행기는 점선을 따라 한 번만 날아갑니다. 동작 줄이기를 켜면 움직이지 않습니다.</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/compare/3798efd8acee71d767ce8c7f30ef57c255056048...d0b971f2208b585dde05e256c90e412d255b4bfe">변경 사항 보기 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note" id="folio-notifications"><time datetime="2026-12-25">2026년 12월 25일</time><div><span class="note-tag">Folio 19.0</span><h3>휴대전화로 받을 Folio 알림을 선택하세요.</h3><p>연결된 휴대전화마다 주가 알림만 받거나, 받은 편지함의 모든 메시지를 받거나, 알림을 끌 수 있습니다. 휴대전화와 컴퓨터 어디서든 변경할 수 있습니다.</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/860e036b496a35fd49c6c6ae136c5d4257c58c46">변경 사항 보기 <span aria-hidden="true">↗</span></a></div></article>
@@ -669,7 +671,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 스피로스 랍티스</span>
-      <span>2026년 12월 29일 업데이트 · v20.9.0</span>
+      <span>2026년 12월 29일 업데이트 · v20.9.1</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">전화 +1 989 863 7973</a>
