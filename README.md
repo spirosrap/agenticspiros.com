@@ -3,7 +3,17 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.8.6`.
+Current release: `v20.9.0`.
+
+Version 20.9.0 brings Living Harbour to all nine homepages. The daylight
+and dusk illustrations double as theme controls. The hover shade and hit
+area follow the visible sun, clear of the White Tower and the ridge.
+Reflections reuse a strip of the current image and pause out of view.
+No additional image, font or library downloads are needed.
+
+On desktop, the Contact plane flies once when the section comes into view
+by scrolling or by link. Reduced motion keeps the scene and planes still.
+The header theme control remains available independently of the artwork.
 
 Version 20.8.6 starts a same-theme backup after 300 ms instead of 450 ms
 on phones up to 480 CSS pixels and desktops up to 1440 when the browser

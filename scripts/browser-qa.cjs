@@ -110,17 +110,21 @@ async function checkOffscreenCover(page, width) {
 async function checkFlight(context, origin) {
   const page = await context.newPage()
   try {
+    page.setDefaultTimeout(5000)
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto(origin + '/#contact', { waitUntil: 'domcontentloaded' })
     const animations = () => page.evaluate(() => ['.hero-meta', '.contact-links'].map(selector =>
       ['::before', '::after'].map(part => getComputedStyle(document.querySelector(selector), part).animationName)))
+    const waitForContactFlight = () => page.waitForFunction(() =>
+      getComputedStyle(document.querySelector('.contact-links'), '::after').animationName === 'flight')
     const still = ['none', 'none']
     const moving = ['trail', 'flight']
+    await waitForContactFlight()
     assert.deepEqual(await animations(), [moving, moving])
     await page.setViewportSize({ width: 390, height: 844 })
     assert.deepEqual(await animations(), [moving, still], 'Hidden contact artwork must not animate')
-    const flight = await page.locator('.hero-meta').evaluate(el => {
+    const finishFlight = selector => page.locator(selector).evaluate(el => {
       const animation = document.getAnimations().find(a => a.effect.target === el && a.animationName === 'flight')
       const { duration, delay, iterations } = animation.effect.getTiming()
       animation.pause()
@@ -130,13 +134,58 @@ async function checkFlight(context, origin) {
       animation.finish()
       return iterations === 1 && delay + duration <= 5000 && mid !== 'none' && transform() === 'none'
     })
-    assert.ok(flight, 'The plane must fly once and return to its original position')
+    assert.ok(await finishFlight('.hero-meta'), 'The hero plane must fly once and return to its original position')
     await page.setViewportSize({ width: 1440, height: 900 })
+
+    // A fresh document without a fragment must also fly on an ordinary scroll.
+    await page.goto(origin + '/?scroll')
+    assert.deepEqual((await animations())[1], still, 'The contact plane started offscreen')
+    await page.locator('.contact-links').scrollIntoViewIfNeeded()
+    await waitForContactFlight()
+    assert.deepEqual((await animations())[1], moving)
+    assert.ok(await finishFlight('.contact-links'), 'The contact plane must fly once and settle')
+    await page.waitForFunction(() =>
+      getComputedStyle(document.querySelector('.contact-links'), '::after').animationName === 'none')
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.locator('.nav-contact').click()
+    await page.waitForFunction(() => document.querySelector('#contact:target')?.getBoundingClientRect().top < innerHeight)
+    assert.deepEqual((await animations())[1], still, 'Returning to Contact restarted the flight')
+
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.reload()
     assert.deepEqual(await animations(), [still, still])
   } finally {
     await page.close()
   }
+}
+
+async function checkSolarSwitch(page) {
+  const sun = page.locator('button.solar-switch')
+  const header = page.locator('.theme-toggle')
+  await sun.waitFor()
+  const label = await header.getAttribute('aria-label')
+  assert.ok(label)
+  assert.equal(await sun.getAttribute('aria-label'), label)
+  await page.locator('.hero-note').focus()
+  await page.keyboard.press('Tab')
+  assert.ok(await sun.evaluate(el => {
+    const ring = getComputedStyle(el.querySelector('.solar-ring'))
+    return el.matches(':focus-visible') && ring.opacity === '1' && ring.outlineStyle !== 'none'
+  }), 'The sun must have a visible keyboard focus indicator')
+  const theme = await page.locator('html').getAttribute('data-theme')
+  for (const key of ['Enter', 'Space']) {
+    await page.keyboard.press(key)
+    const next = key === 'Enter' ? (theme === 'day' ? 'dusk' : 'day') : theme
+    await page.waitForFunction(next => {
+      const image = document.querySelector('.hero-scene img')
+      return document.documentElement.dataset.theme === next && image.naturalWidth &&
+        image.currentSrc.includes(next === 'day' ? 'thessaloniki-' : 'thermaic-')
+    }, next)
+    const current = await header.getAttribute('aria-label')
+    assert.equal(current === label, next === theme)
+    assert.equal(await sun.getAttribute('aria-label'), current)
+  }
+  assert.ok(!await page.locator('.harbour-water').isVisible(), 'Reduced motion must stop the water')
 }
 
 async function checkCoverPriority(context, origin) {
@@ -182,7 +231,11 @@ async function checkHeroBudget(context, origin, route, width, connection, expect
     const themes = ['thermaic', 'thessaloniki']
     if (initial === 'day') themes.reverse()
     for (const theme of themes) {
-      if (images.length) await page.locator('.theme-toggle').click()
+      if (images.length) {
+        await page.locator('.theme-toggle').click()
+        // A view transition can swap the picture after the click has returned.
+        await page.waitForFunction(previous => document.documentElement.dataset.theme !== previous, initial)
+      }
       const image = await page.locator('.hero-scene img').evaluate(async img => {
         await img.decode()
         return img.currentSrc
@@ -729,6 +782,7 @@ async function checkSite(playwrightModule) {
             assert.equal(await page.locator('.project-brief dd:visible').count(), 3)
             await page.locator('.theme-toggle').click()
           } else {
+            await checkSolarSwitch(page)
             await checkHeaderOrder(page, route, width)
             await checkBackupExample(page, route, width)
             await checkWorkflowReview(page, route, width)
