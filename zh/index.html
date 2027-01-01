@@ -50,7 +50,7 @@
     document.addEventListener("DOMContentLoaded", () => root.classList.remove("enhancing"));
     root.dataset.theme = theme;
   </script>
-  <meta name="build-version" content="20.9.1" />
+  <meta name="build-version" content="20.9.2" />
   <meta name="description" content="我用 Python 对接系统，为需要手动核对数据的团队开发仪表盘和监控工具。我在希腊塞萨洛尼基工作，可以直接用英语或希腊语与您沟通。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#042626" />
@@ -214,7 +214,7 @@
             <div class="project-top"><div><p class="eyebrow">自托管财务看板</p><h3 id="folio-title">Folio</h3></div><div class="versions"><span>v19.0</span><span>Web</span><span>macOS</span><span>Android</span><span>iPhone</span><span>MIT</span></div></div>
             <div class="project-grid">
               <figure class="project-media">
-                <a class="frame frame-dark" href="https://github.com/spirosrap/folio-macos" aria-label="GitHub 上的 Mac 版 Folio 源代码">
+                <a class="frame frame-dark" href="https://github.com/spirosrap/folio/tree/main/macos" aria-label="GitHub 上的 Mac 版 Folio 源代码">
                   <picture>
                     <source type="image/avif" srcset="../assets/folio-mac-v2011-360.avif 360w, ../assets/folio-mac-v2011-560.avif 560w, ../assets/folio-mac-v2011-1000.avif 1000w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" />
                     <img src="../assets/folio-mac-v170-1440.webp" srcset="../assets/folio-mac-v170-800.webp 800w, ../assets/folio-mac-v170-1440.webp 1440w" sizes="(max-width: 630px) calc(94vw - 40px), (max-width: 999px) 550px, 480px" width="1440" height="981" loading="lazy" decoding="async" alt="Mac 版 Folio 在独立窗口中显示投资组合总值和当日涨跌、用阴影标出盘前时段的实时分时图，以及各只持股对当天涨跌的贡献" />
@@ -231,7 +231,7 @@
                 <p class="project-description">在浏览器或 Mac 上使用 Folio，并与 Android 手机或 iPhone 配对。投资课程用你的持仓数据举例。你也可以让 Claude 分析一笔拟议的买入操作，并指出缺少哪些信息。</p>
                 <dl class="facts"><div><dt>13 个页面</dt><dd>从实时概览到股价隐含的盈利预期</dd></div><div><dt>40 节课</dt><dd>以你的实际持仓为例</dd></div><div><dt>2 个文件</dt><dd>一个 Python 文件和一个 HTML 页面，无外部依赖</dd></div></dl>
                 <ul class="stack" aria-label="技术"><li>Python</li><li>JavaScript</li><li>SVG</li><li>Swift</li><li>Claude Code</li><li>systemd</li></ul>
-                <div class="project-links"><a href="https://github.com/spirosrap/folio">源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio#readme">功能介绍 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio-macos">Mac 应用 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio-android">Android 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio-ios">iPhone 源代码 <span aria-hidden="true">↗</span></a></div>
+                <div class="project-links"><a href="https://github.com/spirosrap/folio">源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio#readme">功能介绍 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio/tree/main/macos">Mac 应用 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio/tree/main/android">Android 源代码 <span aria-hidden="true">↗</span></a><a href="https://github.com/spirosrap/folio/tree/main/ios">iPhone 源代码 <span aria-hidden="true">↗</span></a></div>
                 <details class="release"><summary>Folio 18.1：在 Mac 上配对手机</summary><div class="release-body"><p>扫描二维码，或输入地址和六位数配对码。如果 Mac 从另一台电脑上的 Folio 读取数据，可以在 Mac 上直接将手机与那台电脑配对。</p><p>在 Overview 中切换到欧元时，盈亏金额会按当前汇率换算。两种视图都以美元净入金为计算基准，因此收益率不变。</p><p>Mac 版 Folio 把同一个看板放进了独立窗口。服务器内置，不用手动启动，也不用一直开着浏览器标签页。价格提醒通过 Mac 通知送达，菜单由 Folio 页面自动生成。还可以连接另一台电脑上的 Folio，在两台设备上查看同一份投资组合。为保证两个版本一致，只要打包的文件与原件不同，构建就会停止。</p><p>第 17 版新增了 Worth 页面。设定你期望的年回报率，就能看到按当前股价买入，每家公司到时需要实现多少利润。交易记录以 JSON 文件保存在本机。Folio 不连接券商，只有你登记交易时才会改变持仓。</p></div></details>
               </div>
             </div>
@@ -483,7 +483,7 @@
             <article class="note"><time datetime="2026-12-16">2026年12月16日</time><div><span class="note-tag">Folio 17.3</span><h3>汇率变动对收益有多大影响？</h3><p>Overview 显示以美元计算的盈亏，也可以按当前汇率换算成欧元。为了体现汇率变动的影响，Journey 和 Learn 会按每笔存取款发生当天的汇率进行换算。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/cbff4442c0f1e252f85f3e9603998179b5602c0b">查看改动 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-16">2026年12月16日</time><div><span class="note-tag">加载性能</span><h3>页面已经显示，测试为什么还会超时？</h3><p>我让西班牙语首页的两个字体请求一直得不到响应，复现了测试在 15 秒后超时的情况。现在，所有 9 种语言都使用设备自带的字体。如果主图在 1.5 秒内没有加载完毕，页面会尝试加载一张更小的图片。</p><a class="text-link" href="#browser-qa">查看浏览器测试示例 <span aria-hidden="true">→</span></a></div></article>
             <article class="note"><time datetime="2026-12-16">2026年12月16日</time><div><span class="note-tag">研究</span><h3>用 Lean 验证的证明涵盖哪些情况？</h3><p>我用 Lean 4 验证了一个关于 729 元有限域上不可约多项式对的证明。它只适用于由二次多项式复合而成的多项式。在当时，本研究中针对所有首一多项式的一般计数问题仍未解决。</p><a class="text-link" href="https://github.com/spirosrap/affine-prime-pairs">阅读研究笔记 <span aria-hidden="true">↗</span></a></div></article>
-            <article class="note"><time datetime="2026-12-16">2026年12月16日</time><div><span class="note-tag">Folio for Mac</span><h3>窗口最小化后仍会检查交易记录。</h3><p>如果 Folio 从另一台设备上的 Folio 读取交易记录，即使窗口已最小化，也会每隔 5 分钟检查一次变动。关闭窗口后，自动检查会暂停。</p><a class="text-link" href="https://github.com/spirosrap/folio-macos/commit/d6a61a726e53e10e36d92a89591bd37ab27b241a">查看改动 <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-16">2026年12月16日</time><div><span class="note-tag">Folio for Mac</span><h3>窗口最小化后仍会检查交易记录。</h3><p>如果 Folio 从另一台设备上的 Folio 读取交易记录，即使窗口已最小化，也会每隔 5 分钟检查一次变动。关闭窗口后，自动检查会暂停。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/6afca6e829e6d585281740586c4524240d7cb441">查看改动 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-16">2026年12月16日</time><div><span class="note-tag">Cloudflare</span><h3>36 个页面都更新了吗？</h3><p>每次部署后，我只清除 Cloudflare 中这 36 个页面的缓存。随后，部署程序会在不绕过缓存的情况下，通过各自的公开网址获取页面，并与新版本逐一比对。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/24a91945ed58dabd396918866090fce1637c7849">查看改动 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-16">2026年12月16日</time><div><span class="note-tag">无障碍</span><h3>从项目预览直接跳到服务介绍。</h3><p>以前，关闭 Folio 预览后立即跳转到服务介绍，键盘焦点会回到 Folio 卡片上。我修复了这个问题，也让两种主题下的辅助文字和链接更易阅读。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/5231fc5491336036d8f013a2ec30814f380c73c6">查看改动 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-15">2026年12月15日</time><div><span class="note-tag">加载性能</span><h3>首次访问少发两个请求。</h3><p>韩文首页改用系统字体后，桌面端的请求数从 7 个减至 5 个。法文首页少下载一个字体文件，还推迟加载屏幕外的截图。在 390 × 844 像素的移动端测试中，请求数从 6 个降至 4 个。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/340b734ba3a6ebbddffe8a38fc7f169b4442af6e">查看改动 <span aria-hidden="true">↗</span></a></div></article>
@@ -509,7 +509,7 @@
             <article class="note"><time datetime="2026-12-10">2026年12月10日</time><div><span class="note-tag">本站</span><h3>在 ChatGPT 中咨询项目。</h3><p>首页增加了我的公开 ChatGPT 助手链接，可以用它咨询服务，也可以发邮件或给我留语音消息。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/commit/20f607c14ca927de00158d46b7cd293a8d8289da">查看改动 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-10">2026年12月10日</time><div><span class="note-tag">Fleetlight</span><h3>暂时读不到用量，仍能看到订阅方案。</h3><p>Linux 版 Fleetlight 0.16.5 单独查询 Claude 订阅信息。即使用量查询受到频率限制，仍有机会显示订阅方案和续订日期。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/17be701f2278d051e573b3841ce9bf20b335f4d7">查看改动 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-10">2026年12月10日</time><div><span class="note-tag">本站</span><h3>七种语言，部署后自动核验。</h3><p>当时网站已支持英语、希腊语、意大利语、德语、法语、日语和韩语。每次推送都会运行测试，用临时文件名上传并逐字节比对，最后替换首页，再通过 HTTPS 读取七个页面，确认内容与提交一致。</p><a class="text-link" href="https://github.com/spirosrap/agenticspiros.com/blob/main/scripts/deploy.py">查看部署脚本 <span aria-hidden="true">↗</span></a></div></article>
-            <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">Folio</span><h3>Folio 推出 Mac 独立应用。</h3><p>Mac 版 Folio 在独立窗口中显示同一看板，内置服务器，通过系统通知发送价格提醒，还能连接另一台电脑上的 Folio 来查看同一份投资组合。打包文件与原件不一致时，构建就会停止。</p><a class="text-link" href="https://github.com/spirosrap/folio-macos">了解 Mac 版 Folio <span aria-hidden="true">↗</span></a></div></article>
+            <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">Folio</span><h3>Folio 推出 Mac 独立应用。</h3><p>Mac 版 Folio 在独立窗口中显示同一看板，内置服务器，通过系统通知发送价格提醒，还能连接另一台电脑上的 Folio 来查看同一份投资组合。打包文件与原件不一致时，构建就会停止。</p><a class="text-link" href="https://github.com/spirosrap/folio/tree/main/macos">了解 Mac 版 Folio <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-09">2026年12月9日</time><div><span class="note-tag">智能体技能</span><h3>发布前先审核编程智能体技能。</h3><p>这套公开的 Codex 和 OpenClaw 技能共九项，从搜索 Hacker News 到将希腊语字幕与对白同步。每项都写明操作流程和使用条件。旧备份中有两项涉及恶意软件传播活动，我没有收录。</p><a class="text-link" href="https://github.com/spirosrap/agent-skills">浏览技能 <span aria-hidden="true">↗</span></a></div></article>
             <article class="note"><time datetime="2026-12-08">2026年12月8日</time><div><span class="note-tag">Fleetlight</span><h3>Google AI 配额与 Codex、Claude 和 Cursor 并列显示。</h3><p>Linux 版 Fleetlight 0.16 新增第四张卡片，显示 Antigravity 命令行工具报告的 Google AI 五小时和每周配额。此前 npm 标签滞后导致所有电脑落后一个版本，Claude Code 现已改用官方发布渠道更新。</p><a class="text-link" href="https://github.com/spirosrap/fleetlight-linux/commit/5f0b3a0">查看版本 <span aria-hidden="true">↗</span></a></div></article>
           <article class="note"><time datetime="2026-12-07">2026年12月7日</time><div><span class="note-tag">Folio</span><h3>股价隐含了怎样的预期？</h3><p>Folio 17 新增 Worth 页面。选定年回报率和年限，就能根据持仓价格推算各公司届时需要实现的利润。第 16 版还会综合检查你设置的规则，找出相互冲突的条件。</p><a class="text-link" href="https://github.com/spirosrap/folio/commit/f82ce24">查看版本 <span aria-hidden="true">↗</span></a></div></article>
@@ -670,7 +670,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner" data-nosnippet>
       <span>© 2026 斯皮罗斯·拉普蒂斯</span>
-      <span>更新于 2026 年 12 月 29 日 · v20.9.1</span>
+      <span>更新于 2027 年 1 月 1 日 · v20.9.2</span>
       <div class="direct-contact">
         <div>
           <a href="tel:+19898637973" aria-describedby="footer-phone-note">电话：+1 989 863 7973</a>

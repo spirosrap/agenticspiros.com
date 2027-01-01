@@ -3,7 +3,11 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.9.1`.
+Current release: `v20.9.2`.
+
+Version 20.9.2 points the Folio links at `spirosrap/folio`, which now holds
+the Mac, Android and iPhone apps in `macos/`, `android/` and `ios/`, in all nine
+languages. The separate app repositories are gone.
 
 Version 20.9.1 adds Living Harbour and the homepage image fallback to
 “What’s changed” in all nine languages. The four newest headlines remain
