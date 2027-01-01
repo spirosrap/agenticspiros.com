@@ -3,7 +3,12 @@
 Static personal site for Spiros Raptis, live at
 [agenticspiros.com](https://agenticspiros.com).
 
-Current release: `v20.9.2`.
+Current release: `v20.9.3`.
+
+Version 20.9.3 points the Fleetlight links at `spirosrap/fleetlight`, which now holds
+the Linux, Mac, Android and iPhone apps in `linux/`, `macos/`, `android/` and `ios/`,
+in all nine languages. Commit links keep their commits. The separate app
+repositories are gone.
 
 Version 20.9.2 points the Folio links at `spirosrap/folio`, which now holds
 the Mac, Android and iPhone apps in `macos/`, `android/` and `ios/`, in all nine
@@ -54,12 +59,12 @@ languages. The paid offer covers diagnosis and a targeted repair for one
 recurring workflow, with acceptance checks and handover. Ongoing support
 is optional and agreed separately.
 
-The nightly backup is a [Fleetlight for Linux test case](https://github.com/spirosrap/fleetlight-linux/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/tests/test_jobs.py#L97-L143),
+The nightly backup is a [Fleetlight for Linux test case](https://github.com/spirosrap/fleetlight/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/tests/test_jobs.py#L97-L143),
 not a client incident. Its two failures and `rsync: connection refused` come
-from the fixture. [Alert timing](https://github.com/spirosrap/fleetlight-linux/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/fleetlight/monitor.py#L372-L426)
-and [retry handling](https://github.com/spirosrap/fleetlight-linux/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/fleetlight/jobs.py#L216-L239)
+from the fixture. [Alert timing](https://github.com/spirosrap/fleetlight/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/fleetlight/monitor.py#L372-L426)
+and [retry handling](https://github.com/spirosrap/fleetlight/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/fleetlight/jobs.py#L216-L239)
 explain why a quiet alert isn't proof of recovery. Check the same job's
-[completed result and end time](https://github.com/spirosrap/fleetlight-linux/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/fleetlight/probe.py#L612-L648).
+[completed result and end time](https://github.com/spirosrap/fleetlight/blob/0f146f3cedfdaf60069aaad0b1ddceaf2ae19de0/fleetlight/probe.py#L612-L648).
 Verifying the files requires a separate restore test.
 
 Version 20.8.2 animates the paper plane once along its dotted trail in
